@@ -109,6 +109,34 @@
             50% { transform: scale(1.2); opacity: 1; }
             100% { transform: scale(0.95); opacity: 0.7; }
         }
+        .gps-alert-box {
+            display: none;
+            background: rgba(255, 75, 75, 0.22);
+            border: 1px solid rgba(255, 120, 120, 0.55);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .gps-alert-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .gps-retry-btn {
+            background: #00c6ff;
+            color: #fff;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .gps-retry-btn:hover {
+            background: #0072ff;
+        }
         .search-box {
             position: relative;
             margin-bottom: 14px;
@@ -376,11 +404,18 @@
         </select>
 
         <div class="top-actions">
-            <button class="gps-btn" onclick="detectLocation(true)" id="gpsBtn" title="Макони ман">📍</button>
-            <div class="live-badge" onclick="fetchWeather()" title="Навсозии фаврӣ">
+            <button class="gps-btn" onclick="requestGpsNow(true)" id="gpsBtn" title="GPS">📍</button>
+            <div class="live-badge" onclick="liveCycle()" title="Навсозии 5 сония">
                 <div class="dot"></div>
-                <span id="liveText">Зинда</span>
+                <span id="liveText">LIVE 5с</span>
             </div>
+        </div>
+    </div>
+
+    <div class="gps-alert-box" id="gpsAlertBox">
+        <div id="gpsAlertText">GPS-и телефон хомӯш ё баста аст. Барои муайянкунии дақиқи макон GPS-ро фаъол кунед.</div>
+        <div class="gps-alert-actions">
+            <button class="gps-retry-btn" id="gpsRetryBtn" onclick="requestGpsNow(true)">Фаъол кардани GPS</button>
         </div>
     </div>
 
@@ -438,6 +473,7 @@
     const STORAGE_LAST_LOC = "weather_app_last_location_v1";
     const STORAGE_SAVED_PLACES = "weather_app_saved_places_v1";
     const STORAGE_LANG = "weather_app_lang_v1";
+    const STORAGE_USE_GPS = "weather_app_use_gps_v1";
 
     const translations = {
         tg: {
@@ -450,14 +486,15 @@
             today: "Имрӯз",
             days: ["Якш", "Душ", "Сеш", "Чор", "Панҷ", "Ҷум", "Шан"],
             updated: "Охирин навсозӣ",
-            live: "Зинда",
+            live: "LIVE 5с",
             savedTitle: "Ҷойҳои сабтшуда",
             emptySaved: "Ҳанӯз ҷое сабт нашудааст. Барои сабт ☆-ро пахш кунед.",
             saveBtnTitle: "Ин маконро сабт кунед",
             removeBtnTitle: "Аз рӯйхат нест кунед",
-            myLocation: "Макони шумо",
+            myLocation: "Макони шумо (GPS)",
+            gpsPrompt: "GPS-и телефон хомӯш ё баста аст. Барои муайянкунии дақиқи обу ҳаво GPS-ро фаъол кунед!",
+            gpsBtnText: "Санҷиши GPS",
             notFound: "Макон ёфт нашуд. Номро дигар хел нависед.",
-            gpsError: "Дастрасӣ ба GPS имконнопазир аст.",
             weatherError: "Маълумоти обу ҳаворо гирифтан имкон нашуд.",
             codes: { 0: "Осмони соф", 1: "Асосан соф", 2: "Қисман абрнок", 3: "Абрнок", 45: "Туман", 48: "Туман", 51: "Борони майда", 61: "Борон", 63: "Борони сахт", 71: "Барф", 73: "Барфи сахт", 95: "Раъду барқ" }
         },
@@ -471,14 +508,15 @@
             today: "Сегодня",
             days: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
             updated: "Обновлено",
-            live: "Авто",
+            live: "LIVE 5с",
             savedTitle: "Сохранённые места",
             emptySaved: "Пока нет сохранённых мест. Нажмите ☆, чтобы сохранить.",
             saveBtnTitle: "Сохранить место",
             removeBtnTitle: "Удалить из списка",
-            myLocation: "Ваше местоположение",
+            myLocation: "Ваше местоположение (GPS)",
+            gpsPrompt: "GPS выключен или запрещён. Включите GPS на телефоне для точного определения погоды!",
+            gpsBtnText: "Проверить GPS",
             notFound: "Местоположение не найдено.",
-            gpsError: "Не удалось определить геопозицию.",
             weatherError: "Не удалось получить данные о погоде.",
             codes: { 0: "Ясно", 1: "Малооблачно", 2: "Переменная облачность", 3: "Пасмурно", 45: "Туман", 48: "Туман", 51: "Морось", 61: "Дождь", 63: "Сильный дождь", 71: "Снег", 73: "Сильный снег", 95: "Гроза" }
         },
@@ -492,14 +530,15 @@
             today: "Bugun",
             days: ["Yak", "Dush", "Sesh", "Chor", "Pay", "Jum", "Shan"],
             updated: "Yangilandi",
-            live: "Jonli",
+            live: "LIVE 5s",
             savedTitle: "Saqlangan joylar",
             emptySaved: "Hali joy saqlanmagan. Saqlash uchun ☆ bosing.",
             saveBtnTitle: "Joyni saqlash",
             removeBtnTitle: "Ro'yxatdan o'chirish",
-            myLocation: "Sizning joylashuvingiz",
+            myLocation: "Sizning joylashuvingiz (GPS)",
+            gpsPrompt: "GPS o'chiq yoki ruxsat berilmagan. Aniq ob-havo uchun telefonda GPS ni yoqing!",
+            gpsBtnText: "GPS ni tekshirish",
             notFound: "Joy topilmadi.",
-            gpsError: "GPS joylashuvni aniqlab bo'lmadi.",
             weatherError: "Ob-havo ma'lumotlarini olib bo'lmadi.",
             codes: { 0: "Ochiq osmon", 1: "Asosan ochiq", 2: "Qisman bulutli", 3: "Bulutli", 45: "Tuman", 48: "Tuman", 51: "Mayda yomg'ir", 61: "Yomg'ir", 63: "Kuchli yomg'ir", 71: "Qor", 73: "Kuchli qor", 95: "Momaqaldiroq" }
         },
@@ -513,14 +552,15 @@
             today: "امروز",
             days: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنج‌شنبه", "جمعه", "شنبه"],
             updated: "به‌روزرسانی",
-            live: "زنده",
+            live: "LIVE 5ث",
             savedTitle: "مکان‌های ذخیره‌شده",
             emptySaved: "هنوز مکانی ذخیره نشده است. برای ذخیره ☆ را بزنید.",
             saveBtnTitle: "ذخیره کردن مکان",
             removeBtnTitle: "حذف از فهرست",
-            myLocation: "موقعیت شما",
+            myLocation: "موقعیت شما (GPS)",
+            gpsPrompt: "GPS خاموش یا مسدود است. برای دقت بیشتر آب‌وهوا GPS گوشی را روشن کنید!",
+            gpsBtnText: "بررسی GPS",
             notFound: "موقعیت یافت نشد.",
-            gpsError: "دسترسی به موقعیت جغرافیایی ممکن نیست.",
             weatherError: "دریافت معلومات آب‌وهوا ممکن نشد.",
             codes: { 0: "آسمان صاف", 1: "کمی ابری", 2: "نیمه ابری", 3: "ابری", 45: "مه", 48: "مه", 51: "باران خفیف", 61: "باران", 63: "باران شدید", 71: "برف", 73: "برف شدید", 95: "رعد و برق" }
         },
@@ -534,14 +574,15 @@
             today: "امروز",
             days: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنج‌شنبه", "جمعه", "شنبه"],
             updated: "به‌روزرسانی",
-            live: "زنده",
+            live: "LIVE 5ث",
             savedTitle: "مکان‌های ذخیره‌شده",
             emptySaved: "هنوز مکانی ذخیره نشده است. برای ذخیره ☆ را بزنید.",
             saveBtnTitle: "ذخیره مکان",
             removeBtnTitle: "حذف از لیست",
-            myLocation: "موقعیت شما",
+            myLocation: "موقعیت شما (GPS)",
+            gpsPrompt: "GPS خاموش یا غیرفعال است. برای موقعیت دقیق‌تر GPS گوشی را روشن کنید!",
+            gpsBtnText: "بررسی GPS",
             notFound: "مکان مورد نظر یافت نشد.",
-            gpsError: "دسترسی به موقعیت مکانی امکان‌پذیر نیست.",
             weatherError: "دریافت اطلاعات هواشناسی ممکن نشد.",
             codes: { 0: "آسمان صاف", 1: "کمی ابری", 2: "نیمه ابری", 3: "ابری", 45: "مه", 48: "مه", 51: "نم‌نم باران", 61: "باران", 63: "باران شدید", 71: "برف", 73: "برف سنگین", 95: "رعد و برق" }
         },
@@ -555,14 +596,15 @@
             today: "Today",
             days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
             updated: "Updated",
-            live: "LIVE",
+            live: "LIVE 5s",
             savedTitle: "Saved Places",
             emptySaved: "No saved places yet. Tap ☆ to save this location.",
             saveBtnTitle: "Save location",
             removeBtnTitle: "Remove from saved",
-            myLocation: "Your Location",
+            myLocation: "Your Location (GPS)",
+            gpsPrompt: "GPS is off or blocked. Turn on your phone's GPS for accurate location weather!",
+            gpsBtnText: "Enable GPS",
             notFound: "Location not found.",
-            gpsError: "Unable to get GPS location.",
             weatherError: "Unable to fetch weather data.",
             codes: { 0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast", 45: "Fog", 48: "Fog", 51: "Drizzle", 61: "Rain", 63: "Heavy rain", 71: "Snow", 73: "Heavy snow", 95: "Thunderstorm" }
         },
@@ -576,14 +618,15 @@
             today: "今天",
             days: ["周日", "周一", "周二", "周三", "周四", "周五", "周六"],
             updated: "更新时间",
-            live: "实时",
+            live: "LIVE 5秒",
             savedTitle: "已保存地点",
             emptySaved: "还没有保存地点。点击 ☆ 保存当前地点。",
             saveBtnTitle: "保存地点",
             removeBtnTitle: "从列表中删除",
-            myLocation: "当前位置",
+            myLocation: "当前位置 (GPS)",
+            gpsPrompt: "GPS 已关闭或未授权。请开启手机 GPS 以获取更精准的位置天气！",
+            gpsBtnText: "开启 GPS",
             notFound: "未找到该位置。",
-            gpsError: "无法获取GPS位置。",
             weatherError: "无法获取天气数据。",
             codes: { 0: "晴朗", 1: "大部晴朗", 2: "多云", 3: "阴天", 45: "雾", 48: "雾", 51: "毛毛雨", 61: "雨", 63: "大雨", 71: "雪", 73: "大雪", 95: "雷暴" }
         },
@@ -597,14 +640,15 @@
             today: "Бүгүн",
             days: ["Жек", "Дүй", "Шей", "Шар", "Бей", "Жум", "Ишм"],
             updated: "Жаңыртылды",
-            live: "Түз",
+            live: "LIVE 5с",
             savedTitle: "Сакталган жерлер",
             emptySaved: "Азырынча жер сактала элек. Сактоо үчүн ☆ басыңыз.",
             saveBtnTitle: "Жерди сактоо",
             removeBtnTitle: "Тизмеден өчүрүү",
-            myLocation: "Сиздин жайгашкан жериңиз",
+            myLocation: "Сиздин жайгашкан жериңиз (GPS)",
+            gpsPrompt: "GPS өчүк же уруксат берилген эмес. Так аба ырайы үчүн телефондун GPSин күйгүзүңүз!",
+            gpsBtnText: "GPS текшерүү",
             notFound: "Жайгашкан жер табылган жок.",
-            gpsError: "GPS аркылуу аныктоо мүмкүн болбоду.",
             weatherError: "Аба ырайынын маалыматы алынган жок.",
             codes: { 0: "Ачык асман", 1: "Негизинен ачык", 2: "Бөлүкчө булуттуу", 3: "Булуттуу", 45: "Туман", 48: "Туман", 51: "Майда жамгыр", 61: "Жамгыр", 63: "Катуу жамгыр", 71: "Кар", 73: "Катуу кар", 95: "Чагылган" }
         },
@@ -618,14 +662,15 @@
             today: "Бүгін",
             days: ["Жек", "Дүй", "Сей", "Сәр", "Бей", "Жұм", "Сен"],
             updated: "Жаңартылды",
-            live: "Тікелей",
+            live: "LIVE 5с",
             savedTitle: "Сақталған орындар",
             emptySaved: "Әзірге сақталған орын жоқ. Сақтау үшін ☆ басыңыз.",
             saveBtnTitle: "Орынды сақтау",
             removeBtnTitle: "Тізімнен өшіру",
-            myLocation: "Сіздің орналасқан жеріңіз",
+            myLocation: "Сіздің орналасқан жеріңіз (GPS)",
+            gpsPrompt: "GPS өшірулі немесе рұқсат берілмеген. Нақты ауа райы үшін телефон GPS-ін қосыңыз!",
+            gpsBtnText: "GPS тексеру",
             notFound: "Орын табылмады.",
-            gpsError: "GPS орнын анықтау мүмкін болмады.",
             weatherError: "Ауа райы деректерін алу мүмкін болмады.",
             codes: { 0: "Ашық аспан", 1: "Негізінен ашық", 2: "Алабұлтты", 3: "Бұлтты", 45: "Тұман", 48: "Тұман", 51: "Сіркіреме жаңбыр", 61: "Жаңбыр", 63: "Қатты жаңбыр", 71: "Қар", 73: "Қатты қар", 95: "Найзағай" }
         }
@@ -691,16 +736,19 @@
     }
 
     let currentLang = localStorage.getItem(STORAGE_LANG) || 'tg';
+    let preferGps = localStorage.getItem(STORAGE_USE_GPS) !== 'false';
     let currentLocation = {
         name: 'Душанбе',
         country: 'Тоҷикистон',
         lat: 38.5598,
-        lon: 68.7870
+        lon: 68.7870,
+        isGps: false
     };
     let savedPlaces = [];
     let lastWeatherData = null;
     let lastUpdatedTime = null;
     let searchTimeout;
+    let gpsCheckInProgress = false;
 
     function loadSavedPlaces() {
         try {
@@ -721,6 +769,79 @@
         try {
             localStorage.setItem(STORAGE_LAST_LOC, JSON.stringify(loc));
         } catch (e) {}
+    }
+
+    function setPreferGps(val) {
+        preferGps = Boolean(val);
+        try {
+            localStorage.setItem(STORAGE_USE_GPS, String(preferGps));
+        } catch (e) {}
+    }
+
+    function showGpsAlert(show) {
+        const box = document.getElementById('gpsAlertBox');
+        box.style.display = show ? 'block' : 'none';
+    }
+
+    function checkGpsAndUpdateLocation(forceMode = false) {
+        if (!navigator.geolocation || gpsCheckInProgress) return;
+        if (!preferGps && !forceMode) return;
+
+        gpsCheckInProgress = true;
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                gpsCheckInProgress = false;
+                showGpsAlert(false);
+                const lat = pos.coords.latitude;
+                const lon = pos.coords.longitude;
+                const acc = pos.coords.accuracy ? `±${Math.round(pos.coords.accuracy)}м` : '';
+                const subText = acc ? `${lat.toFixed(4)}, ${lon.toFixed(4)} (${acc})` : `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+
+                const movedSignificantly =
+                    Math.abs(currentLocation.lat - lat) > 0.0005 ||
+                    Math.abs(currentLocation.lon - lon) > 0.0005 ||
+                    !currentLocation.isGps;
+
+                currentLocation = {
+                    name: translations[currentLang].myLocation,
+                    country: subText,
+                    lat,
+                    lon,
+                    isGps: true
+                };
+                persistLastLocation(currentLocation);
+                document.getElementById('cityName').innerText = currentLocation.name;
+                document.getElementById('countryName').innerText = currentLocation.country;
+                renderSavedPlaces();
+                updateFavButton();
+
+                if (movedSignificantly) {
+                    fetchWeather();
+                }
+            },
+            () => {
+                gpsCheckInProgress = false;
+                showGpsAlert(true);
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 4500,
+                maximumAge: 0
+            }
+        );
+    }
+
+    function requestGpsNow(enableAuto = true) {
+        if (enableAuto) {
+            setPreferGps(true);
+        }
+        gpsCheckInProgress = false;
+        checkGpsAndUpdateLocation(true);
+    }
+
+    function liveCycle() {
+        checkGpsAndUpdateLocation(preferGps);
+        fetchWeather();
     }
 
     function isSamePlace(a, b) {
@@ -778,7 +899,11 @@
         savedPlaces.forEach((place, index) => {
             const chip = document.createElement('div');
             chip.className = 'saved-chip' + (isSamePlace(place, currentLocation) ? ' active' : '');
-            chip.onclick = () => selectLocation(place.name, place.country, place.lat, place.lon, true);
+            chip.onclick = () => {
+                setPreferGps(false);
+                showGpsAlert(false);
+                selectLocation(place.name, place.country, place.lat, place.lon, true, false);
+            };
 
             const label = document.createElement('span');
             label.innerText = `★ ${place.name}`;
@@ -839,7 +964,14 @@
         document.getElementById('lblForecast').innerText = t.forecast;
         document.getElementById('lblSavedTitle').innerText = t.savedTitle;
         document.getElementById('liveText').innerText = t.live;
+        document.getElementById('gpsAlertText').innerText = t.gpsPrompt;
+        document.getElementById('gpsRetryBtn').innerText = t.gpsBtnText;
         document.getElementById('errorMsg').innerText = '';
+
+        if (currentLocation.isGps) {
+            currentLocation.name = t.myLocation;
+            document.getElementById('cityName').innerText = t.myLocation;
+        }
 
         renderSavedPlaces();
         updateFavButton();
@@ -926,7 +1058,9 @@
                         ${place.tag ? `<span class="suggestion-tag">${place.tag}</span>` : ''}
                     `;
                     div.onclick = () => {
-                        selectLocation(place.name, place.subtitle, place.lat, place.lon, true);
+                        setPreferGps(false);
+                        showGpsAlert(false);
+                        selectLocation(place.name, place.subtitle, place.lat, place.lon, true, false);
                         box.style.display = 'none';
                         document.getElementById('cityInput').value = '';
                     };
@@ -940,32 +1074,8 @@
         }, 300);
     }
 
-    function detectLocation(saveAsLast = true) {
-        const errorEl = document.getElementById('errorMsg');
-        if (!navigator.geolocation) {
-            if (saveAsLast) errorEl.innerText = translations[currentLang].gpsError;
-            return;
-        }
-        navigator.geolocation.getCurrentPosition(
-            (pos) => {
-                const lat = pos.coords.latitude;
-                const lon = pos.coords.longitude;
-                selectLocation(
-                    translations[currentLang].myLocation,
-                    `${lat.toFixed(3)}, ${lon.toFixed(3)}`,
-                    lat,
-                    lon,
-                    saveAsLast
-                );
-            },
-            () => {
-                if (saveAsLast) errorEl.innerText = translations[currentLang].gpsError;
-            }
-        );
-    }
-
-    function selectLocation(name, country, lat, lon, shouldSave = true) {
-        currentLocation = { name, country, lat, lon };
+    function selectLocation(name, country, lat, lon, shouldSave = true, isGps = false) {
+        currentLocation = { name, country, lat, lon, isGps };
         if (shouldSave) {
             persistLastLocation(currentLocation);
         }
@@ -1047,14 +1157,12 @@
         document.getElementById('langSelect').value = currentLang;
         loadSavedPlaces();
 
-        let hasSavedLast = false;
         try {
             const savedLast = localStorage.getItem(STORAGE_LAST_LOC);
             if (savedLast) {
                 const parsed = JSON.parse(savedLast);
                 if (parsed && typeof parsed.lat === 'number' && typeof parsed.lon === 'number') {
                     currentLocation = parsed;
-                    hasSavedLast = true;
                 }
             }
         } catch (e) {}
@@ -1064,17 +1172,18 @@
 
         changeLanguage();
         fetchWeather();
+        checkGpsAndUpdateLocation(preferGps);
 
-        // Агар корбар ҳеҷ маконеро қаблан сабт накарда бошад, GPS-ро санҷад
-        if (!hasSavedLast) {
-            detectLocation(false);
-        }
-
-        setInterval(fetchWeather, 60000);
+        // Ҳар 5 сония обу ҳаво нав мешавад ва GPS санҷида мешавад
+        setInterval(() => {
+            checkGpsAndUpdateLocation(preferGps);
+            fetchWeather();
+        }, 5000);
     };
 
     document.addEventListener("visibilitychange", () => {
         if (!document.hidden) {
+            checkGpsAndUpdateLocation(preferGps);
             fetchWeather();
         }
     });
