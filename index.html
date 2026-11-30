@@ -519,13 +519,11 @@
         <div class="hourly-title" id="lblHourly">Пешгӯии 24-соата</div>
         <div class="hourly-scroll" id="hourlyList"></div>
     </div>
-
     <!-- Пешгӯии 7-рӯза -->
     <div class="forecast-section">
         <div class="forecast-title" id="lblForecast">Пешгӯии 7-рӯза</div>
         <div class="forecast-list" id="forecastList"></div>
     </div>
-
     <!-- 3 функсия: Ҳис мешавад, Намнокӣ, Шамол -->
     <div class="details-grid">
         <div class="detail-card">
@@ -541,7 +539,6 @@
             <div class="detail-value" id="windSpeed">-- км/с</div>
         </div>
     </div>
-
     <div class="footer-info" id="lastUpdated">Охирин навсозӣ: --:--:--</div>
 </div>
 
@@ -550,7 +547,6 @@
     const STORAGE_SAVED_PLACES = "weather_app_saved_places_v1";
     const STORAGE_LANG = "weather_app_lang_v1";
     const STORAGE_USE_GPS = "weather_app_use_gps_v1";
-
     const translations = {
         tg: {
             placeholder: "Шаҳр, ноҳия ё деҳаро нависед...",
@@ -769,7 +765,6 @@
             codes: { 0: "Ашық аспан", 1: "Негізінен ашық", 2: "Алабұлтты", 3: "Бұлтты", 45: "Тұман", 48: "Тұман", 51: "Сіркіреме жаңбыр", 61: "Жаңбыр", 63: "Қатты жаңбыр", 71: "Қар", 73: "Қатты қар", 95: "Найзағай" }
         }
     };
-
     const localPlaces = [
         { name: "Душанбе", sub: "Тоҷикистон", lat: 38.5598, lon: 68.7870, keys: ["душанбе", "dushanbe", "دوشنبه"] },
         { name: "Хуҷанд", sub: "Суғд, Тоҷикистон", lat: 40.2826, lon: 69.6222, keys: ["хуҷанд", "худжанд", "khujand", "xo'jand", "خجند"] },
@@ -806,7 +801,6 @@
         { name: "Рӯшон", sub: "ВМКБ, Тоҷикистон", lat: 37.9461, lon: 71.5578, keys: ["рӯшон", "рушан", "rushon", "rushan"] },
         { name: "Дарвоз", sub: "ВМКБ, Тоҷикистон", lat: 38.4578, lon: 70.7867, keys: ["дарвоз", "дарваз", "darvoz", "درواز"] }
     ];
-
     function normalizeToRussian(str) {
         const map = {
             'ғ': 'г', 'Ғ': 'Г', 'ӣ': 'и', 'Ӣ': 'И', 'қ': 'к', 'Қ': 'К',
@@ -817,7 +811,6 @@
         };
         return str.split('').map(ch => map[ch] !== undefined ? map[ch] : ch).join('');
     }
-
     function cyrillicToLatin(str) {
         const map = {
             'а':'a','б':'b','в':'v','г':'g','ғ':'gh','д':'d','е':'e','ё':'yo','ж':'zh','з':'z',
@@ -828,7 +821,6 @@
         };
         return str.toLowerCase().split('').map(ch => map[ch] !== undefined ? map[ch] : ch).join('');
     }
-
     let currentLang = localStorage.getItem(STORAGE_LANG) || 'tg';
     let preferGps = localStorage.getItem(STORAGE_USE_GPS) !== 'false';
     let currentLocation = {
@@ -843,7 +835,6 @@
     let lastUpdatedTime = null;
     let searchTimeout;
     let gpsCheckInProgress = false;
-
     function loadSavedPlaces() {
         try {
             const raw = localStorage.getItem(STORAGE_SAVED_PLACES);
@@ -852,35 +843,29 @@
             savedPlaces = [];
         }
     }
-
     function persistSavedPlaces() {
         try {
-            localStorage.setItem(STORAGE_SAVED_PLACES, JSON.stringify(savedPlaces));
+           localStorage.setItem(STORAGE_SAVED_PLACES, JSON.stringify(savedPlaces));
         } catch (e) {}
     }
-
     function persistLastLocation(loc) {
         try {
-            localStorage.setItem(STORAGE_LAST_LOC, JSON.stringify(loc));
+           localStorage.setItem(STORAGE_LAST_LOC, JSON.stringify(loc));
         } catch (e) {}
     }
-
     function setPreferGps(val) {
         preferGps = Boolean(val);
         try {
             localStorage.setItem(STORAGE_USE_GPS, String(preferGps));
         } catch (e) {}
     }
-
     function showGpsAlert(show) {
         const box = document.getElementById('gpsAlertBox');
         box.style.display = show ? 'block' : 'none';
     }
-
     function checkGpsAndUpdateLocation(forceMode = false) {
         if (!navigator.geolocation || gpsCheckInProgress) return;
         if (!preferGps && !forceMode) return;
-
         gpsCheckInProgress = true;
         navigator.geolocation.getCurrentPosition(
             (pos) => {
@@ -890,25 +875,20 @@
                 const lon = pos.coords.longitude;
                 const acc = pos.coords.accuracy ? `±${Math.round(pos.coords.accuracy)}м` : '';
                 const subText = acc ? `${lat.toFixed(4)}, ${lon.toFixed(4)} (${acc})` : `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
-
                 const movedSignificantly =
                     Math.abs(currentLocation.lat - lat) > 0.0005 ||
                     Math.abs(currentLocation.lon - lon) > 0.0005 ||
                     !currentLocation.isGps;
-
                 currentLocation = {
                     name: translations[currentLang].myLocation,
                     country: subText,
                     lat,
                     lon,
                     isGps: true
-                };
-                persistLastLocation(currentLocation);
-                document.getElementById('cityName').innerText = currentLocation.name;
-                document.getElementById('countryName').innerText = currentLocation.country;
+                };             persistLastLocation(currentLocation);
+                document.getElementById('cityName').innerText = currentLocation.name;             document.getElementById('countryName').innerText = currentLocation.country;
                 renderSavedPlaces();
                 updateFavButton();
-
                 if (movedSignificantly) {
                     fetchWeather();
                 }
@@ -924,7 +904,6 @@
             }
         );
     }
-
     function requestGpsNow(enableAuto = true) {
         if (enableAuto) {
             setPreferGps(true);
@@ -932,18 +911,15 @@
         gpsCheckInProgress = false;
         checkGpsAndUpdateLocation(true);
     }
-
     function liveCycle() {
         checkGpsAndUpdateLocation(preferGps);
         fetchWeather();
     }
-
     function isSamePlace(a, b) {
         if (!a || !b) return false;
         return Number(a.lat).toFixed(2) === Number(b.lat).toFixed(2) &&
                Number(a.lon).toFixed(2) === Number(b.lon).toFixed(2);
     }
-
     function updateFavButton() {
         const t = translations[currentLang];
         const btn = document.getElementById('favBtn');
@@ -951,7 +927,6 @@
         btn.innerText = exists ? "★" : "☆";
         btn.title = t.saveBtnTitle;
     }
-
     function toggleSavedPlace() {
         const idx = savedPlaces.findIndex(p => isSamePlace(p, currentLocation));
         if (idx >= 0) {
@@ -968,7 +943,6 @@
         renderSavedPlaces();
         updateFavButton();
     }
-
     function removeSavedPlace(index, event) {
         event.stopPropagation();
         savedPlaces.splice(index, 1);
@@ -976,7 +950,6 @@
         renderSavedPlaces();
         updateFavButton();
     }
-
     function renderSavedPlaces() {
         const t = translations[currentLang];
         const container = document.getElementById('savedList');
