@@ -313,29 +313,65 @@
             margin-top: 10px;
             opacity: 0.95;
         }
-        .details-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
+        .hourly-section {
+            margin-top: 18px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 18px;
+            padding: 14px;
+        }
+        .hourly-title {
+            font-size: 13px;
+            font-weight: bold;
+            opacity: 0.85;
+            margin-bottom: 10px;
+        }
+        .hourly-scroll {
+            display: flex;
             gap: 10px;
-            margin-top: 20px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
         }
-        .detail-card {
-            background: rgba(0, 0, 0, 0.22);
-            padding: 11px 8px;
-            border-radius: 15px;
+        .hourly-scroll::-webkit-scrollbar {
+            height: 5px;
+        }
+        .hourly-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+        .hourly-item {
+            flex: 0 0 auto;
+            min-width: 62px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 9px 6px;
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
         }
-        .detail-label {
+        .hourly-item.now {
+            background: rgba(0, 198, 255, 0.28);
+            border-color: rgba(0, 198, 255, 0.7);
+        }
+        .hourly-time {
             font-size: 11px;
-            opacity: 0.75;
-            margin-bottom: 4px;
+            opacity: 0.85;
+            font-weight: 500;
         }
-        .detail-value {
-            font-size: 15px;
+        .hourly-icon {
+            font-size: 20px;
+            line-height: 1;
+        }
+        .hourly-temp {
+            font-size: 14px;
             font-weight: bold;
         }
         .forecast-section {
-            margin-top: 20px;
+            margin-top: 14px;
             background: rgba(0, 0, 0, 0.2);
             border-radius: 18px;
             padding: 14px;
@@ -380,6 +416,27 @@
             opacity: 0.65;
             margin-left: 6px;
             font-weight: normal;
+        }
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .detail-card {
+            background: rgba(0, 0, 0, 0.22);
+            padding: 11px 8px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .detail-label {
+            font-size: 11px;
+            opacity: 0.75;
+            margin-bottom: 4px;
+        }
+        .detail-value {
+            font-size: 15px;
+            font-weight: bold;
         }
         .footer-info {
             text-align: center;
@@ -457,6 +514,19 @@
         <div class="condition" id="weatherCondition">Боргирӣ...</div>
     </div>
 
+    <!-- Пешгӯии 24-соата -->
+    <div class="hourly-section">
+        <div class="hourly-title" id="lblHourly">Пешгӯии 24-соата</div>
+        <div class="hourly-scroll" id="hourlyList"></div>
+    </div>
+
+    <!-- Пешгӯии 7-рӯза -->
+    <div class="forecast-section">
+        <div class="forecast-title" id="lblForecast">Пешгӯии 7-рӯза</div>
+        <div class="forecast-list" id="forecastList"></div>
+    </div>
+
+    <!-- 3 функсия: Ҳис мешавад, Намнокӣ, Шамол -->
     <div class="details-grid">
         <div class="detail-card">
             <div class="detail-label" id="lblFeels">Ҳис мешавад</div>
@@ -470,11 +540,6 @@
             <div class="detail-label" id="lblWind">Шамол</div>
             <div class="detail-value" id="windSpeed">-- км/с</div>
         </div>
-    </div>
-
-    <div class="forecast-section">
-        <div class="forecast-title" id="lblForecast">Пешгӯии 7-рӯза</div>
-        <div class="forecast-list" id="forecastList"></div>
     </div>
 
     <div class="footer-info" id="lastUpdated">Охирин навсозӣ: --:--:--</div>
@@ -493,6 +558,8 @@
             humidity: "Намнокӣ",
             wind: "Шамол",
             windUnit: "км/с",
+            hourly: "Пешгӯии 24-соата",
+            now: "Ҳозир",
             forecast: "Пешгӯии 7-рӯза",
             today: "Имрӯз",
             days: ["Якш", "Душ", "Сеш", "Чор", "Панҷ", "Ҷум", "Шан"],
@@ -515,6 +582,8 @@
             humidity: "Влажность",
             wind: "Ветер",
             windUnit: "км/ч",
+            hourly: "Прогноз на 24 часа",
+            now: "Сейчас",
             forecast: "Прогноз на 7 дней",
             today: "Сегодня",
             days: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
@@ -537,6 +606,8 @@
             humidity: "Namlik",
             wind: "Shamol",
             windUnit: "km/s",
+            hourly: "24 soatlik ob-havo",
+            now: "Hozir",
             forecast: "7 kunlik ob-havo",
             today: "Bugun",
             days: ["Yak", "Dush", "Sesh", "Chor", "Pay", "Jum", "Shan"],
@@ -559,6 +630,8 @@
             humidity: "رطوبت",
             wind: "باد",
             windUnit: "km/h",
+            hourly: "پیش‌بینی ۲۴ ساعته",
+            now: "اکنون",
             forecast: "پیش‌بینی ۷ روزه",
             today: "امروز",
             days: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنج‌شنبه", "جمعه", "شنبه"],
@@ -581,6 +654,8 @@
             humidity: "رطوبت",
             wind: "باد",
             windUnit: "km/h",
+            hourly: "پیش‌بینی ۲۴ ساعته",
+            now: "اکنون",
             forecast: "پیش‌بینی ۷ روزه",
             today: "امروز",
             days: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنج‌شنبه", "جمعه", "شنبه"],
@@ -603,6 +678,8 @@
             humidity: "Humidity",
             wind: "Wind",
             windUnit: "km/h",
+            hourly: "24-Hour Forecast",
+            now: "Now",
             forecast: "7-Day Forecast",
             today: "Today",
             days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
@@ -625,6 +702,8 @@
             humidity: "湿度",
             wind: "风速",
             windUnit: "km/h",
+            hourly: "24小时预报",
+            now: "现在",
             forecast: "7天预报",
             today: "今天",
             days: ["周日", "周一", "周二", "周三", "周四", "周五", "周六"],
@@ -647,6 +726,8 @@
             humidity: "Нымдуулук",
             wind: "Шамал",
             windUnit: "км/с",
+            hourly: "24 сааттык божомол",
+            now: "Азыр",
             forecast: "7 күндүк божомол",
             today: "Бүгүн",
             days: ["Жек", "Дүй", "Шей", "Шар", "Бей", "Жум", "Ишм"],
@@ -669,6 +750,8 @@
             humidity: "Ылғалдылық",
             wind: "Жел",
             windUnit: "км/сағ",
+            hourly: "24 сағаттық болжам",
+            now: "Қазір",
             forecast: "7 күндік болжам",
             today: "Бүгін",
             days: ["Жек", "Дүй", "Сей", "Сәр", "Бей", "Жұм", "Сен"],
@@ -972,6 +1055,7 @@
         document.getElementById('lblFeels').innerText = t.feels;
         document.getElementById('lblHumidity').innerText = t.humidity;
         document.getElementById('lblWind').innerText = t.wind;
+        document.getElementById('lblHourly').innerText = t.hourly;
         document.getElementById('lblForecast').innerText = t.forecast;
         document.getElementById('lblSavedTitle').innerText = t.savedTitle;
         document.getElementById('liveText').innerText = t.live;
@@ -1110,6 +1194,39 @@
         updateConditionText(cur.weather_code);
         updateDynamicBackground(cur.temperature_2m, cur.is_day);
 
+        // Пешгӯии 24-соата
+        if (data.hourly && data.hourly.time) {
+            const hourlyList = document.getElementById('hourlyList');
+            hourlyList.innerHTML = '';
+
+            let startIdx = 0;
+            if (cur.time) {
+                const curHourPrefix = cur.time.slice(0, 13);
+                const foundIdx = data.hourly.time.findIndex(timeStr => timeStr.startsWith(curHourPrefix));
+                if (foundIdx >= 0) startIdx = foundIdx;
+            }
+
+            const endIdx = Math.min(startIdx + 24, data.hourly.time.length);
+            for (let i = startIdx; i < endIdx; i++) {
+                const isNow = (i === startIdx);
+                const timePart = data.hourly.time[i].slice(11, 16);
+                const label = isNow ? t.now : timePart;
+                const isDayHour = data.hourly.is_day ? data.hourly.is_day[i] : 1;
+                const icon = getWeatherIcon(data.hourly.weather_code[i], isDayHour);
+                const tempH = Math.round(data.hourly.temperature_2m[i]);
+
+                const card = document.createElement('div');
+                card.className = 'hourly-item' + (isNow ? ' now' : '');
+                card.innerHTML = `
+                    <span class="hourly-time">${label}</span>
+                    <span class="hourly-icon">${icon}</span>
+                    <span class="hourly-temp">${tempH}°</span>
+                `;
+                hourlyList.appendChild(card);
+            }
+        }
+
+        // Пешгӯии 7-рӯза
         if (data.daily) {
             const list = document.getElementById('forecastList');
             list.innerHTML = '';
@@ -1139,7 +1256,7 @@
     async function fetchWeather() {
         const errorEl = document.getElementById('errorMsg');
         try {
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentLocation.lat}&longitude=${currentLocation.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&_t=${Date.now()}`;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentLocation.lat}&longitude=${currentLocation.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,is_day&forecast_days=7&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&_t=${Date.now()}`;
             const response = await fetch(url);
             if (!response.ok) throw new Error("Weather response error");
             const data = await response.json();
