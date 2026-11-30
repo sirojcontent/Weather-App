@@ -1,312 +1,3 @@
-<!DOCTYPE html>
-<html lang="tg">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Обу Ҳавои Замонавӣ</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            color: #fff;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
-        }
-        .app-container {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            border-radius: 25px;
-            padding: 25px;
-            width: 100%;
-            max-width: 450px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
-        }
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            gap: 10px;
-        }
-        select {
-            background: rgba(0, 0, 0, 0.3);
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 8px 12px;
-            border-radius: 12px;
-            font-size: 14px;
-            outline: none;
-            cursor: pointer;
-        }
-        select option {
-            background: #1e3c72;
-            color: #fff;
-        }
-        .live-badge {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            background: rgba(0, 255, 136, 0.2);
-            padding: 5px 10px;
-            border-radius: 20px;
-            border: 1px solid rgba(0, 255, 136, 0.4);
-        }
-        .dot {
-            width: 8px;
-            height: 8px;
-            background: #00ff88;
-            border-radius: 50%;
-            animation: pulse 1.5s infinite;
-        }
-        @keyframes pulse {
-            0% { transform: scale(0.95); opacity: 0.7; }
-            50% { transform: scale(1.2); opacity: 1; }
-            100% { transform: scale(0.95); opacity: 0.7; }
-        }
-        .search-box {
-            position: relative;
-            margin-bottom: 15px;
-        }
-        .search-input-group {
-            display: flex;
-            gap: 8px;
-        }
-        input {
-            width: 100%;
-            padding: 12px 15px;
-            border-radius: 15px;
-            border: none;
-            background: rgba(255, 255, 255, 0.9);
-            color: #222;
-            font-size: 15px;
-            outline: none;
-        }
-        button {
-            padding: 12px 18px;
-            border-radius: 15px;
-            border: none;
-            background: #00c6ff;
-            color: #fff;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        button:hover {
-            background: #0072ff;
-        }
-        .suggestions {
-            position: absolute;
-            top: 50px;
-            left: 0;
-            right: 0;
-            background: #1a2a4a;
-            border-radius: 12px;
-            max-height: 200px;
-            overflow-y: auto;
-            z-index: 100;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            display: none;
-        }
-        .suggestion-item {
-            padding: 10px 15px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            cursor: pointer;
-            font-size: 14px;
-        }
-        .suggestion-item:hover {
-            background: rgba(255,255,255,0.15);
-        }
-        .quick-cities {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 20px;
-        }
-        .city-chip {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 5px 10px;
-            border-radius: 12px;
-            font-size: 12px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .city-chip:hover {
-            background: rgba(255, 255, 255, 0.3);
-        }
-        .weather-main {
-            text-align: center;
-            margin: 15px 0;
-        }
-        .city-title {
-            font-size: 24px;
-            font-weight: bold;
-        }
-        .country-subtitle {
-            font-size: 13px;
-            opacity: 0.8;
-            margin-bottom: 10px;
-        }
-        .weather-icon {
-            font-size: 65px;
-            margin: 10px 0;
-        }
-        .temp {
-            font-size: 56px;
-            font-weight: bold;
-            line-height: 1;
-        }
-        .condition {
-            font-size: 18px;
-            margin-top: 8px;
-            opacity: 0.95;
-        }
-        .details-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 25px;
-        }
-        .detail-card {
-            background: rgba(0, 0, 0, 0.2);
-            padding: 12px 8px;
-            border-radius: 15px;
-            text-align: center;
-        }
-        .detail-label {
-            font-size: 11px;
-            opacity: 0.75;
-            margin-bottom: 5px;
-        }
-        .detail-value {
-            font-size: 16px;
-            font-weight: bold;
-        }
-        .footer-info {
-            text-align: center;
-            font-size: 11px;
-            opacity: 0.7;
-            margin-top: 18px;
-        }
-    </style>
-</head>
-<body>
-
-<div class="app-container">
-    <div class="top-bar">
-        <select id="langSelect" onchange="changeLanguage()">
-            <option value="tg">🇹🇯 Тоҷикӣ</option>
-            <option value="ru">🇷🇺 Русский</option>
-            <option value="uz">🇺🇿 O'zbekcha</option>
-            <option value="fa_af">🇦🇫 دری (افغانستان)</option>
-            <option value="fa_ir">🇮🇷 فارسی (ایران)</option>
-            <option value="en">🇬🇧 English</option>
-            <option value="zh">🇨🇳 中文 (Хитоӣ)</option>
-            <option value="ky">🇰🇬 Кыргызча</option>
-            <option value="kk">🇰🇿 Қазақша</option>
-        </select>
-
-        <div class="live-badge">
-            <div class="dot"></div>
-            <span id="liveText">LIVE 5с</span>
-        </div>
-    </div>
-
-    <div class="search-box">
-        <div class="search-input-group">
-            <input type="text" id="cityInput" placeholder="Номи шаҳр, ноҳия ё деҳа..." oninput="searchLocations()">
-            <button onclick="searchLocations()" id="searchBtn">🔍</button>
-        </div>
-        <div class="suggestions" id="suggestionsBox"></div>
-    </div>
-
-    <div class="quick-cities">
-        <span class="city-chip" onclick="selectPreset('Dushanbe', 'Тоҷикистон', 38.5598, 68.7870)">Душанбе</span>
-        <span class="city-chip" onclick="selectPreset('Khujand', 'Тоҷикистон', 40.2826, 69.6222)">Хуҷанд</span>
-        <span class="city-chip" onclick="selectPreset('Bokhtar', 'Тоҷикистон', 37.8364, 68.7803)">Бохтар</span>
-        <span class="city-chip" onclick="selectPreset('Kulob', 'Тоҷикистон', 37.9146, 69.7845)">Кӯлоб</span>
-        <span class="city-chip" onclick="selectPreset('Khorugh', 'Тоҷикистон', 37.4897, 71.5530)">Хоруғ</span>
-        <span class="city-chip" onclick="selectPreset('Panjakent', 'Тоҷикистон', 39.4952, 67.6093)">Панҷакент</span>
-        <span class="city-chip" onclick="selectPreset('Istaravshan', 'Тоҷикистон', 39.9142, 69.0033)">Истаравшан</span>
-        <span class="city-chip" onclick="selectPreset('Tursunzoda', 'Тоҷикистон', 38.5127, 68.2316)">Турсунзода</span>
-    </div>
-
-    <div class="weather-main">
-        <div class="city-title" id="cityName">Душанбе</div>
-        <div class="country-subtitle" id="countryName">Тоҷикистон</div>
-        <div class="weather-icon" id="weatherIcon">⛅</div>
-        <div class="temp" id="temperature">--°C</div>
-        <div class="condition" id="weatherCondition">Боргирӣ...</div>
-    </div>
-
-    <div class="details-grid">
-        <div class="detail-card">
-            <div class="detail-label" id="lblFeels">Ҳис мешавад</div>
-            <div class="detail-value" id="feelsLike">--°C</div>
-        </div>
-        <div class="detail-card">
-            <div class="detail-label" id="lblHumidity">Намнокӣ</div>
-            <div class="detail-value" id="humidity">--%</div>
-        </div>
-        <div class="detail-card">
-            <div class="detail-label" id="lblWind">Шамол</div>
-            <div class="detail-value" id="windSpeed">-- км/с</div>
-        </div>
-    </div>
-
-    <div class="footer-info" id="lastUpdated">Навсозӣ: --:--:--</div>
-</div>
-
-<script>
-    const translations = {
-        tg: {
-            placeholder: "Шаҳр, ноҳия ё деҳаро нависед...",
-            feels: "Ҳис мешавад",
-            humidity: "Намнокӣ",
-            wind: "Шамол",
-            updated: "Охирин навсозӣ",
-            live: "Зинда (5с)",
-            codes: { 0: "Осмони соф", 1: "Асосан соф", 2: "Қисман абрнок", 3: "Абрнок", 45: "Туман", 48: "Туман", 51: "Борони майда", 61: "Борон", 63: "Борони сахт", 71: "Барф", 73: "Барфи сахт", 95: "Раъду барқ" }
-        },
-        ru: {
-            placeholder: "Введите город, район или село...",
-            feels: "Ощущается",
-            humidity: "Влажность",
-            wind: "Ветер",
-            updated: "Обновлено",
-            live: "Авто (5с)",
-            codes: { 0: "Ясно", 1: "Малооблачно", 2: "Переменная облачность", 3: "Пасмурно", 45: "Туман", 48: "Туман", 51: "Морось", 61: "Дождь", 63: "Сильный дождь", 71: "Снег", 73: "Сильный снег", 95: "Гроза" }
-        },
-        uz: {
-            placeholder: "Shahar, tuman yoki qishloqni kiriting...",
-            feels: "His qilinadi",
-            humidity: "Namlik",
-            wind: "Shamol",
-            updated: "Yangilandi",
-            live: "Jonli (5s)",
-Ин аст коди тайёр ва пурраи барномаи замонавии обу ҳаво (Web App), ки ҳамаи талаботҳои шуморо иҷро мекунад.
-Он тавассути системаи байналмилалии Open-Meteo кор мекунад, ки бе ягон калиди махфӣ (API Key) маълумоти дақиқи тамоми сайёра, аз ҷумла ҳамаи шаҳру ноҳияҳо ва деҳоти Тоҷикистонро медиҳад.
-
-Хусусиятҳои ин барнома:
-
-• 9 забон: Тоҷикӣ, Русӣ, Ӯзбекӣ, Афғонӣ (Дарӣ), Эронӣ (Форсӣ), Англисӣ, Хитоӣ, Қирғизӣ ва Қазоқӣ.
-• Ҷустуҷӯи дақиқ: Ҳар як деҳа, ноҳия ва шаҳри Тоҷикистон ва ҷаҳонро меёбад (бо координатаҳои дақиқ).
-• Навсозии худкор: Ҳар 5 сония ба таври автоматӣ нав (обновит) мешавад ва ҳангоми ворид шудан ба барнома фавран маълумоти навро мегирад.
-• Дизайни замонавӣ (Glassmorphism): Дар телефон ва компютер зебо ва қулай кушода мешавад.
-
-Коди пурраи барнома (index.html)
-
-Коди зеринро пурра нусхабардорӣ (копировать) кунед:
 html
 <!DOCTYPE html>
 <html lang="tg">
@@ -315,199 +6,37 @@ html
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Обу Ҳавои Замонавӣ</title>
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            color: #fff;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 15px;
-        }
-        .app-container {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            border-radius: 25px;
-            padding: 25px;
-            width: 100%;
-            max-width: 450px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
-        }
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            gap: 10px;
-        }
-        select {
-            background: rgba(0, 0, 0, 0.3);
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 8px 12px;
-            border-radius: 12px;
-            font-size: 14px;
-            outline: none;
-            cursor: pointer;
-        }
-        select option {
-            background: #1e3c72;
-            color: #fff;
-        }
-        .live-badge {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            background: rgba(0, 255, 136, 0.2);
-            padding: 5px 10px;
-            border-radius: 20px;
-            border: 1px solid rgba(0, 255, 136, 0.4);
-        }
-        .dot {
-            width: 8px;
-            height: 8px;
-            background: #00ff88;
-            border-radius: 50%;
-            animation: pulse 1.5s infinite;
-        }
-        @keyframes pulse {
-            0% { transform: scale(0.95); opacity: 0.7; }
-            50% { transform: scale(1.2); opacity: 1; }
-            100% { transform: scale(0.95); opacity: 0.7; }
-        }
-        .search-box {
-            position: relative;
-            margin-bottom: 15px;
-        }
-        .search-input-group {
-            display: flex;
-            gap: 8px;
-        }
-        input {
-            width: 100%;
-            padding: 12px 15px;
-            border-radius: 15px;
-            border: none;
-            background: rgba(255, 255, 255, 0.9);
-            color: #222;
-            font-size: 15px;
-            outline: none;
-        }
-        button {
-            padding: 12px 18px;
-            border-radius: 15px;
-            border: none;
-            background: #00c6ff;
-            color: #fff;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        button:hover {
-            background: #0072ff;
-        }
-        .suggestions {
-            position: absolute;
-            top: 50px;
-            left: 0;
-            right: 0;
-            background: #1a2a4a;
-            border-radius: 12px;
-            max-height: 200px;
-            overflow-y: auto;
-            z-index: 100;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            display: none;
-        }
-        .suggestion-item {
-            padding: 10px 15px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            cursor: pointer;
-            font-size: 14px;
-        }
-        .suggestion-item:hover {
-            background: rgba(255,255,255,0.15);
-        }
-        .quick-cities {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 20px;
-        }
-        .city-chip {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 5px 10px;
-            border-radius: 12px;
-            font-size: 12px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .city-chip:hover {
-            background: rgba(255, 255, 255, 0.3);
-        }
-        .weather-main {
-            text-align: center;
-            margin: 15px 0;
-        }
-        .city-title {
-            font-size: 24px;
-            font-weight: bold;
-        }
-        .country-subtitle {
-            font-size: 13px;
-            opacity: 0.8;
-            margin-bottom: 10px;
-        }
-        .weather-icon {
-            font-size: 65px;
-            margin: 10px 0;
-        }
-        .temp {
-            font-size: 56px;
-            font-weight: bold;
-            line-height: 1;
-        }
-        .condition {
-            font-size: 18px;
-            margin-top: 8px;
-            opacity: 0.95;
-        }
-        .details-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 25px;
-        }
-        .detail-card {
-            background: rgba(0, 0, 0, 0.2);
-            padding: 12px 8px;
-            border-radius: 15px;
-            text-align: center;
-        }
-        .detail-label {
-            font-size: 11px;
-            opacity: 0.75;
-            margin-bottom: 5px;
-        }
-        .detail-value {
-            font-size: 16px;
-            font-weight: bold;
-        }
-        .footer-info {
-            text-align: center;
-            font-size: 11px;
-            opacity: 0.7;
-            margin-top: 18px;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: #fff; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 15px; }
+        .app-container { background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 25px; padding: 25px; width: 100%; max-width: 450px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3); }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 10px; }
+        select { background: rgba(0, 0, 0, 0.3); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); padding: 8px 12px; border-radius: 12px; font-size: 14px; outline: none; cursor: pointer; }
+        select option { background: #1e3c72; color: #fff; }
+        .live-badge { display: flex; align-items: center; gap: 6px; font-size: 12px; background: rgba(0, 255, 136, 0.2); padding: 5px 10px; border-radius: 20px; border: 1px solid rgba(0, 255, 136, 0.4); }
+        .dot { width: 8px; height: 8px; background: #00ff88; border-radius: 50%; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { transform: scale(0.95); opacity: 0.7; } 50% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(0.95); opacity: 0.7; } }
+        .search-box { position: relative; margin-bottom: 15px; }
+        .search-input-group { display: flex; gap: 8px; }
+        input { width: 100%; padding: 12px 15px; border-radius: 15px; border: none; background: rgba(255, 255, 255, 0.9); color: #222; font-size: 15px; outline: none; }
+        button { padding: 12px 18px; border-radius: 15px; border: none; background: #00c6ff; color: #fff; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button:hover { background: #0072ff; }
+        .suggestions { position: absolute; top: 50px; left: 0; right: 0; background: #1a2a4a; border-radius: 12px; max-height: 200px; overflow-y: auto; z-index: 100; box-shadow: 0 10px 25px rgba(0,0,0,0.5); display: none; }
+        .suggestion-item { padding: 10px 15px; border-bottom: 1px solid rgba(255,255,255,0.1); cursor: pointer; font-size: 14px; }
+        .suggestion-item:hover { background: rgba(255,255,255,0.15); }
+        .quick-cities { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+        .city-chip { background: rgba(255, 255, 255, 0.15); padding: 5px 10px; border-radius: 12px; font-size: 12px; cursor: pointer; transition: 0.2s; }
+        .city-chip:hover { background: rgba(255, 255, 255, 0.3); }
+        .weather-main { text-align: center; margin: 15px 0; }
+        .city-title { font-size: 24px; font-weight: bold; }
+        .country-subtitle { font-size: 13px; opacity: 0.8; margin-bottom: 10px; }
+        .weather-icon { font-size: 65px; margin: 10px 0; }
+        .temp { font-size: 56px; font-weight: bold; line-height: 1; }
+        .condition { font-size: 18px; margin-top: 8px; opacity: 0.95; }
+        .details-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 25px; }
+        .detail-card { background: rgba(0, 0, 0, 0.2); padding: 12px 8px; border-radius: 15px; text-align: center; }
+        .detail-label { font-size: 11px; opacity: 0.75; margin-bottom: 5px; }
+        .detail-value { font-size: 16px; font-weight: bold; }
+        .footer-info { text-align: center; font-size: 11px; opacity: 0.7; margin-top: 18px; }
     </style>
 </head>
 <body>
@@ -541,14 +70,14 @@ html
     </div>
 
     <div class="quick-cities">
-        <span class="city-chip" onclick="selectPreset('Dushanbe', 'Тоҷикистон', 38.5598, 68.7870)">Душанбе</span>
-        <span class="city-chip" onclick="selectPreset('Khujand', 'Тоҷикистон', 40.2826, 69.6222)">Хуҷанд</span>
-        <span class="city-chip" onclick="selectPreset('Bokhtar', 'Тоҷикистон', 37.8364, 68.7803)">Бохтар</span>
-        <span class="city-chip" onclick="selectPreset('Kulob', 'Тоҷикистон', 37.9146, 69.7845)">Кӯлоб</span>
-        <span class="city-chip" onclick="selectPreset('Khorugh', 'Тоҷикистон', 37.4897, 71.5530)">Хоруғ</span>
-        <span class="city-chip" onclick="selectPreset('Panjakent', 'Тоҷикистон', 39.4952, 67.6093)">Панҷакент</span>
-        <span class="city-chip" onclick="selectPreset('Istaravshan', 'Тоҷикистон', 39.9142, 69.0033)">Истаравшан</span>
-        <span class="city-chip" onclick="selectPreset('Tursunzoda', 'Тоҷикистон', 38.5127, 68.2316)">Турсунзода</span>
+        <span class="city-chip" onclick="selectPreset('Душанбе', 'Тоҷикистон', 38.5598, 68.7870)">Душанбе</span>
+        <span class="city-chip" onclick="selectPreset('Хуҷанд', 'Тоҷикистон', 40.2826, 69.6222)">Хуҷанд</span>
+        <span class="city-chip" onclick="selectPreset('Бохтар', 'Тоҷикистон', 37.8364, 68.7803)">Бохтар</span>
+        <span class="city-chip" onclick="selectPreset('Кӯлоб', 'Тоҷикистон', 37.9146, 69.7845)">Кӯлоб</span>
+        <span class="city-chip" onclick="selectPreset('Хоруғ', 'Тоҷикистон', 37.4897, 71.5530)">Хоруғ</span>
+        <span class="city-chip" onclick="selectPreset('Панҷакент', 'Тоҷикистон', 39.4952, 67.6093)">Панҷакент</span>
+        <span class="city-chip" onclick="selectPreset('Истаравшан', 'Тоҷикистон', 39.9142, 69.0033)">Истаравшан</span>
+        <span class="city-chip" onclick="selectPreset('Турсунзода', 'Тоҷикистон', 38.5127, 68.2316)">Турсунзода</span>
     </div>
 
     <div class="weather-main">
@@ -579,95 +108,19 @@ html
 
 <script>
     const translations = {
-        tg: {
-            placeholder: "Шаҳр, ноҳия ё деҳаро нависед...",
-            feels: "Ҳис мешавад",
-            humidity: "Намнокӣ",
-            wind: "Шамол",
-            updated: "Охирин навсозӣ",
-            live: "Зинда (5с)",
-            codes: { 0: "Осмони соф", 1: "Асосан соф", 2: "Қисман абрнок", 3: "Абрнок", 45: "Туман", 48: "Туман", 51: "Борони майда", 61: "Борон", 63: "Борони сахт", 71: "Барф", 73: "Барфи сахт", 95: "Раъду барқ" }
-        },
-        ru: {
-            placeholder: "Введите город, район или село...",
-            feels: "Ощущается",
-            humidity: "Влажность",
-            wind: "Ветер",
-            updated: "Обновлено",
-            live: "Авто (5с)",
-            codes: { 0: "Ясно", 1: "Малооблачно", 2: "Переменная облачность", 3: "Пасмурно", 45: "Туман", 48: "Туман", 51: "Морось", 61: "Дождь", 63: "Сильный дождь", 71: "Снег", 73: "Сильный снег", 95: "Гроза" }
-        },
-        uz: {
-            placeholder: "Shahar, tuman yoki qishloqni kiriting...",
-            feels: "His qilinadi",
-            humidity: "Namlik",
-            wind: "Shamol",
-            updated: "Yangilandi",
-            live: "Jonli (5s)",
-codes: { 0: "Ochiq osmon", 1: "Asosan ochiq", 2: "Qisman bulutli", 3: "Bulutli", 45: "Tuman", 48: "Tuman", 51: "Mayda yomg'ir", 61: "Yomg'ir", 63: "Kuchli yomg'ir", 71: "Qor", 73: "Kuchli qor", 95: "Momaqaldiroq" }
-},
-fa_af: {
-placeholder: "نام شهر، ولسوالی یا قریه را بنویسید...",
-feels: "احساس می‌شود",
-humidity: "رطوبت",
-wind: "باد",
-updated: "به‌روزرسانی",
-live: "زنده (۵ث)",
-codes: { 0: "آسمان صاف", 1: "کمی ابری", 2: "نیمه ابری", 3: "ابری", 45: "مه", 48: "مه", 51: "باران خفیف", 61: "باران", 63: "باران شدید", 71: "برف", 73: "برف شدید", 95: "رعد و برق" }
-},
-fa_ir: {
-placeholder: "نام شهر، شهرستان یا روستا را بنویسید...",
-feels: "دمای حسی",
-humidity: "رطوبت",
-wind: "باد",
-updated: "به‌روزرسانی",
-live: "زنده (۵ث)",
-codes: { 0: "آسمان صاف", 1: "کمی ابری", 2: "نیمه ابری", 3: "ابری", 45: "مه", 48: "مه", 51: "نم‌نم باران", 61: "باران", 63: "باران شدید", 71: "برف", 73: "برف سنگین", 95: "رعد و برق" }
-},
-en: {
-placeholder: "Enter city, district, or village...",
-feels: "Feels like",
-humidity: "Humidity",
-wind: "Wind",
-updated: "Updated",
-live: "LIVE (5s)",
-codes: { 0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast", 45: "Fog", 48: "Fog", 51: "Drizzle", 61: "Rain", 63: "Heavy rain", 71: "Snow", 73: "Heavy snow", 95: "Thunderstorm" }
-},
-zh: {
-placeholder: "输入城市、区或村庄...",
-feels: "体感温度",
-humidity: "湿度",
-wind: "风速",
-updated: "更新时间",
-live: "实时 (5秒)",
-codes: { 0: "晴朗", 1: "大部晴朗", 2: "多云", 3: "阴天", 45: "雾", 48: "雾", 51: "毛毛雨", 61: "雨", 63: "大雨", 71: "雪", 73: "大雪", 95: "雷暴" }
-},
-ky: {
-placeholder: "Шаар, район же айылды жазыңыз...",
-feels: "Сезилет",
-humidity: "Нымдуулук",
-wind: "Шамал",
-updated: "Жаңыртылды",
-live: "Түз (5с)",
-codes: { 0: "Ачык асман", 1: "Негизинен ачык", 2: "Бөлүкчө булуттуу", 3: "Булуттуу", 45: "Туман", 48: "Туман", 51: "Майда жамгыр", 61: "Жамгыр", 63: "Катуу жамгыр", 71: "Кар", 73: "Катуу кар", 95: "Чагылган" }
-},
-kk: {
-placeholder: "Қала, аудан немесе ауылды енгізіңіз...",
-feels: "Сезіледі",
-humidity: "Ылғалдылық",
-wind: "Жел",
-updated: "Жаңартылды",
-live: "Тікелей (5с)",
-codes: { 0: "Ашық аспан", 1: "Негізінен ашық", 2: "Алабұлтты", 3: "Бұлтты", 45: "Тұман", 48: "Тұман", 51: "Сіркіреме жаңбыр", 61: "Жаңбыр", 63: "Қатты жаңбыр", 71: "Қар", 73: "Қатты қар", 95: "Найзағай" }
-}
+        tg: { placeholder: "Шаҳр, ноҳия ё деҳаро нависед...", feels: "Ҳис мешавад", humidity: "Намнокӣ", wind: "Шамол", updated: "Охирин навсозӣ", live: "Зинда (5с)", codes: { 0: "Осмони соф", 1: "Асосан соф", 2: "Қисман абрнок", 3: "Абрнок", 45: "Туман", 48: "Туман", 51: "Борони майда", 61: "Борон", 63: "Борони сахт", 71: "Барф", 73: "Барфи сахт", 95: "Раъду барқ" } },
+        ru: { placeholder: "Введите город, район или село...", feels: "Ощущается", humidity: "Влажность", wind: "Ветер", updated: "Обновлено", live: "Авто (5с)", codes: { 0: "Ясно", 1: "Малооблачно", 2: "Переменная облачность", 3: "Пасмурно", 45: "Туман", 48: "Туман", 51: "Морось", 61: "Дождь", 63: "Сильный дождь", 71: "Снег", 73: "Сильный снег", 95: "Гроза" } },
+        uz: { placeholder: "Shahar, tuman yoki qishloqni kiriting...", feels: "His qilinadi", humidity: "Namlik", wind: "Shamol", updated: "Yangilandi", live: "Jonli (5s)", codes: { 0: "Ochiq osmon", 1: "Asosan ochiq", 2: "Qisman bulutli", 3: "Bulutli", 45: "Tuman", 48: "Tuman", 51: "Mayda yomg'ir", 61: "Yomg'ir", 63: "Kuchli yomg'ir", 71: "Qor", 73: "Kuchli qor", 95: "Momaqaldiroq" } },
+        fa_af: { placeholder: "نام شهر، ولسوالی یا قریه را بنویسید...", feels: "احساس می‌شود", humidity: "رطوبت", wind: "باد", updated: "به‌روزرسانی", live: "زنده (۵ث)", codes: { 0: "آسمان صاف", 1: "کمی ابری", 2: "نیمه ابری", 3: "ابری", 45: "مه", 48: "مه", 51: "باران خفیف", 61: "باران", 63: "باران شدید", 71: "برف", 73: "برف شدید", 95: "رعد و برق" } },
+        fa_ir: { placeholder: "نام شهر، شهرستان یا روستا را بنویسید...", feels: "دمای حسی", humidity: "رطوبت", wind: "باد", updated: "به‌روزرسانی", live: "زنده (۵ث)", codes: { 0: "آسمان صاف", 1: "کمی ابری", 2: "نیمه ابری", 3: "ابری", 45: "مه", 48: "مه", 51: "نم‌نم باران", 61: "باران", 63: "باران شدید", 71: "برف", 73: "برف سنگین", 95: "رعد و برق" } },
+        en: { placeholder: "Enter city, district, or village...", feels: "Feels like", humidity: "Humidity", wind: "Wind", updated: "Updated", live: "LIVE (5s)", codes: { 0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast", 45: "Fog", 48: "Fog", 51: "Drizzle", 61: "Rain", 63: "Heavy rain", 71: "Snow", 73: "Heavy snow", 95: "Thunderstorm" } },
+        zh: { placeholder: "输入城市、区或村庄...", feels: "体感温度", humidity: "湿度", wind: "风速", updated: "更新时间", live: "实时 (5秒)", codes: { 0: "晴朗", 1: "大部晴朗", 2: "多云", 3: "阴天", 45: "雾", 48: "雾", 51: "毛毛雨", 61: "雨", 63: "大雨", 71: "雪", 73: "大雪", 95: "雷暴" } },
+        ky: { placeholder: "Шаар, район же айылды жазыңыз...", feels: "Сезилет", humidity: "Нымдуулук", wind: "Шамал", updated: "Жаңыртылды", live: "Түз (5с)", codes: { 0: "Ачык асман", 1: "Негизинен ачык", 2: "Бөлүкчө булуттуу", 3: "Булуттуу", 45: "Туман", 48: "Туман", 51: "Майда жамгыр", 61: "Жамгыр", 63: "Катуу жамгыр", 71: "Кар", 73: "Катуу кар", 95: "Чагылган" } },
+Используйте код с осторожностью.
+kk: { placeholder: "Қала, аудан немесе ауылды енгізіңіз...", feels: "Сезіледі", humidity: "Ылғалдылық", wind: "Жел", updated: "Жаңартылды", live: "Тікелей (5с)", codes: { 0: "Ашық аспан", 1: "Негізінен ашық", 2: "Алабұлтты", 3: "Бұлтты", 45: "Тұман", 48: "Тұман", 51: "Сіркіреме жаңбыр", 61: "Жаңбыр", 63: "Қатты жаңбыр", 71: "Қар", 73: "Қатты қар", 95: "Найзағай" } }
 };
 let currentLang = 'tg';
-let currentLocation = {
-name: 'Душанбе',
-country: 'Тоҷикистон',
-lat: 38.5598,
-lon: 68.7870
-};
+let currentLocation = { name: 'Душанбе', country: 'Тоҷикистон', lat: 38.5598, lon: 68.7870 };
 let lastWeatherCode = 0;
 function getWeatherIcon(code) {
 if (code === 0) return "☀️";
@@ -692,7 +145,7 @@ updateConditionText(lastWeatherCode);
 }
 function updateConditionText(code) {
 const codes = translations[currentLang].codes;
-let text = codes[code] || codes[Math.floor(code / 10) * 10] || codes[2];
+let text = codes[code] || codes[Math.floor(code / 10) * 10] || codes;
 document.getElementById('weatherCondition').innerText = text;
 }
 let searchTimeout;
@@ -700,10 +153,7 @@ function searchLocations() {
 clearTimeout(searchTimeout);
 const query = document.getElementById('cityInput').value.trim();
 const box = document.getElementById('suggestionsBox');
-if (query.length < 2) {
-box.style.display = 'none';
-return;
-}
+if (query.length < 2) { box.style.display = 'none'; return; }
 searchTimeout = setTimeout(async () => {
 try {
 const res = await fetch(https://open-meteo.com{encodeURIComponent(query)}&count=8&language=ru&format=json);
@@ -724,12 +174,8 @@ document.getElementById('cityInput').value = '';
 box.appendChild(div);
 });
 box.style.display = 'block';
-} else {
-box.style.display = 'none';
-}
-} catch (e) {
-console.error("Хатогӣ ҳангоми ҷустуҷӯ:", e);
-}
+} else { box.style.display = 'none'; }
+} catch (e) { console.error(e); }
 }, 300);
 }
 function selectPreset(name, country, lat, lon) {
@@ -752,47 +198,15 @@ document.getElementById('humidity').innerText = ${cur.relative_humidity_2m}%;
 document.getElementById('windSpeed').innerText = ${cur.wind_speed_10m} км/с;
 document.getElementById('weatherIcon').innerText = getWeatherIcon(cur.weather_code);
 updateConditionText(cur.weather_code);
-const now = new Date();
-const timeStr = now.toLocaleTimeString();
-document.getElementById('lastUpdated').innerText = ${translations[currentLang].updated}: ${timeStr};
+document.getElementById('lastUpdated').innerText = ${translations[currentLang].updated}: ${new Date().toLocaleTimeString()};
 }
-} catch (error) {
-console.error("Хатогӣ ҳангоми гирифтани обу ҳаво:", error);
+} catch (error) { console.error(error); }
 }
-}
-// Ҳангоми кушодани барнома фавран кор мекунад
 window.onload = () => {
 changeLanguage();
 fetchWeather();
-// Ҳар 5 сония (5000 миллисония) ба таври худкор нав мешавад
 setInterval(fetchWeather, 5000);
 };
-// Вақте корбар ба барнома бармегардад, фавран нав мешавад
 document.addEventListener("visibilitychange", () => {
-if (!document.hidden) {
-fetchWeather();
-}
+if (!document.hidden) fetchWeather();
 });
-
----
-
-### Чӣ тавр онро ба кор дароред? (Осон ва зуд)
-
-1. **Дар компютер:**
-   * Барномаи **Блокнот (Notepad)**-ро кушоед.
-   * Коди болоро дар он гузоред (Paste).
-   * Ба менюи **Файл -> Сохранить как...** дароед.
-   * Номи файлро **`index.html`** гузоред ва дар поён «Тип файла»-ро **Все файлы (*.*)** интихоб карда, захира кунед.
-   * Ба болои файли `index.html` ду маротиба пахш кунед — барнома дар браузер кушода мешавад!
-
-2. **Дар телефон (Android ё iPhone):**
-   * Шумо метавонед ҳамин файлро ба телефони худ фиристед (масалан тавассути Telegram ба «Saved Messages / Избранное») ва кушоед, ё онро ба ягон хостинги ройгон (ба монанди GitHub Pages ё Netlify) бор кунед, то ҳамчун барномаи ҳақиқӣ дар экрани телефон насб шавад.
-
-<FollowUp>
-Барои он ки барнома боз ҳам мукаммалтар шавад, бигӯед:
-* Оё мехоҳед ба он **пешгӯии 7-рӯза** ва **соатбайъ** низ илова кунам
-* Оё мехоҳед ёд диҳам, ки чӣ тавр онро ба **барномаи Android (APK)** табдил диҳед
-
-Ман метавонам қадами навбатиро фавран иҷро кунам.
-</FollowUp>
-
