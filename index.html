@@ -259,7 +259,7 @@
         }
         .weather-main {
             text-align: center;
-            margin: 12px 0;
+            margin: 16px 0 12px;
         }
         .city-header-row {
             display: inline-flex;
@@ -290,20 +290,27 @@
             font-size: 13px;
             opacity: 0.85;
             margin-top: 3px;
-            margin-bottom: 8px;
+            margin-bottom: 14px;
+        }
+        .weather-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin: 10px 0;
         }
         .weather-icon {
-            font-size: 62px;
-            margin: 8px 0;
+            font-size: 64px;
+            line-height: 1;
         }
         .temp {
-            font-size: 54px;
+            font-size: 56px;
             font-weight: bold;
             line-height: 1;
         }
         .condition {
-            font-size: 17px;
-            margin-top: 8px;
+            font-size: 18px;
+            margin-top: 10px;
             opacity: 0.95;
         }
         .details-grid {
@@ -443,8 +450,10 @@
             <button class="fav-btn" id="favBtn" onclick="toggleSavedPlace()" title="Сабт кардан">☆</button>
         </div>
         <div class="country-subtitle" id="countryName">Тоҷикистон</div>
-        <div class="weather-icon" id="weatherIcon">⛅</div>
-        <div class="temp" id="temperature">--°C</div>
+        <div class="weather-row">
+            <div class="weather-icon" id="weatherIcon">☁️</div>
+            <div class="temp" id="temperature">--°C</div>
+        </div>
         <div class="condition" id="weatherCondition">Боргирӣ...</div>
     </div>
 
