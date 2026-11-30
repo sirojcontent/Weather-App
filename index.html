@@ -420,6 +420,7 @@
         }
         .forecast-center {
             display: inline-flex;
+            flex-direction: row;
             align-items: center;
             justify-content: center;
             gap: 6px;
@@ -430,23 +431,27 @@
             width: 21px;
             height: 21px;
             flex-shrink: 0;
+            display: inline-block;
         }
         .precip-prob {
             color: #7dd3fc;
             font-weight: 700;
             font-size: 11px;
             white-space: nowrap;
+            display: inline-block;
         }
         .precip-rain-amt {
             color: #93c5fd;
             font-size: 10.5px;
             white-space: nowrap;
+            display: inline-block;
         }
         .precip-snow-amt {
             color: #f0f9ff;
             font-weight: 600;
             font-size: 10.5px;
             white-space: nowrap;
+            display: inline-block;
         }
         .forecast-temps {
             text-align: right;
@@ -1418,7 +1423,7 @@
             }
         }
 
-        // Пешгӯии 7-рӯза: чап рӯз, байн иконка + % + мм/см пайи ҳам, рост ҳарорати рӯзу шаб
+        // Пешгӯии 7-рӯза: чап рӯз, байн иконка + % + мм/см пайи ҳам дар як сатр, рост ҳарорат
         if (data.daily) {
             const list = document.getElementById('forecastList');
             list.innerHTML = '';
@@ -1450,11 +1455,7 @@
                 row.className = 'forecast-row';
                 row.innerHTML = `
                     <span class="forecast-day">${dayLabel}</span>
-                    <div class="forecast-center">
-                        ${iconSvg}
-                        ${probText}
-                        ${extraAmt}
-                    </div>
+                    <div class="forecast-center">${iconSvg}${probText}${extraAmt}</div>
                     <span class="forecast-temps">${maxT}° <span class="temp-min">${minT}°</span></span>
                 `;
                 list.appendChild(row);
