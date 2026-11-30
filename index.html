@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="tg">
-<head>
+<head><link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0b1120">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Обу Ҳавои Замонавӣ</title>
@@ -1187,7 +1188,14 @@
             fetchWeather();
         }
     });
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch((err) => {
+        console.error("SW error:", err);
+      });
+    });
+  }
 </script>
-
 </body>
 </html>
