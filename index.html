@@ -19,32 +19,48 @@
             justify-content: center;
             align-items: center;
             padding: 15px;
+            transition: background 0.8s ease;
+        }
+        body.theme-cold {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+        }
+        body.theme-mild {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+        body.theme-warm {
+            background: linear-gradient(135deg, #d38312 0%, #a83279 100%);
+        }
+        body.theme-hot {
+            background: linear-gradient(135deg, #cb2d3e 0%, #ef473a 100%);
+        }
+        body.theme-night {
+            background: linear-gradient(135deg, #090d16 0%, #162238 100%);
         }
         .app-container {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             border: 1px solid rgba(255, 255, 255, 0.25);
             border-radius: 25px;
-            padding: 25px;
+            padding: 22px;
             width: 100%;
-            max-width: 450px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            max-width: 470px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
         }
         .top-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
-            gap: 10px;
+            margin-bottom: 18px;
+            gap: 8px;
         }
         select {
             background: rgba(0, 0, 0, 0.3);
             color: #fff;
             border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 8px 12px;
+            padding: 8px 10px;
             border-radius: 12px;
-            font-size: 14px;
+            font-size: 13px;
             outline: none;
             cursor: pointer;
         }
@@ -52,13 +68,31 @@
             background: #1e3c72;
             color: #fff;
         }
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .gps-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 12px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .gps-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
         .live-badge {
             display: flex;
             align-items: center;
             gap: 6px;
             font-size: 12px;
             background: rgba(0, 255, 136, 0.2);
-            padding: 5px 10px;
+            padding: 6px 10px;
             border-radius: 20px;
             border: 1px solid rgba(0, 255, 136, 0.4);
             cursor: pointer;
@@ -77,7 +111,7 @@
         }
         .search-box {
             position: relative;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
         .search-input-group {
             display: flex;
@@ -88,13 +122,13 @@
             padding: 12px 15px;
             border-radius: 15px;
             border: none;
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.92);
             color: #222;
             font-size: 15px;
             outline: none;
         }
-        button {
-            padding: 12px 18px;
+        .search-btn {
+            padding: 12px 16px;
             border-radius: 15px;
             border: none;
             background: #00c6ff;
@@ -103,7 +137,7 @@
             cursor: pointer;
             transition: 0.2s;
         }
-        button:hover {
+        .search-btn:hover {
             background: #0072ff;
         }
         .suggestions {
@@ -111,12 +145,13 @@
             top: 50px;
             left: 0;
             right: 0;
-            background: #1a2a4a;
-            border-radius: 12px;
-            max-height: 200px;
+            background: #162440;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            max-height: 230px;
             overflow-y: auto;
             z-index: 100;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
             display: none;
         }
         .suggestion-item {
@@ -124,6 +159,9 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             cursor: pointer;
             font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
         .suggestion-item:last-child {
             border-bottom: none;
@@ -131,11 +169,18 @@
         .suggestion-item:hover {
             background: rgba(255, 255, 255, 0.15);
         }
+        .suggestion-tag {
+            font-size: 11px;
+            opacity: 0.7;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
         .quick-cities {
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
         .city-chip {
             background: rgba(255, 255, 255, 0.15);
@@ -150,7 +195,7 @@
         }
         .weather-main {
             text-align: center;
-            margin: 15px 0;
+            margin: 12px 0;
         }
         .city-title {
             font-size: 24px;
@@ -158,20 +203,20 @@
         }
         .country-subtitle {
             font-size: 13px;
-            opacity: 0.8;
-            margin-bottom: 10px;
+            opacity: 0.85;
+            margin-bottom: 8px;
         }
         .weather-icon {
-            font-size: 65px;
-            margin: 10px 0;
+            font-size: 62px;
+            margin: 8px 0;
         }
         .temp {
-            font-size: 56px;
+            font-size: 54px;
             font-weight: bold;
             line-height: 1;
         }
         .condition {
-            font-size: 18px;
+            font-size: 17px;
             margin-top: 8px;
             opacity: 0.95;
         }
@@ -179,39 +224,86 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 10px;
-            margin-top: 25px;
+            margin-top: 20px;
         }
         .detail-card {
-            background: rgba(0, 0, 0, 0.2);
-            padding: 12px 8px;
+            background: rgba(0, 0, 0, 0.22);
+            padding: 11px 8px;
             border-radius: 15px;
             text-align: center;
         }
         .detail-label {
             font-size: 11px;
             opacity: 0.75;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
         .detail-value {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: bold;
+        }
+        .forecast-section {
+            margin-top: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 18px;
+            padding: 14px;
+        }
+        .forecast-title {
+            font-size: 13px;
+            font-weight: bold;
+            opacity: 0.85;
+            margin-bottom: 10px;
+        }
+        .forecast-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .forecast-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .forecast-row:last-child {
+            border-bottom: none;
+        }
+        .forecast-day {
+            width: 38%;
+            font-weight: 500;
+        }
+        .forecast-icon {
+            width: 24%;
+            text-align: center;
+            font-size: 18px;
+        }
+        .forecast-temps {
+            width: 38%;
+            text-align: right;
+            font-weight: bold;
+        }
+        .temp-min {
+            opacity: 0.65;
+            margin-left: 6px;
+            font-weight: normal;
         }
         .footer-info {
             text-align: center;
             font-size: 11px;
             opacity: 0.7;
-            margin-top: 18px;
+            margin-top: 16px;
         }
         .error-msg {
             color: #ffb4b4;
             font-size: 12px;
             text-align: center;
-            margin-top: 8px;
+            margin-top: 6px;
             min-height: 16px;
         }
     </style>
 </head>
-<body>
+<body class="theme-mild">
 
 <div class="app-container" id="appContainer">
     <div class="top-bar">
@@ -227,16 +319,19 @@
             <option value="kk">🇰🇿 Қазақша</option>
         </select>
 
-        <div class="live-badge" onclick="fetchWeather()" title="Навсозии фаврӣ">
-            <div class="dot"></div>
-            <span id="liveText">Зинда</span>
+        <div class="top-actions">
+            <button class="gps-btn" onclick="detectLocation()" id="gpsBtn" title="Макони ман">📍</button>
+            <div class="live-badge" onclick="fetchWeather()" title="Навсозии фаврӣ">
+                <div class="dot"></div>
+                <span id="liveText">Зинда</span>
+            </div>
         </div>
     </div>
 
     <div class="search-box">
         <div class="search-input-group">
             <input type="text" id="cityInput" placeholder="Шаҳр, ноҳия ё деҳаро нависед..." oninput="searchLocations()">
-            <button onclick="searchLocations()" id="searchBtn">🔍</button>
+            <button class="search-btn" onclick="searchLocations()" id="searchBtn">🔍</button>
         </div>
         <div class="suggestions" id="suggestionsBox"></div>
         <div class="error-msg" id="errorMsg"></div>
@@ -249,8 +344,8 @@
         <span class="city-chip" onclick="selectPreset('Кӯлоб', 'Тоҷикистон', 37.9146, 69.7845)">Кӯлоб</span>
         <span class="city-chip" onclick="selectPreset('Хоруғ', 'Тоҷикистон', 37.4897, 71.5530)">Хоруғ</span>
         <span class="city-chip" onclick="selectPreset('Панҷакент', 'Тоҷикистон', 39.4952, 67.6093)">Панҷакент</span>
-        <span class="city-chip" onclick="selectPreset('Истаравшан', 'Тоҷикистон', 39.9142, 69.0033)">Истаравшан</span>
-        <span class="city-chip" onclick="selectPreset('Турсунзода', 'Тоҷикистон', 38.5127, 68.2316)">Турсунзода</span>
+        <span class="city-chip" onclick="selectPreset('Ҳисор', 'Тоҷикистон', 38.5250, 68.5512)">Ҳисор</span>
+        <span class="city-chip" onclick="selectPreset('Ваҳдат', 'Тоҷикистон', 38.5563, 69.0135)">Ваҳдат</span>
     </div>
 
     <div class="weather-main">
@@ -276,6 +371,11 @@
         </div>
     </div>
 
+    <div class="forecast-section">
+        <div class="forecast-title" id="lblForecast">Пешгӯии 7-рӯза</div>
+        <div class="forecast-list" id="forecastList"></div>
+    </div>
+
     <div class="footer-info" id="lastUpdated">Охирин навсозӣ: --:--:--</div>
 </div>
 
@@ -287,9 +387,14 @@
             humidity: "Намнокӣ",
             wind: "Шамол",
             windUnit: "км/с",
+            forecast: "Пешгӯии 7-рӯза",
+            today: "Имрӯз",
+            days: ["Якш", "Душ", "Сеш", "Чор", "Панҷ", "Ҷум", "Шан"],
             updated: "Охирин навсозӣ",
             live: "Зинда",
-            searchError: "Хатогӣ ҳангоми ҷустуҷӯ рух дод.",
+            myLocation: "Макони шумо",
+            notFound: "Макон ёфт нашуд. Номро дигар хел нависед.",
+            gpsError: "Дастрасӣ ба GPS имконнопазир аст.",
             weatherError: "Маълумоти обу ҳаворо гирифтан имкон нашуд.",
             codes: { 0: "Осмони соф", 1: "Асосан соф", 2: "Қисман абрнок", 3: "Абрнок", 45: "Туман", 48: "Туман", 51: "Борони майда", 61: "Борон", 63: "Борони сахт", 71: "Барф", 73: "Барфи сахт", 95: "Раъду барқ" }
         },
@@ -299,9 +404,14 @@
             humidity: "Влажность",
             wind: "Ветер",
             windUnit: "км/ч",
+            forecast: "Прогноз на 7 дней",
+            today: "Сегодня",
+            days: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
             updated: "Обновлено",
             live: "Авто",
-            searchError: "Ошибка при поиске местоположения.",
+            myLocation: "Ваше местоположение",
+            notFound: "Местоположение не найдено.",
+            gpsError: "Не удалось определить геопозицию.",
             weatherError: "Не удалось получить данные о погоде.",
             codes: { 0: "Ясно", 1: "Малооблачно", 2: "Переменная облачность", 3: "Пасмурно", 45: "Туман", 48: "Туман", 51: "Морось", 61: "Дождь", 63: "Сильный дождь", 71: "Снег", 73: "Сильный снег", 95: "Гроза" }
         },
@@ -311,9 +421,14 @@
             humidity: "Namlik",
             wind: "Shamol",
             windUnit: "km/s",
+            forecast: "7 kunlik ob-havo",
+            today: "Bugun",
+            days: ["Yak", "Dush", "Sesh", "Chor", "Pay", "Jum", "Shan"],
             updated: "Yangilandi",
             live: "Jonli",
-            searchError: "Qidiruvda xatolik yuz berdi.",
+            myLocation: "Sizning joylashuvingiz",
+            notFound: "Joy topilmadi.",
+            gpsError: "GPS joylashuvni aniqlab bo'lmadi.",
             weatherError: "Ob-havo ma'lumotlarini olib bo'lmadi.",
             codes: { 0: "Ochiq osmon", 1: "Asosan ochiq", 2: "Qisman bulutli", 3: "Bulutli", 45: "Tuman", 48: "Tuman", 51: "Mayda yomg'ir", 61: "Yomg'ir", 63: "Kuchli yomg'ir", 71: "Qor", 73: "Kuchli qor", 95: "Momaqaldiroq" }
         },
@@ -323,9 +438,14 @@
             humidity: "رطوبت",
             wind: "باد",
             windUnit: "km/h",
+            forecast: "پیش‌بینی ۷ روزه",
+            today: "امروز",
+            days: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنج‌شنبه", "جمعه", "شنبه"],
             updated: "به‌روزرسانی",
             live: "زنده",
-            searchError: "در هنگام جستجو خطا رخ داد.",
+            myLocation: "موقعیت شما",
+            notFound: "موقعیت یافت نشد.",
+            gpsError: "دسترسی به موقعیت جغرافیایی ممکن نیست.",
             weatherError: "دریافت معلومات آب‌وهوا ممکن نشد.",
             codes: { 0: "آسمان صاف", 1: "کمی ابری", 2: "نیمه ابری", 3: "ابری", 45: "مه", 48: "مه", 51: "باران خفیف", 61: "باران", 63: "باران شدید", 71: "برف", 73: "برف شدید", 95: "رعد و برق" }
         },
@@ -335,9 +455,14 @@
             humidity: "رطوبت",
             wind: "باد",
             windUnit: "km/h",
+            forecast: "پیش‌بینی ۷ روزه",
+            today: "امروز",
+            days: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنج‌شنبه", "جمعه", "شنبه"],
             updated: "به‌روزرسانی",
             live: "زنده",
-            searchError: "خطا در هنگام جستجو رخ داد.",
+            myLocation: "موقعیت شما",
+            notFound: "مکان مورد نظر یافت نشد.",
+            gpsError: "دسترسی به موقعیت مکانی امکان‌پذیر نیست.",
             weatherError: "دریافت اطلاعات هواشناسی ممکن نشد.",
             codes: { 0: "آسمان صاف", 1: "کمی ابری", 2: "نیمه ابری", 3: "ابری", 45: "مه", 48: "مه", 51: "نم‌نم باران", 61: "باران", 63: "باران شدید", 71: "برف", 73: "برف سنگین", 95: "رعد و برق" }
         },
@@ -347,9 +472,14 @@
             humidity: "Humidity",
             wind: "Wind",
             windUnit: "km/h",
+            forecast: "7-Day Forecast",
+            today: "Today",
+            days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
             updated: "Updated",
             live: "LIVE",
-            searchError: "Error searching for location.",
+            myLocation: "Your Location",
+            notFound: "Location not found.",
+            gpsError: "Unable to get GPS location.",
             weatherError: "Unable to fetch weather data.",
             codes: { 0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast", 45: "Fog", 48: "Fog", 51: "Drizzle", 61: "Rain", 63: "Heavy rain", 71: "Snow", 73: "Heavy snow", 95: "Thunderstorm" }
         },
@@ -359,9 +489,14 @@
             humidity: "湿度",
             wind: "风速",
             windUnit: "km/h",
+            forecast: "7天预报",
+            today: "今天",
+            days: ["周日", "周一", "周二", "周三", "周四", "周五", "周六"],
             updated: "更新时间",
             live: "实时",
-            searchError: "搜索位置时出错。",
+            myLocation: "当前位置",
+            notFound: "未找到该位置。",
+            gpsError: "无法获取GPS位置。",
             weatherError: "无法获取天气数据。",
             codes: { 0: "晴朗", 1: "大部晴朗", 2: "多云", 3: "阴天", 45: "雾", 48: "雾", 51: "毛毛雨", 61: "雨", 63: "大雨", 71: "雪", 73: "大雪", 95: "雷暴" }
         },
@@ -371,9 +506,14 @@
             humidity: "Нымдуулук",
             wind: "Шамал",
             windUnit: "км/с",
+            forecast: "7 күндүк божомол",
+            today: "Бүгүн",
+            days: ["Жек", "Дүй", "Шей", "Шар", "Бей", "Жум", "Ишм"],
             updated: "Жаңыртылды",
             live: "Түз",
-            searchError: "Издоодо ката кетти.",
+            myLocation: "Сиздин жайгашкан жериңиз",
+            notFound: "Жайгашкан жер табылган жок.",
+            gpsError: "GPS аркылуу аныктоо мүмкүн болбоду.",
             weatherError: "Аба ырайынын маалыматы алынган жок.",
             codes: { 0: "Ачык асман", 1: "Негизинен ачык", 2: "Бөлүкчө булуттуу", 3: "Булуттуу", 45: "Туман", 48: "Туман", 51: "Майда жамгыр", 61: "Жамгыр", 63: "Катуу жамгыр", 71: "Кар", 73: "Катуу кар", 95: "Чагылган" }
         },
@@ -383,25 +523,88 @@
             humidity: "Ылғалдылық",
             wind: "Жел",
             windUnit: "км/сағ",
+            forecast: "7 күндік болжам",
+            today: "Бүгін",
+            days: ["Жек", "Дүй", "Сей", "Сәр", "Бей", "Жұм", "Сен"],
             updated: "Жаңартылды",
             live: "Тікелей",
-            searchError: "Іздеу кезінде қате орын алды.",
+            myLocation: "Сіздің орналасқан жеріңіз",
+            notFound: "Орын табылмады.",
+            gpsError: "GPS орнын анықтау мүмкін болмады.",
             weatherError: "Ауа райы деректерін алу мүмкін болмады.",
             codes: { 0: "Ашық аспан", 1: "Негізінен ашық", 2: "Алабұлтты", 3: "Бұлтты", 45: "Тұман", 48: "Тұман", 51: "Сіркіреме жаңбыр", 61: "Жаңбыр", 63: "Қатты жаңбыр", 71: "Қар", 73: "Қатты қар", 95: "Найзағай" }
         }
     };
 
-    const apiLangMap = {
-        tg: "en",
-        ru: "ru",
-        uz: "uz",
-        fa_af: "fa",
-        fa_ir: "fa",
-        en: "en",
-        zh: "zh",
-        ky: "en",
-        kk: "en"
-    };
+    // Пойгоҳи маҳаллии шаҳру ноҳияҳои Тоҷикистон барои ҷустуҷӯи фаврӣ бо ҳамаи забонҳо
+    const localPlaces = [
+        { name: "Душанбе", sub: "Тоҷикистон", lat: 38.5598, lon: 68.7870, keys: ["душанбе", "dushanbe", "دوشنبه"] },
+        { name: "Хуҷанд", sub: "Суғд, Тоҷикистон", lat: 40.2826, lon: 69.6222, keys: ["хуҷанд", "худжанд", "khujand", "xo'jand", "خجند"] },
+        { name: "Бохтар (Қӯрғонтеппа)", sub: "Хатлон, Тоҷикистон", lat: 37.8364, lon: 68.7803, keys: ["бохтар", "қӯрғонтеппа", "кургантюбе", "bokhtar", "qurgonteppa", "باختر"] },
+        { name: "Кӯлоб", sub: "Хатлон, Тоҷикистон", lat: 37.9146, lon: 69.7845, keys: ["кӯлоб", "куляб", "kulob", "kulyab", "کولاب"] },
+        { name: "Хоруғ", sub: "ВМКБ, Тоҷикистон", lat: 37.4897, lon: 71.5530, keys: ["хоруғ", "хорог", "khorugh", "khorog", "خاروغ"] },
+        { name: "Панҷакент", sub: "Суғд, Тоҷикистон", lat: 39.4952, lon: 67.6093, keys: ["панҷакент", "пенджикент", "panjakent", "panjikent", "پنجکنت"] },
+        { name: "Истаравшан", sub: "Суғд, Тоҷикистон", lat: 39.9142, lon: 69.0033, keys: ["истаравшан", "уратюбе", "istaravshan", "استروشن"] },
+        { name: "Турсунзода", sub: "НТҶ, Тоҷикистон", lat: 38.5127, lon: 68.2316, keys: ["турсунзода", "турсунзаде", "tursunzoda", "tursunzade"] },
+        { name: "Ҳисор", sub: "НТҶ, Тоҷикистон", lat: 38.5250, lon: 68.5512, keys: ["ҳисор", "гиссар", "hisor", "gissar", "حصار"] },
+        { name: "Ваҳдат", sub: "НТҶ, Тоҷикистон", lat: 38.5563, lon: 69.0135, keys: ["ваҳдат", "вахдат", "vahdat", "وحدت"] },
+        { name: "Конибодом", sub: "Суғд, Тоҷикистон", lat: 40.2941, lon: 70.4312, keys: ["конибодом", "канибадам", "konibodom", "kanibadam"] },
+        { name: "Исфара", sub: "Суғд, Тоҷикистон", lat: 40.1265, lon: 70.6253, keys: ["исфара", "isfara", "اسفره"] },
+        { name: "Бӯстон (Чкаловск)", sub: "Суғд, Тоҷикистон", lat: 40.2342, lon: 69.6948, keys: ["бӯстон", "бустон", "чкаловск", "buston"] },
+        { name: "Гулистон (Қайроққум)", sub: "Суғд, Тоҷикистон", lat: 40.2658, lon: 69.8061, keys: ["гулистон", "қайроққум", "кайраккум", "guliston"] },
+        { name: "Норак", sub: "Хатлон, Тоҷикистон", lat: 38.3892, lon: 69.3227, keys: ["норак", "нурек", "norak", "nurek", "نارک"] },
+        { name: "Данғара", sub: "Хатлон, Тоҷикистон", lat: 38.0983, lon: 69.3397, keys: ["данғара", "дангара", "danghara", "dangara", "دنغره"] },
+        { name: "Восеъ", sub: "Хатлон, Тоҷикистон", lat: 37.8039, lon: 69.6442, keys: ["восеъ", "восе", "vose", "واسع"] },
+        { name: "Фархор", sub: "Хатлон, Тоҷикистон", lat: 37.4922, lon: 69.4036, keys: ["фархор", "пархар", "farkhor", "فرخار"] },
+        { name: "Ҳамадонӣ", sub: "Хатлон, Тоҷикистон", lat: 37.6667, lon: 69.6333, keys: ["ҳамадонӣ", "хамадони", "московский", "hamadoni"] },
+        { name: "Ёвон", sub: "Хатлон, Тоҷикистон", lat: 38.3141, lon: 69.0378, keys: ["ёвон", "яван", "yovon", "yavan", "یاوان"] },
+        { name: "Шаҳритус", sub: "Хатлон, Тоҷикистон", lat: 37.2620, lon: 68.1385, keys: ["шаҳритус", "шаартуз", "shahritus", "shaartuz"] },
+        { name: "Қубодиён", sub: "Хатлон, Тоҷикистон", lat: 37.3976, lon: 68.1865, keys: ["қубодиён", "кабодиен", "qubodiyon", "kabodiyon"] },
+        { name: "Рӯдакӣ (Сомониён)", sub: "НТҶ, Тоҷикистон", lat: 38.4414, lon: 68.7753, keys: ["рӯдакӣ", "рудаки", "сомониён", "ленинский", "rudaki"] },
+        { name: "Файзобод", sub: "НТҶ, Тоҷикистон", lat: 38.5442, lon: 69.3186, keys: ["файзобод", "файзабад", "fayzobod", "faizabad"] },
+        { name: "Рашт (Ғарм)", sub: "НТҶ, Тоҷикистон", lat: 39.0287, lon: 70.3744, keys: ["рашт", "ғарм", "гарм", "rasht", "gharm", "رشت"] },
+        { name: "Айнӣ", sub: "Суғд, Тоҷикистон", lat: 39.3941, lon: 68.5377, keys: ["айнӣ", "айни", "ayni", "aini"] },
+        { name: "Мастчоҳ (Бӯстон)", sub: "Суғд, Тоҷикистон", lat: 40.5111, lon: 69.3333, keys: ["мастчоҳ", "матча", "mastchoh"] },
+        { name: "Спитамен (Нов)", sub: "Суғд, Тоҷикистон", lat: 40.1322, lon: 69.3733, keys: ["спитамен", "нов", "нау", "spitamen"] },
+        { name: "Ҷаббор Расулов", sub: "Суғд, Тоҷикистон", lat: 40.1614, lon: 69.5008, keys: ["ҷаббор расулов", "пролетарск", "jabbor rasulov"] },
+        { name: "Бобоҷон Ғафуров", sub: "Суғд, Тоҷикистон", lat: 40.2158, lon: 69.7286, keys: ["бобоҷон ғафуров", "гафуров", "ghafurov"] },
+        { name: "Мурғоб", sub: "ВМКБ, Тоҷикистон", lat: 38.1702, lon: 73.9667, keys: ["мурғоб", "мургаб", "murghob", "murgab"] },
+        { name: "Ишкошим", sub: "ВМКБ, Тоҷикистон", lat: 36.7272, lon: 71.6133, keys: ["ишкошим", "ишкашим", "ishkoshim", "اشکاشم"] },
+        { name: "Рӯшон", sub: "ВМКБ, Тоҷикистон", lat: 37.9461, lon: 71.5578, keys: ["рӯшон", "рушан", "rushon", "rushan"] },
+        { name: "Дарвоз (Қалъаи Хумб)", sub: "ВМКБ, Тоҷикистон", lat: 38.4578, lon: 70.7867, keys: ["дарвоз", "дарваз", "darvoz", "درواز"] }
+    ];
+
+    // Табдили ҳарфҳои махсуси тоҷикӣ, ӯзбекӣ ва қазоқӣ ба русӣ ва лотинӣ барои API
+    function normalizeToRussian(str) {
+        const map = {
+            'ғ': 'г', 'Ғ': 'Г',
+            'ӣ': 'и', 'Ӣ': 'И',
+            'қ': 'к', 'Қ': 'К',
+            'ӯ': 'у', 'Ӯ': 'У',
+            'ҳ': 'х', 'Ҳ': 'Х',
+            'ҷ': 'дж', 'Ҷ': 'Дж',
+            'ў': 'у', 'Ў': 'У',
+            'ә': 'а', 'Ә': 'А',
+            'ң': 'н', 'Ң': 'Н',
+            'ө': 'о', 'Ө': 'О',
+            'ұ': 'у', 'Ұ': 'У',
+            'ү': 'у', 'Ү': 'У',
+            'і': 'и', 'І': 'И',
+            'ъ': '', 'Ъ': ''
+        };
+        return str.split('').map(ch => map[ch] !== undefined ? map[ch] : ch).join('');
+    }
+
+    function cyrillicToLatin(str) {
+        const map = {
+            'а':'a','б':'b','в':'v','г':'g','ғ':'gh','д':'d','е':'e','ё':'yo','ж':'zh','з':'z',
+            'и':'i','ӣ':'i','й':'y','к':'k','қ':'q','л':'l','м':'m','н':'n','ң':'ng','о':'o',
+            'ө':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ӯ':'u','ў':'o','ү':'u','ұ':'u',
+            'ф':'f','х':'kh','ҳ':'h','ц':'ts','ч':'ch','ҷ':'j','ш':'sh','щ':'shch','ъ':'',
+            'ы':'y','ь':'','э':'e','ю':'yu','я':'ya','ә':'a','і':'i'
+        };
+        return str.toLowerCase().split('').map(ch => map[ch] !== undefined ? map[ch] : ch).join('');
+    }
 
     let currentLang = 'tg';
     let currentLocation = {
@@ -410,14 +613,13 @@
         lat: 38.5598,
         lon: 68.7870
     };
-    let lastWeatherCode = 0;
-    let lastWindSpeed = null;
+    let lastWeatherData = null;
     let lastUpdatedTime = null;
     let searchTimeout;
 
-    function getWeatherIcon(code) {
-        if (code === 0) return "☀️";
-        if (code === 1 || code === 2) return "⛅";
+    function getWeatherIcon(code, isDay = 1) {
+        if (code === 0) return isDay ? "☀️" : "🌙";
+        if (code === 1 || code === 2) return isDay ? "⛅" : "☁️";
         if (code === 3) return "☁️";
         if (code >= 45 && code <= 48) return "🌫️";
         if (code >= 51 && code <= 67) return "🌧️";
@@ -425,6 +627,21 @@
         if (code >= 80 && code <= 82) return "🌦️";
         if (code >= 95) return "⛈️";
         return "🌡️";
+    }
+
+    function updateDynamicBackground(temp, isDay) {
+        document.body.className = '';
+        if (isDay === 0) {
+            document.body.classList.add('theme-night');
+        } else if (temp <= 5) {
+            document.body.classList.add('theme-cold');
+        } else if (temp <= 22) {
+            document.body.classList.add('theme-mild');
+        } else if (temp <= 32) {
+            document.body.classList.add('theme-warm');
+        } else {
+            document.body.classList.add('theme-hot');
+        }
     }
 
     function changeLanguage() {
@@ -437,16 +654,13 @@
         document.getElementById('lblFeels').innerText = t.feels;
         document.getElementById('lblHumidity').innerText = t.humidity;
         document.getElementById('lblWind').innerText = t.wind;
+        document.getElementById('lblForecast').innerText = t.forecast;
         document.getElementById('liveText').innerText = t.live;
         document.getElementById('errorMsg').innerText = '';
 
-        if (lastWindSpeed !== null) {
-            document.getElementById('windSpeed').innerText = `${lastWindSpeed} ${t.windUnit}`;
+        if (lastWeatherData) {
+            renderWeather(lastWeatherData);
         }
-        if (lastUpdatedTime) {
-            document.getElementById('lastUpdated').innerText = `${t.updated}: ${lastUpdatedTime}`;
-        }
-        updateConditionText(lastWeatherCode);
     }
 
     function updateConditionText(code) {
@@ -457,49 +671,105 @@
 
     function searchLocations() {
         clearTimeout(searchTimeout);
-        const query = document.getElementById('cityInput').value.trim();
+        const rawQuery = document.getElementById('cityInput').value.trim();
         const box = document.getElementById('suggestionsBox');
         const errorEl = document.getElementById('errorMsg');
         errorEl.innerText = '';
 
-        if (query.length < 2) {
+        if (rawQuery.length < 2) {
             box.style.display = 'none';
             return;
         }
 
         searchTimeout = setTimeout(async () => {
-            try {
-                const apiLang = apiLangMap[currentLang] || 'en';
-                const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=8&language=${apiLang}&format=json`;
-                const res = await fetch(url);
-                if (!res.ok) throw new Error("Network response error");
-                const data = await res.json();
+            const qLower = rawQuery.toLowerCase();
+            const qRu = normalizeToRussian(rawQuery);
+            const qLat = cyrillicToLatin(rawQuery);
 
-                box.innerHTML = '';
-                if (data.results && data.results.length > 0) {
-                    data.results.forEach(place => {
-                        const div = document.createElement('div');
-                        div.className = 'suggestion-item';
-                        const admin = place.admin1 ? `, ${place.admin1}` : '';
-                        const country = place.country ? ` (${place.country})` : '';
-                        div.innerText = `${place.name}${admin}${country}`;
-                        div.onclick = () => {
-                            const subtitle = [place.admin1, place.country].filter(Boolean).join(', ');
-                            selectPreset(place.name, subtitle, place.latitude, place.longitude);
-                            box.style.display = 'none';
-                            document.getElementById('cityInput').value = '';
-                        };
-                        box.appendChild(div);
+            const resultsMap = new Map();
+
+            // 1. Ҷустуҷӯи фаврӣ дар пойгоҳи маҳаллӣ
+            localPlaces.forEach(item => {
+                const match = item.keys.some(k => k.includes(qLower) || k.includes(qRu.toLowerCase()) || k.includes(qLat));
+                if (match) {
+                    const key = `${item.lat.toFixed(2)}_${item.lon.toFixed(2)}`;
+                    resultsMap.set(key, {
+                        name: item.name,
+                        subtitle: item.sub,
+                        lat: item.lat,
+                        lon: item.lon,
+                        tag: "🇹🇯"
                     });
-                    box.style.display = 'block';
-                } else {
-                    box.style.display = 'none';
                 }
-            } catch (e) {
-                console.error("Хатогӣ ҳангоми ҷустуҷӯ:", e);
-                errorEl.innerText = translations[currentLang].searchError;
+            });
+
+            // 2. Ҷустуҷӯи параллел дар API бо вариантҳои гуногун (аслӣ, русӣ, лотинӣ)
+            const queries = [...new Set([rawQuery, qRu, qLat])].filter(q => q.length >= 2);
+            const requests = queries.map(q =>
+                fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=ru&format=json`)
+                    .then(r => r.ok ? r.json() : null)
+                    .catch(() => null)
+            );
+
+            const responses = await Promise.all(requests);
+            responses.forEach(data => {
+                if (data && data.results) {
+                    data.results.forEach(place => {
+                        const key = `${place.latitude.toFixed(2)}_${place.longitude.toFixed(2)}`;
+                        if (!resultsMap.has(key)) {
+                            const subtitle = [place.admin1, place.country].filter(Boolean).join(', ');
+                            resultsMap.set(key, {
+                                name: place.name,
+                                subtitle: subtitle,
+                                lat: place.latitude,
+                                lon: place.longitude,
+                                tag: place.country_code || ""
+                            });
+                        }
+                    });
+                }
+            });
+
+            box.innerHTML = '';
+            if (resultsMap.size > 0) {
+                resultsMap.forEach(place => {
+                    const div = document.createElement('div');
+                    div.className = 'suggestion-item';
+                    div.innerHTML = `
+                        <span>${place.name}${place.subtitle ? ' — <small style="opacity:0.75">' + place.subtitle + '</small>' : ''}</span>
+                        ${place.tag ? `<span class="suggestion-tag">${place.tag}</span>` : ''}
+                    `;
+                    div.onclick = () => {
+                        selectPreset(place.name, place.subtitle, place.lat, place.lon);
+                        box.style.display = 'none';
+                        document.getElementById('cityInput').value = '';
+                    };
+                    box.appendChild(div);
+                });
+                box.style.display = 'block';
+            } else {
+                box.style.display = 'none';
+                errorEl.innerText = translations[currentLang].notFound;
             }
         }, 300);
+    }
+
+    function detectLocation() {
+        const errorEl = document.getElementById('errorMsg');
+        if (!navigator.geolocation) {
+            errorEl.innerText = translations[currentLang].gpsError;
+            return;
+        }
+        navigator.geolocation.getCurrentPosition(
+            async (pos) => {
+                const lat = pos.coords.latitude;
+                const lon = pos.coords.longitude;
+                selectPreset(translations[currentLang].myLocation, `${lat.toFixed(3)}, ${lon.toFixed(3)}`, lat, lon);
+            },
+            () => {
+                errorEl.innerText = translations[currentLang].gpsError;
+            }
+        );
     }
 
     function selectPreset(name, country, lat, lon) {
@@ -510,30 +780,56 @@
         fetchWeather();
     }
 
+    function renderWeather(data) {
+        const t = translations[currentLang];
+        const cur = data.current;
+
+        document.getElementById('temperature').innerText = `${Math.round(cur.temperature_2m)}°C`;
+        document.getElementById('feelsLike').innerText = `${Math.round(cur.apparent_temperature)}°C`;
+        document.getElementById('humidity').innerText = `${cur.relative_humidity_2m}%`;
+        document.getElementById('windSpeed').innerText = `${cur.wind_speed_10m} ${t.windUnit}`;
+        document.getElementById('weatherIcon').innerText = getWeatherIcon(cur.weather_code, cur.is_day);
+        updateConditionText(cur.weather_code);
+        updateDynamicBackground(cur.temperature_2m, cur.is_day);
+
+        if (data.daily) {
+            const list = document.getElementById('forecastList');
+            list.innerHTML = '';
+            for (let i = 0; i < data.daily.time.length; i++) {
+                const dateObj = new Date(data.daily.time[i] + "T00:00:00");
+                const dayLabel = i === 0 ? t.today : t.days[dateObj.getDay()];
+                const icon = getWeatherIcon(data.daily.weather_code[i], 1);
+                const maxT = Math.round(data.daily.temperature_2m_max[i]);
+                const minT = Math.round(data.daily.temperature_2m_min[i]);
+
+                const row = document.createElement('div');
+                row.className = 'forecast-row';
+                row.innerHTML = `
+                    <span class="forecast-day">${dayLabel}</span>
+                    <span class="forecast-icon">${icon}</span>
+                    <span class="forecast-temps">${maxT}° <span class="temp-min">${minT}°</span></span>
+                `;
+                list.appendChild(row);
+            }
+        }
+
+        if (lastUpdatedTime) {
+            document.getElementById('lastUpdated').innerText = `${t.updated}: ${lastUpdatedTime}`;
+        }
+    }
+
     async function fetchWeather() {
         const errorEl = document.getElementById('errorMsg');
         try {
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentLocation.lat}&longitude=${currentLocation.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto&_t=${Date.now()}`;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentLocation.lat}&longitude=${currentLocation.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&_t=${Date.now()}`;
             const response = await fetch(url);
             if (!response.ok) throw new Error("Weather response error");
             const data = await response.json();
 
             if (data && data.current) {
-                const cur = data.current;
-                const t = translations[currentLang];
-                lastWeatherCode = cur.weather_code;
-                lastWindSpeed = cur.wind_speed_10m;
-
-                document.getElementById('temperature').innerText = `${Math.round(cur.temperature_2m)}°C`;
-                document.getElementById('feelsLike').innerText = `${Math.round(cur.apparent_temperature)}°C`;
-                document.getElementById('humidity').innerText = `${cur.relative_humidity_2m}%`;
-                document.getElementById('windSpeed').innerText = `${cur.wind_speed_10m} ${t.windUnit}`;
-                document.getElementById('weatherIcon').innerText = getWeatherIcon(cur.weather_code);
-                updateConditionText(cur.weather_code);
-
-                const now = new Date();
-                lastUpdatedTime = now.toLocaleTimeString();
-                document.getElementById('lastUpdated').innerText = `${t.updated}: ${lastUpdatedTime}`;
+                lastWeatherData = data;
+                lastUpdatedTime = new Date().toLocaleTimeString();
+                renderWeather(data);
                 errorEl.innerText = '';
             }
         } catch (error) {
@@ -553,7 +849,6 @@
     window.onload = () => {
         changeLanguage();
         fetchWeather();
-        // Навсозии худкор ҳар 60 сония (барои пешгирии маҳдудияти дархостҳои API)
         setInterval(fetchWeather, 60000);
     };
 
