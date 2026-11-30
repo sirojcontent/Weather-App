@@ -1,6 +1,8 @@
-const CACHE_NAME = "weather-pwa-v2";
+const CACHE_NAME = "weather-pwa-v3";
+const ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
+  event.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)));
   self.skipWaiting();
 });
 
