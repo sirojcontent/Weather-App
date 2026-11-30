@@ -171,39 +171,95 @@
         }
         .suggestion-tag {
             font-size: 11px;
-            opacity: 0.7;
+            opacity: 0.75;
             background: rgba(255, 255, 255, 0.12);
             padding: 2px 6px;
             border-radius: 6px;
         }
-        .quick-cities {
+        .saved-section {
+            margin-bottom: 16px;
+        }
+        .saved-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            opacity: 0.85;
+            margin-bottom: 8px;
+        }
+        .saved-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 18px;
+            gap: 7px;
         }
-        .city-chip {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 5px 10px;
-            border-radius: 12px;
+        .saved-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 11px;
+            border-radius: 14px;
             font-size: 12px;
             cursor: pointer;
             transition: 0.2s;
         }
-        .city-chip:hover {
+        .saved-chip:hover {
             background: rgba(255, 255, 255, 0.3);
+        }
+        .saved-chip.active {
+            background: rgba(0, 198, 255, 0.35);
+            border-color: #00c6ff;
+            font-weight: bold;
+        }
+        .remove-saved {
+            font-size: 13px;
+            opacity: 0.7;
+            padding: 0 2px;
+            cursor: pointer;
+        }
+        .remove-saved:hover {
+            opacity: 1;
+            color: #ff9e9e;
+        }
+        .empty-saved {
+            font-size: 12px;
+            opacity: 0.65;
+            font-style: italic;
         }
         .weather-main {
             text-align: center;
             margin: 12px 0;
         }
+        .city-header-row {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
         .city-title {
             font-size: 24px;
             font-weight: bold;
         }
+        .fav-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffd54f;
+            font-size: 18px;
+            line-height: 1;
+            padding: 5px 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .fav-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+            transform: scale(1.05);
+        }
         .country-subtitle {
             font-size: 13px;
             opacity: 0.85;
+            margin-top: 3px;
             margin-bottom: 8px;
         }
         .weather-icon {
@@ -320,7 +376,7 @@
         </select>
 
         <div class="top-actions">
-            <button class="gps-btn" onclick="detectLocation()" id="gpsBtn" title="Макони ман">📍</button>
+            <button class="gps-btn" onclick="detectLocation(true)" id="gpsBtn" title="Макони ман">📍</button>
             <div class="live-badge" onclick="fetchWeather()" title="Навсозии фаврӣ">
                 <div class="dot"></div>
                 <span id="liveText">Зинда</span>
@@ -336,8 +392,19 @@
         <div class="suggestions" id="suggestionsBox"></div>
         <div class="error-msg" id="errorMsg"></div>
     </div>
+
+    <div class="saved-section">
+        <div class="saved-header">
+            <span id="lblSavedTitle">Ҷойҳои сабтшуда</span>
+        </div>
+        <div class="saved-list" id="savedList"></div>
+    </div>
+
     <div class="weather-main">
-        <div class="city-title" id="cityName">Душанбе</div>
+        <div class="city-header-row">
+            <div class="city-title" id="cityName">Душанбе</div>
+            <button class="fav-btn" id="favBtn" onclick="toggleSavedPlace()" title="Сабт кардан">☆</button>
+        </div>
         <div class="country-subtitle" id="countryName">Тоҷикистон</div>
         <div class="weather-icon" id="weatherIcon">⛅</div>
         <div class="temp" id="temperature">--°C</div>
@@ -368,6 +435,10 @@
 </div>
 
 <script>
+    const STORAGE_LAST_LOC = "weather_app_last_location_v1";
+    const STORAGE_SAVED_PLACES = "weather_app_saved_places_v1";
+    const STORAGE_LANG = "weather_app_lang_v1";
+
     const translations = {
         tg: {
             placeholder: "Шаҳр, ноҳия ё деҳаро нависед...",
@@ -380,6 +451,10 @@
             days: ["Якш", "Душ", "Сеш", "Чор", "Панҷ", "Ҷум", "Шан"],
             updated: "Охирин навсозӣ",
             live: "Зинда",
+            savedTitle: "Ҷойҳои сабтшуда",
+            emptySaved: "Ҳанӯз ҷое сабт нашудааст. Барои сабт ☆-ро пахш кунед.",
+            saveBtnTitle: "Ин маконро сабт кунед",
+            removeBtnTitle: "Аз рӯйхат нест кунед",
             myLocation: "Макони шумо",
             notFound: "Макон ёфт нашуд. Номро дигар хел нависед.",
             gpsError: "Дастрасӣ ба GPS имконнопазир аст.",
@@ -397,6 +472,10 @@
             days: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
             updated: "Обновлено",
             live: "Авто",
+            savedTitle: "Сохранённые места",
+            emptySaved: "Пока нет сохранённых мест. Нажмите ☆, чтобы сохранить.",
+            saveBtnTitle: "Сохранить место",
+            removeBtnTitle: "Удалить из списка",
             myLocation: "Ваше местоположение",
             notFound: "Местоположение не найдено.",
             gpsError: "Не удалось определить геопозицию.",
@@ -414,6 +493,10 @@
             days: ["Yak", "Dush", "Sesh", "Chor", "Pay", "Jum", "Shan"],
             updated: "Yangilandi",
             live: "Jonli",
+            savedTitle: "Saqlangan joylar",
+            emptySaved: "Hali joy saqlanmagan. Saqlash uchun ☆ bosing.",
+            saveBtnTitle: "Joyni saqlash",
+            removeBtnTitle: "Ro'yxatdan o'chirish",
             myLocation: "Sizning joylashuvingiz",
             notFound: "Joy topilmadi.",
             gpsError: "GPS joylashuvni aniqlab bo'lmadi.",
@@ -431,6 +514,10 @@
             days: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنج‌شنبه", "جمعه", "شنبه"],
             updated: "به‌روزرسانی",
             live: "زنده",
+            savedTitle: "مکان‌های ذخیره‌شده",
+            emptySaved: "هنوز مکانی ذخیره نشده است. برای ذخیره ☆ را بزنید.",
+            saveBtnTitle: "ذخیره کردن مکان",
+            removeBtnTitle: "حذف از فهرست",
             myLocation: "موقعیت شما",
             notFound: "موقعیت یافت نشد.",
             gpsError: "دسترسی به موقعیت جغرافیایی ممکن نیست.",
@@ -448,6 +535,10 @@
             days: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنج‌شنبه", "جمعه", "شنبه"],
             updated: "به‌روزرسانی",
             live: "زنده",
+            savedTitle: "مکان‌های ذخیره‌شده",
+            emptySaved: "هنوز مکانی ذخیره نشده است. برای ذخیره ☆ را بزنید.",
+            saveBtnTitle: "ذخیره مکان",
+            removeBtnTitle: "حذف از لیست",
             myLocation: "موقعیت شما",
             notFound: "مکان مورد نظر یافت نشد.",
             gpsError: "دسترسی به موقعیت مکانی امکان‌پذیر نیست.",
@@ -465,6 +556,10 @@
             days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
             updated: "Updated",
             live: "LIVE",
+            savedTitle: "Saved Places",
+            emptySaved: "No saved places yet. Tap ☆ to save this location.",
+            saveBtnTitle: "Save location",
+            removeBtnTitle: "Remove from saved",
             myLocation: "Your Location",
             notFound: "Location not found.",
             gpsError: "Unable to get GPS location.",
@@ -482,6 +577,10 @@
             days: ["周日", "周一", "周二", "周三", "周四", "周五", "周六"],
             updated: "更新时间",
             live: "实时",
+            savedTitle: "已保存地点",
+            emptySaved: "还没有保存地点。点击 ☆ 保存当前地点。",
+            saveBtnTitle: "保存地点",
+            removeBtnTitle: "从列表中删除",
             myLocation: "当前位置",
             notFound: "未找到该位置。",
             gpsError: "无法获取GPS位置。",
@@ -499,6 +598,10 @@
             days: ["Жек", "Дүй", "Шей", "Шар", "Бей", "Жум", "Ишм"],
             updated: "Жаңыртылды",
             live: "Түз",
+            savedTitle: "Сакталган жерлер",
+            emptySaved: "Азырынча жер сактала элек. Сактоо үчүн ☆ басыңыз.",
+            saveBtnTitle: "Жерди сактоо",
+            removeBtnTitle: "Тизмеден өчүрүү",
             myLocation: "Сиздин жайгашкан жериңиз",
             notFound: "Жайгашкан жер табылган жок.",
             gpsError: "GPS аркылуу аныктоо мүмкүн болбоду.",
@@ -516,6 +619,10 @@
             days: ["Жек", "Дүй", "Сей", "Сәр", "Бей", "Жұм", "Сен"],
             updated: "Жаңартылды",
             live: "Тікелей",
+            savedTitle: "Сақталған орындар",
+            emptySaved: "Әзірге сақталған орын жоқ. Сақтау үшін ☆ басыңыз.",
+            saveBtnTitle: "Орынды сақтау",
+            removeBtnTitle: "Тізімнен өшіру",
             myLocation: "Сіздің орналасқан жеріңіз",
             notFound: "Орын табылмады.",
             gpsError: "GPS орнын анықтау мүмкін болмады.",
@@ -524,7 +631,6 @@
         }
     };
 
-    // Пойгоҳи маҳаллии шаҳру ноҳияҳои Тоҷикистон барои ҷустуҷӯи фаврӣ бо ҳамаи забонҳо
     const localPlaces = [
         { name: "Душанбе", sub: "Тоҷикистон", lat: 38.5598, lon: 68.7870, keys: ["душанбе", "dushanbe", "دوشنبه"] },
         { name: "Хуҷанд", sub: "Суғд, Тоҷикистон", lat: 40.2826, lon: 69.6222, keys: ["хуҷанд", "худжанд", "khujand", "xo'jand", "خجند"] },
@@ -538,8 +644,8 @@
         { name: "Ваҳдат", sub: "НТҶ, Тоҷикистон", lat: 38.5563, lon: 69.0135, keys: ["ваҳдат", "вахдат", "vahdat", "وحدت"] },
         { name: "Конибодом", sub: "Суғд, Тоҷикистон", lat: 40.2941, lon: 70.4312, keys: ["конибодом", "канибадам", "konibodom", "kanibadam"] },
         { name: "Исфара", sub: "Суғд, Тоҷикистон", lat: 40.1265, lon: 70.6253, keys: ["исфара", "isfara", "اسفره"] },
-        { name: "Бӯстон (Чкаловск)", sub: "Суғд, Тоҷикистон", lat: 40.2342, lon: 69.6948, keys: ["бӯстон", "бустон", "чкаловск", "buston"] },
-        { name: "Гулистон (Қайроққум)", sub: "Суғд, Тоҷикистон", lat: 40.2658, lon: 69.8061, keys: ["гулистон", "қайроққум", "кайраккум", "guliston"] },
+        { name: "Бӯстон", sub: "Суғд, Тоҷикистон", lat: 40.2342, lon: 69.6948, keys: ["бӯстон", "бустон", "чкаловск", "buston"] },
+        { name: "Гулистон", sub: "Суғд, Тоҷикистон", lat: 40.2658, lon: 69.8061, keys: ["гулистон", "қайроққум", "кайраккум", "guliston"] },
         { name: "Норак", sub: "Хатлон, Тоҷикистон", lat: 38.3892, lon: 69.3227, keys: ["норак", "нурек", "norak", "nurek", "نارک"] },
         { name: "Данғара", sub: "Хатлон, Тоҷикистон", lat: 38.0983, lon: 69.3397, keys: ["данғара", "дангара", "danghara", "dangara", "دنغره"] },
         { name: "Восеъ", sub: "Хатлон, Тоҷикистон", lat: 37.8039, lon: 69.6442, keys: ["восеъ", "восе", "vose", "واسع"] },
@@ -548,37 +654,27 @@
         { name: "Ёвон", sub: "Хатлон, Тоҷикистон", lat: 38.3141, lon: 69.0378, keys: ["ёвон", "яван", "yovon", "yavan", "یاوان"] },
         { name: "Шаҳритус", sub: "Хатлон, Тоҷикистон", lat: 37.2620, lon: 68.1385, keys: ["шаҳритус", "шаартуз", "shahritus", "shaartuz"] },
         { name: "Қубодиён", sub: "Хатлон, Тоҷикистон", lat: 37.3976, lon: 68.1865, keys: ["қубодиён", "кабодиен", "qubodiyon", "kabodiyon"] },
-        { name: "Рӯдакӣ (Сомониён)", sub: "НТҶ, Тоҷикистон", lat: 38.4414, lon: 68.7753, keys: ["рӯдакӣ", "рудаки", "сомониён", "ленинский", "rudaki"] },
+        { name: "Рӯдакӣ", sub: "НТҶ, Тоҷикистон", lat: 38.4414, lon: 68.7753, keys: ["рӯдакӣ", "рудаки", "сомониён", "ленинский", "rudaki"] },
         { name: "Файзобод", sub: "НТҶ, Тоҷикистон", lat: 38.5442, lon: 69.3186, keys: ["файзобод", "файзабад", "fayzobod", "faizabad"] },
-        { name: "Рашт (Ғарм)", sub: "НТҶ, Тоҷикистон", lat: 39.0287, lon: 70.3744, keys: ["рашт", "ғарм", "гарм", "rasht", "gharm", "رشت"] },
+        { name: "Рашт", sub: "НТҶ, Тоҷикистон", lat: 39.0287, lon: 70.3744, keys: ["рашт", "ғарм", "гарм", "rasht", "gharm", "رشت"] },
         { name: "Айнӣ", sub: "Суғд, Тоҷикистон", lat: 39.3941, lon: 68.5377, keys: ["айнӣ", "айни", "ayni", "aini"] },
-        { name: "Мастчоҳ (Бӯстон)", sub: "Суғд, Тоҷикистон", lat: 40.5111, lon: 69.3333, keys: ["мастчоҳ", "матча", "mastchoh"] },
-        { name: "Спитамен (Нов)", sub: "Суғд, Тоҷикистон", lat: 40.1322, lon: 69.3733, keys: ["спитамен", "нов", "нау", "spitamen"] },
+        { name: "Мастчоҳ", sub: "Суғд, Тоҷикистон", lat: 40.5111, lon: 69.3333, keys: ["мастчоҳ", "матча", "mastchoh"] },
+        { name: "Спитамен", sub: "Суғд, Тоҷикистон", lat: 40.1322, lon: 69.3733, keys: ["спитамен", "нов", "нау", "spitamen"] },
         { name: "Ҷаббор Расулов", sub: "Суғд, Тоҷикистон", lat: 40.1614, lon: 69.5008, keys: ["ҷаббор расулов", "пролетарск", "jabbor rasulov"] },
         { name: "Бобоҷон Ғафуров", sub: "Суғд, Тоҷикистон", lat: 40.2158, lon: 69.7286, keys: ["бобоҷон ғафуров", "гафуров", "ghafurov"] },
         { name: "Мурғоб", sub: "ВМКБ, Тоҷикистон", lat: 38.1702, lon: 73.9667, keys: ["мурғоб", "мургаб", "murghob", "murgab"] },
         { name: "Ишкошим", sub: "ВМКБ, Тоҷикистон", lat: 36.7272, lon: 71.6133, keys: ["ишкошим", "ишкашим", "ishkoshim", "اشکاشم"] },
         { name: "Рӯшон", sub: "ВМКБ, Тоҷикистон", lat: 37.9461, lon: 71.5578, keys: ["рӯшон", "рушан", "rushon", "rushan"] },
-        { name: "Дарвоз (Қалъаи Хумб)", sub: "ВМКБ, Тоҷикистон", lat: 38.4578, lon: 70.7867, keys: ["дарвоз", "дарваз", "darvoz", "درواز"] }
+        { name: "Дарвоз", sub: "ВМКБ, Тоҷикистон", lat: 38.4578, lon: 70.7867, keys: ["дарвоз", "дарваз", "darvoz", "درواز"] }
     ];
 
-    // Табдили ҳарфҳои махсуси тоҷикӣ, ӯзбекӣ ва қазоқӣ ба русӣ ва лотинӣ барои API
     function normalizeToRussian(str) {
         const map = {
-            'ғ': 'г', 'Ғ': 'Г',
-            'ӣ': 'и', 'Ӣ': 'И',
-            'қ': 'к', 'Қ': 'К',
-            'ӯ': 'у', 'Ӯ': 'У',
-            'ҳ': 'х', 'Ҳ': 'Х',
-            'ҷ': 'дж', 'Ҷ': 'Дж',
-            'ў': 'у', 'Ў': 'У',
-            'ә': 'а', 'Ә': 'А',
-            'ң': 'н', 'Ң': 'Н',
-            'ө': 'о', 'Ө': 'О',
-            'ұ': 'у', 'Ұ': 'У',
-            'ү': 'у', 'Ү': 'У',
-            'і': 'и', 'І': 'И',
-            'ъ': '', 'Ъ': ''
+            'ғ': 'г', 'Ғ': 'Г', 'ӣ': 'и', 'Ӣ': 'И', 'қ': 'к', 'Қ': 'К',
+            'ӯ': 'у', 'Ӯ': 'У', 'ҳ': 'х', 'Ҳ': 'Х', 'ҷ': 'дж', 'Ҷ': 'Дж',
+            'ў': 'у', 'Ў': 'У', 'ә': 'а', 'Ә': 'А', 'ң': 'н', 'Ң': 'Н',
+            'ө': 'о', 'Ө': 'О', 'ұ': 'у', 'Ұ': 'У', 'ү': 'у', 'Ү': 'У',
+            'і': 'и', 'І': 'И', 'ъ': '', 'Ъ': ''
         };
         return str.split('').map(ch => map[ch] !== undefined ? map[ch] : ch).join('');
     }
@@ -594,16 +690,110 @@
         return str.toLowerCase().split('').map(ch => map[ch] !== undefined ? map[ch] : ch).join('');
     }
 
-    let currentLang = 'tg';
+    let currentLang = localStorage.getItem(STORAGE_LANG) || 'tg';
     let currentLocation = {
         name: 'Душанбе',
         country: 'Тоҷикистон',
         lat: 38.5598,
         lon: 68.7870
     };
+    let savedPlaces = [];
     let lastWeatherData = null;
     let lastUpdatedTime = null;
     let searchTimeout;
+
+    function loadSavedPlaces() {
+        try {
+            const raw = localStorage.getItem(STORAGE_SAVED_PLACES);
+            savedPlaces = raw ? JSON.parse(raw) : [];
+        } catch (e) {
+            savedPlaces = [];
+        }
+    }
+
+    function persistSavedPlaces() {
+        try {
+            localStorage.setItem(STORAGE_SAVED_PLACES, JSON.stringify(savedPlaces));
+        } catch (e) {}
+    }
+
+    function persistLastLocation(loc) {
+        try {
+            localStorage.setItem(STORAGE_LAST_LOC, JSON.stringify(loc));
+        } catch (e) {}
+    }
+
+    function isSamePlace(a, b) {
+        if (!a || !b) return false;
+        return Number(a.lat).toFixed(2) === Number(b.lat).toFixed(2) &&
+               Number(a.lon).toFixed(2) === Number(b.lon).toFixed(2);
+    }
+
+    function updateFavButton() {
+        const t = translations[currentLang];
+        const btn = document.getElementById('favBtn');
+        const exists = savedPlaces.some(p => isSamePlace(p, currentLocation));
+        btn.innerText = exists ? "★" : "☆";
+        btn.title = t.saveBtnTitle;
+    }
+
+    function toggleSavedPlace() {
+        const idx = savedPlaces.findIndex(p => isSamePlace(p, currentLocation));
+        if (idx >= 0) {
+            savedPlaces.splice(idx, 1);
+        } else {
+            savedPlaces.unshift({
+                name: currentLocation.name,
+                country: currentLocation.country,
+                lat: currentLocation.lat,
+                lon: currentLocation.lon
+            });
+        }
+        persistSavedPlaces();
+        renderSavedPlaces();
+        updateFavButton();
+    }
+
+    function removeSavedPlace(index, event) {
+        event.stopPropagation();
+        savedPlaces.splice(index, 1);
+        persistSavedPlaces();
+        renderSavedPlaces();
+        updateFavButton();
+    }
+
+    function renderSavedPlaces() {
+        const t = translations[currentLang];
+        const container = document.getElementById('savedList');
+        container.innerHTML = '';
+
+        if (!savedPlaces.length) {
+            const empty = document.createElement('div');
+            empty.className = 'empty-saved';
+            empty.innerText = t.emptySaved;
+            container.appendChild(empty);
+            return;
+        }
+
+        savedPlaces.forEach((place, index) => {
+            const chip = document.createElement('div');
+            chip.className = 'saved-chip' + (isSamePlace(place, currentLocation) ? ' active' : '');
+            chip.onclick = () => selectLocation(place.name, place.country, place.lat, place.lon, true);
+
+            const label = document.createElement('span');
+            label.innerText = `★ ${place.name}`;
+
+            const del = document.createElement('span');
+            del.className = 'remove-saved';
+            del.innerText = '×';
+            del.title = t.removeBtnTitle;
+            del.onclick = (e) => removeSavedPlace(index, e);
+
+            chip.appendChild(label);
+            chip.appendChild(del);
+            container.appendChild(chip);
+        });
+    }
 
     function getWeatherIcon(code, isDay = 1) {
         if (code === 0) return isDay ? "☀️" : "🌙";
@@ -634,6 +824,10 @@
 
     function changeLanguage() {
         currentLang = document.getElementById('langSelect').value;
+        try {
+            localStorage.setItem(STORAGE_LANG, currentLang);
+        } catch (e) {}
+
         const t = translations[currentLang];
         const container = document.getElementById('appContainer');
         container.dir = (currentLang === 'fa_af' || currentLang === 'fa_ir') ? 'rtl' : 'ltr';
@@ -643,8 +837,12 @@
         document.getElementById('lblHumidity').innerText = t.humidity;
         document.getElementById('lblWind').innerText = t.wind;
         document.getElementById('lblForecast').innerText = t.forecast;
+        document.getElementById('lblSavedTitle').innerText = t.savedTitle;
         document.getElementById('liveText').innerText = t.live;
         document.getElementById('errorMsg').innerText = '';
+
+        renderSavedPlaces();
+        updateFavButton();
 
         if (lastWeatherData) {
             renderWeather(lastWeatherData);
@@ -676,9 +874,10 @@
 
             const resultsMap = new Map();
 
-            // 1. Ҷустуҷӯи фаврӣ дар пойгоҳи маҳаллӣ
             localPlaces.forEach(item => {
-                const match = item.keys.some(k => k.includes(qLower) || k.includes(qRu.toLowerCase()) || k.includes(qLat));
+                const match = item.keys.some(k =>
+                    k.includes(qLower) || k.includes(qRu.toLowerCase()) || k.includes(qLat)
+                );
                 if (match) {
                     const key = `${item.lat.toFixed(2)}_${item.lon.toFixed(2)}`;
                     resultsMap.set(key, {
@@ -691,7 +890,6 @@
                 }
             });
 
-            // 2. Ҷустуҷӯи параллел дар API бо вариантҳои гуногун (аслӣ, русӣ, лотинӣ)
             const queries = [...new Set([rawQuery, qRu, qLat])].filter(q => q.length >= 2);
             const requests = queries.map(q =>
                 fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=ru&format=json`)
@@ -728,7 +926,7 @@
                         ${place.tag ? `<span class="suggestion-tag">${place.tag}</span>` : ''}
                     `;
                     div.onclick = () => {
-                        selectPreset(place.name, place.subtitle, place.lat, place.lon);
+                        selectLocation(place.name, place.subtitle, place.lat, place.lon, true);
                         box.style.display = 'none';
                         document.getElementById('cityInput').value = '';
                     };
@@ -742,29 +940,40 @@
         }, 300);
     }
 
-    function detectLocation() {
+    function detectLocation(saveAsLast = true) {
         const errorEl = document.getElementById('errorMsg');
         if (!navigator.geolocation) {
-            errorEl.innerText = translations[currentLang].gpsError;
+            if (saveAsLast) errorEl.innerText = translations[currentLang].gpsError;
             return;
         }
         navigator.geolocation.getCurrentPosition(
-            async (pos) => {
+            (pos) => {
                 const lat = pos.coords.latitude;
                 const lon = pos.coords.longitude;
-                selectPreset(translations[currentLang].myLocation, `${lat.toFixed(3)}, ${lon.toFixed(3)}`, lat, lon);
+                selectLocation(
+                    translations[currentLang].myLocation,
+                    `${lat.toFixed(3)}, ${lon.toFixed(3)}`,
+                    lat,
+                    lon,
+                    saveAsLast
+                );
             },
             () => {
-                errorEl.innerText = translations[currentLang].gpsError;
+                if (saveAsLast) errorEl.innerText = translations[currentLang].gpsError;
             }
         );
     }
 
-    function selectPreset(name, country, lat, lon) {
+    function selectLocation(name, country, lat, lon, shouldSave = true) {
         currentLocation = { name, country, lat, lon };
+        if (shouldSave) {
+            persistLastLocation(currentLocation);
+        }
         document.getElementById('cityName').innerText = name;
         document.getElementById('countryName').innerText = country;
         document.getElementById('errorMsg').innerText = '';
+        renderSavedPlaces();
+        updateFavButton();
         fetchWeather();
     }
 
@@ -835,8 +1044,32 @@
     });
 
     window.onload = () => {
+        document.getElementById('langSelect').value = currentLang;
+        loadSavedPlaces();
+
+        let hasSavedLast = false;
+        try {
+            const savedLast = localStorage.getItem(STORAGE_LAST_LOC);
+            if (savedLast) {
+                const parsed = JSON.parse(savedLast);
+                if (parsed && typeof parsed.lat === 'number' && typeof parsed.lon === 'number') {
+                    currentLocation = parsed;
+                    hasSavedLast = true;
+                }
+            }
+        } catch (e) {}
+
+        document.getElementById('cityName').innerText = currentLocation.name;
+        document.getElementById('countryName').innerText = currentLocation.country || '';
+
         changeLanguage();
         fetchWeather();
+
+        // Агар корбар ҳеҷ маконеро қаблан сабт накарда бошад, GPS-ро санҷад
+        if (!hasSavedLast) {
+            detectLocation(false);
+        }
+
         setInterval(fetchWeather, 60000);
     };
 
