@@ -873,10 +873,10 @@
 
     const PAYMENT_INFO = {
         banks: "Душанбе Сити, Алиф, Эсхата",
-        holder: "Сироҷиддин Н.С.",
+        holder: "Sirojiddin Naqimov",
         account: "100000580",
-        whatsappPhone: "992900000000", // Рақами WhatsApp-и худро бе '+' гузоред
-        telegramUsername: "your_telegram_username" // Username-и Telegram-и худро бе '@' гузоред
+        whatsappPhone: "992100000580",
+        telegramUsername: "Sirojiddin_Naqimov"
     };
 
     const VALID_CODES_100 = new Set([
@@ -1048,4 +1048,846 @@
             emptySaved: "No saved places yet. Tap ☆ to save this location.",
             saveBtnTitle: "Save location",
             removeBtnTitle: "Remove from saved",
-            myLocation: "Your Location (GPS
+            myLocation: "Your Location (GPS)",
+            gpsPrompt: "GPS is off or blocked. Turn on your phone's GPS for accurate location weather!",
+            gpsBtnText: "Enable GPS",
+            notFound: "Location not found.",
+            weatherError: "Unable to fetch weather data.",
+            trialLeft: (d) => `Free 7-day trial: ${d}d left`,
+            vipLeft: (d) => `365 days active (${d}d left)`,
+            trialExpired: "7-day free trial ended",
+            subBtnText: "365 days • 10 TJS",
+            pwTitle: "Annual Subscription — 10 TJS",
+            pwStep1: "1. Transfer 10 somoni (for 365 days):",
+            pwBanks: `Banks: ${PAYMENT_INFO.banks}`,
+            pwHolder: `Name: ${PAYMENT_INFO.holder}`,
+            pwCopy: "Copy",
+            pwCopied: "Copied!",
+            pwStep2: "2. Send receipt to us (tap one button):",
+            pwWa: "Send Receipt to WhatsApp",
+            pwTg: "Send Receipt to Telegram",
+            pwCodeLabel: "Enter your 8-character activation code:",
+            pwCodePlaceholder: "Example: K7M9P2X4",
+            pwActivate: "Confirm & Activate (1 min)",
+            pwEnterCode: "Please enter an 8-character code.",
+            pwInvalidCode: "Invalid code. Please enter a valid code.",
+            pwUsedCode: "This code has already been used.",
+            pwActivatingTitle: "Activating 365-day subscription...",
+            pwActivatingSub: "Please wait 1 minute while your 365-day access is activated.",
+            pwActivatedOk: "365-day subscription activated!",
+            codes: {
+                0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
+                45: "Fog", 48: "Fog", 51: "Drizzle", 61: "Rain", 63: "Heavy rain",
+                71: "Snow", 73: "Heavy snow", 80: "Rain showers", 85: "Snow showers", 95: "Thunderstorm"
+            }
+        }
+    };
+
+    ["uz", "fa_af", "fa_ir", "zh", "ky", "kk"].forEach(lang => {
+        if (!translations[lang]) {
+            translations[lang] = Object.assign({}, translations.tg);
+        }
+    });
+
+    const localPlaces = [
+        { name: "Душанбе", sub: "Тоҷикистон", lat: 38.5598, lon: 68.7870, keys: ["душанбе", "dushanbe", "دوشنبه"] },
+        { name: "Хуҷанд", sub: "Суғд, Тоҷикистон", lat: 40.2826, lon: 69.6222, keys: ["хуҷанд", "худжанд", "khujand", "xo'jand", "خجند"] },
+        { name: "Бохтар (Қӯрғонтеппа)", sub: "Хатлон, Тоҷикистон", lat: 37.8364, lon: 68.7803, keys: ["бохтар", "қӯрғонтеппа", "кургантюбе", "bokhtar", "qurgonteppa", "باختر"] },
+        { name: "Кӯлоб", sub: "Хатлон, Тоҷикистон", lat: 37.9146, lon: 69.7845, keys: ["кӯлоб", "куляб", "kulob", "kulyab", "کولاب"] },
+        { name: "Хоруғ", sub: "ВМКБ, Тоҷикистон", lat: 37.4897, lon: 71.5530, keys: ["хоруғ", "хорог", "khorugh", "khorog", "خاروغ"] },
+        { name: "Панҷакент", sub: "Суғд, Тоҷикистон", lat: 39.4952, lon: 67.6093, keys: ["панҷакент", "пенджикент", "panjakent", "panjikent", "پنجکنت"] },
+        { name: "Истаравшан", sub: "Суғд, Тоҷикистон", lat: 39.9142, lon: 69.0033, keys: ["истаравшан", "уратюбе", "istaravshan", "استروشن"] },
+        { name: "Турсунзода", sub: "НТҶ, Тоҷикистон", lat: 38.5127, lon: 68.2316, keys: ["турсунзода", "турсунзаде", "tursunzoda", "tursunzade"] },
+        { name: "Ҳисор", sub: "НТҶ, Тоҷикистон", lat: 38.5250, lon: 68.5512, keys: ["ҳисор", "гиссар", "hisor", "gissar", "حصار"] },
+        { name: "Ваҳдат", sub: "НТҶ, Тоҷикистон", lat: 38.5563, lon: 69.0135, keys: ["ваҳдат", "вахдат", "vahdat", "وحدت"] }
+    ];
+
+    function normalizeToRussian(str) {
+        const map = {
+            'ғ': 'г', 'Ғ': 'Г', 'ӣ': 'и', 'Ӣ': 'И', 'қ': 'к', 'Қ': 'К',
+            'ӯ': 'у', 'Ӯ': 'У', 'ҳ': 'х', 'Ҳ': 'Х', 'ҷ': 'дж', 'Ҷ': 'Дж',
+            'ў': 'у', 'Ў': 'У', 'ә': 'а', 'Ә': 'А', 'ң': 'н', 'Ң': 'Н',
+            'ө': 'о', 'Ө': 'О', 'ұ': 'у', 'Ұ': 'У', 'ү': 'у', 'Ү': 'У',
+            'і': 'и', 'І': 'И', 'ъ': '', 'Ъ': ''
+        };
+        return str.split('').map(ch => map[ch] !== undefined ? map[ch] : ch).join('');
+    }
+
+    function cyrillicToLatin(str) {
+        const map = {
+            'а':'a','б':'b','в':'v','г':'g','ғ':'gh','д':'d','е':'e','ё':'yo','ж':'zh','з':'z',
+            'и':'i','ӣ':'i','й':'y','к':'k','қ':'q','л':'l','м':'m','н':'n','ң':'ng','о':'o',
+            'ө':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ӯ':'u','ў':'o','ү':'u','ұ':'u',
+            'ф':'f','х':'kh','ҳ':'h','ц':'ts','ч':'ch','ҷ':'j','ш':'sh','щ':'shch','ъ':'',
+            'ы':'y','ь':'','э':'e','ю':'yu','я':'ya','ә':'a','і':'i'
+        };
+        return str.toLowerCase().split('').map(ch => map[ch] !== undefined ? map[ch] : ch).join('');
+    }
+
+    // =========================================================================
+    // СИСТЕМАИ 7 РӮЗИ РОЙГОН ВА 100 РАМЗИ ОМОДАИ 365-РӮЗА
+    // =========================================================================
+    function getUsedCodes() {
+        try {
+            const raw = localStorage.getItem(STORAGE_USED_CODES);
+            return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function markCodeAsUsed(code) {
+        try {
+            const list = getUsedCodes();
+            if (!list.includes(code)) {
+                list.push(code);
+                localStorage.setItem(STORAGE_USED_CODES, JSON.stringify(list));
+            }
+        } catch (e) {}
+    }
+
+    function ensureTrialStart() {
+        let start = Number(localStorage.getItem(STORAGE_TRIAL_START) || 0);
+        if (!start) {
+            start = Date.now();
+            try { localStorage.setItem(STORAGE_TRIAL_START, String(start)); } catch (e) {}
+        }
+        return start;
+    }
+
+    function getSubscriptionState() {
+        const now = Date.now();
+        const subExpiry = Number(localStorage.getItem(STORAGE_SUB_EXPIRY) || 0);
+        if (subExpiry > now) {
+            const daysLeft = Math.max(1, Math.ceil((subExpiry - now) / (1000 * 60 * 60 * 24)));
+            return { status: "vip", daysLeft, allowed: true };
+        }
+
+        const trialStart = ensureTrialStart();
+        const trialExpiry = trialStart + FREE_TRIAL_DAYS * 24 * 60 * 60 * 1000;
+        if (trialExpiry > now) {
+            const daysLeft = Math.max(1, Math.ceil((trialExpiry - now) / (1000 * 60 * 60 * 24)));
+            return { status: "trial", daysLeft, allowed: true };
+        }
+
+        return { status: "expired", daysLeft: 0, allowed: false };
+    }
+
+    function updateSubscriptionUI() {
+        const t = translations[currentLang] || translations.tg;
+        const state = getSubscriptionState();
+        const badge = document.getElementById("trialStatusText");
+        const btn = document.getElementById("subOpenBtn");
+        const closeBtn = document.getElementById("pwCloseBtn");
+
+        btn.innerText = t.subBtnText;
+
+        if (state.status === "vip") {
+            badge.className = "status-pill vip";
+            badge.innerText = t.vipLeft(state.daysLeft);
+            closeBtn.style.display = "inline-block";
+        } else if (state.status === "trial") {
+            badge.className = "status-pill";
+            badge.innerText = t.trialLeft(state.daysLeft);
+            closeBtn.style.display = "inline-block";
+        } else {
+            badge.className = "status-pill";
+            badge.innerText = t.trialExpired;
+            closeBtn.style.display = "none";
+            openPaywall(true);
+        }
+    }
+
+    let activationInterval = null;
+
+    function openPaywall(forceLock = false) {
+        const t = translations[currentLang] || translations.tg;
+        document.getElementById("pwTitle").innerText = t.pwTitle;
+        document.getElementById("pwStep1Title").innerText = t.pwStep1;
+        document.getElementById("pwBanksLine").innerText = t.pwBanks;
+        document.getElementById("pwHolderLine").innerText = t.pwHolder;
+        document.getElementById("pwAccountNum").innerText = PAYMENT_INFO.account;
+        document.getElementById("pwCopyBtn").innerText = t.pwCopy;
+        document.getElementById("pwStep2Title").innerText = t.pwStep2;
+        document.getElementById("pwWaBtn").innerText = t.pwWa;
+        document.getElementById("pwTgBtn").innerText = t.pwTg;
+        document.getElementById("pwCodeLabel").innerText = t.pwCodeLabel;
+        document.getElementById("activationCodeInput").placeholder = t.pwCodePlaceholder;
+        document.getElementById("pwActivateBtn").innerText = t.pwActivate;
+        document.getElementById("paywallMsg").innerText = "";
+        document.getElementById("paywallMsg").className = "paywall-msg";
+
+        const state = getSubscriptionState();
+        document.getElementById("pwCloseBtn").style.display = (!forceLock && state.allowed) ? "inline-block" : "none";
+
+        document.getElementById("pwFormContent").style.display = "block";
+        document.getElementById("pwActivatingContent").style.display = "none";
+        document.getElementById("paywallBackdrop").classList.add("open");
+    }
+
+    function closePaywall() {
+        const state = getSubscriptionState();
+        if (!state.allowed) return;
+        document.getElementById("paywallBackdrop").classList.remove("open");
+    }
+
+    function copyAccountNumber() {
+        const t = translations[currentLang] || translations.tg;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(PAYMENT_INFO.account).catch(() => {});
+        }
+        const btn = document.getElementById("pwCopyBtn");
+        btn.innerText = t.pwCopied;
+        setTimeout(() => { btn.innerText = t.pwCopy; }, 1600);
+    }
+
+    function sendReceipt(channel) {
+        const text = encodeURIComponent(
+            `Салом! Ман 10 сомонӣ барои обунаи 365-рӯзаи обу ҳаво гузаронидам.\nЛутфан рамзи тасдиқи 8-аломатаро фиристед.`
+        );
+        if (channel === "whatsapp") {
+            const phone = PAYMENT_INFO.whatsappPhone.replace(/\D/g, "");
+            window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
+        } else {
+            const user = PAYMENT_INFO.telegramUsername.replace(/^@/, "");
+            window.open(`https://t.me/${user}?text=${text}`, "_blank");
+        }
+    }
+
+    function startActivationFlow() {
+        const t = translations[currentLang] || translations.tg;
+        const msgEl = document.getElementById("paywallMsg");
+        const entered = document.getElementById("activationCodeInput").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+        if (!entered) {
+            msgEl.className = "paywall-msg err";
+            msgEl.innerText = t.pwEnterCode;
+            return;
+        }
+
+        if (!VALID_CODES_100.has(entered)) {
+            msgEl.className = "paywall-msg err";
+            msgEl.innerText = t.pwInvalidCode;
+            return;
+        }
+
+        if (getUsedCodes().includes(entered)) {
+            msgEl.className = "paywall-msg err";
+            msgEl.innerText = t.pwUsedCode;
+            return;
+        }
+
+        msgEl.innerText = "";
+        document.getElementById("pwFormContent").style.display = "none";
+        document.getElementById("pwActivatingContent").style.display = "block";
+        document.getElementById("activatingHeading").innerText = t.pwActivatingTitle;
+        document.getElementById("activatingSub").innerText = t.pwActivatingSub;
+
+        let remaining = ACTIVATION_DELAY_SECONDS;
+        document.getElementById("activatingCountdown").innerText = `${remaining}с`;
+
+        if (activationInterval) clearInterval(activationInterval);
+        activationInterval = setInterval(() => {
+            remaining -= 1;
+            document.getElementById("activatingCountdown").innerText = `${Math.max(0, remaining)}с`;
+
+            if (remaining <= 0) {
+                clearInterval(activationInterval);
+                markCodeAsUsed(entered);
+                const expiryTs = Date.now() + SUB_DAYS * 24 * 60 * 60 * 1000;
+                try {
+                    localStorage.setItem(STORAGE_SUB_EXPIRY, String(expiryTs));
+                } catch (e) {}
+
+                updateSubscriptionUI();
+                document.getElementById("pwFormContent").style.display = "block";
+                document.getElementById("pwActivatingContent").style.display = "none";
+                document.getElementById("activationCodeInput").value = "";
+                const okMsg = document.getElementById("paywallMsg");
+                okMsg.className = "paywall-msg ok";
+                okMsg.innerText = t.pwActivatedOk;
+
+                setTimeout(() => {
+                    closePaywall();
+                    fetchWeather();
+                }, 900);
+            }
+        }, 1000);
+    }
+
+    // =========================================================================
+    // ИКОНКАҲО ВА ТАНЗИМОТИ ОБУ ҲАВО
+    // =========================================================================
+    function getWeatherSvg(code, isDay = 1, className = "forecast-icon-svg") {
+        const sun = `
+            <circle cx="32" cy="32" r="13" fill="#FBBF24"/>
+            <g stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round">
+                <line x1="32" y1="6" x2="32" y2="13"/>
+                <line x1="32" y1="51" x2="32" y2="58"/>
+                <line x1="6" y1="32" x2="13" y2="32"/>
+                <line x1="51" y1="32" x2="58" y2="32"/>
+                <line x1="13.6" y1="13.6" x2="18.6" y2="18.6"/>
+                <line x1="45.4" y1="45.4" x2="50.4" y2="50.4"/>
+                <line x1="50.4" y1="13.6" x2="45.4" y2="18.6"/>
+                <line x1="18.6" y1="45.4" x2="13.6" y2="50.4"/>
+            </g>
+        `;
+        const moon = `
+            <path d="M41 44A17 17 0 0 1 25 14a16 16 0 1 0 16 30Z" fill="#FDE68A" stroke="#FBBF24" stroke-width="2"/>
+        `;
+        const cloud = `
+            <path d="M20 46h26a11 11 0 0 0 1.4-21.9A15 15 0 0 0 18.6 21 9.5 9.5 0 0 0 20 46Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="2"/>
+        `;
+        const partlyCloudy = isDay
+            ? `
+                <circle cx="23" cy="22" r="9.5" fill="#FBBF24"/>
+                <path d="M21 47h26a10 10 0 0 0 1.2-19.9A13.5 13.5 0 0 0 22 25a8.5 8.5 0 0 0-1 22Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+            `
+            : `
+                <path d="M27 25a9 9 0 0 1-9-9 8.5 8.5 0 0 0-4 7.2 8.5 8.5 0 0 0 13 1.8Z" fill="#FDE68A"/>
+                <path d="M21 47h26a10 10 0 0 0 1.2-19.9A13.5 13.5 0 0 0 22 25a8.5 8.5 0 0 0-1 22Z" fill="#CBD5E1" stroke="#94A3B8" stroke-width="2"/>
+            `;
+        const fog = `
+            <path d="M21 31h25a9 9 0 0 0 1-17.9A13 13 0 0 0 22 14a8 8 0 0 0-1 17Z" fill="#CBD5E1" opacity="0.9"/>
+            <line x1="12" y1="38" x2="52" y2="38" stroke="#E2E8F0" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="16" y1="45" x2="48" y2="45" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="20" y1="52" x2="44" y2="52" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+        `;
+        const rain = `
+            <path d="M20 36h26a10 10 0 0 0 1.2-19.9A13.5 13.5 0 0 0 21 16a8.5 8.5 0 0 0-1 20Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="2"/>
+            <g stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round">
+                <line x1="23" y1="42" x2="20" y2="52"/>
+                <line x1="33" y1="42" x2="30" y2="52"/>
+                <line x1="43" y1="42" x2="40" y2="52"/>
+            </g>
+        `;
+        const snow = `
+            <path d="M20 35h26a10 10 0 0 0 1.2-19.9A13.5 13.5 0 0 0 21 15a8.5 8.5 0 0 0-1 20Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+            <g fill="#E0F2FE">
+                <circle cx="22" cy="43" r="3"/>
+                <circle cx="32" cy="48" r="3.2"/>
+                <circle cx="42" cy="43" r="3"/>
+                <circle cx="27" cy="53" r="2.6"/>
+                <circle cx="37" cy="53" r="2.6"/>
+            </g>
+        `;
+        const storm = `
+            <path d="M20 35h26a10 10 0 0 0 1.2-19.9A13.5 13.5 0 0 0 21 15a8.5 8.5 0 0 0-1 20Z" fill="#94A3B8" stroke="#64748B" stroke-width="2"/>
+            <polygon points="33,34 25,46 31,46 28,57 39,43 33,43" fill="#FACC15"/>
+        `;
+
+        let inner = partlyCloudy;
+        if (code === 0) inner = isDay ? sun : moon;
+        else if (code === 1 || code === 2) inner = partlyCloudy;
+        else if (code === 3) inner = cloud;
+        else if (code >= 45 && code <= 48) inner = fog;
+        else if ((code >= 71 && code <= 77) || code === 85 || code === 86) inner = snow;
+        else if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) inner = rain;
+        else if (code >= 95) inner = storm;
+
+        return `<svg class="${className}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+    }
+
+    function updateDynamicBackground(temp, isDay) {
+        document.body.className = '';
+        if (isDay === 0) {
+            document.body.classList.add('theme-night');
+        } else if (temp <= 5) {
+            document.body.classList.add('theme-cold');
+        } else if (temp <= 22) {
+            document.body.classList.add('theme-mild');
+        } else if (temp <= 32) {
+            document.body.classList.add('theme-warm');
+        } else {
+            document.body.classList.add('theme-hot');
+        }
+    }
+
+    let currentLang = localStorage.getItem(STORAGE_LANG) || 'tg';
+    let preferGps = localStorage.getItem(STORAGE_USE_GPS) !== 'false';
+    let currentLocation = {
+        name: 'Душанбе',
+        country: 'Тоҷикистон',
+        lat: 38.5598,
+        lon: 68.7870,
+        isGps: false
+    };
+    let savedPlaces = [];
+    let lastWeatherData = null;
+    let lastUpdatedTime = null;
+    let searchTimeout;
+    let gpsCheckInProgress = false;
+
+    function loadSavedPlaces() {
+        try {
+            const raw = localStorage.getItem(STORAGE_SAVED_PLACES);
+            savedPlaces = raw ? JSON.parse(raw) : [];
+        } catch (e) {
+            savedPlaces = [];
+        }
+    }
+
+    function persistSavedPlaces() {
+        try { localStorage.setItem(STORAGE_SAVED_PLACES, JSON.stringify(savedPlaces)); } catch (e) {}
+    }
+
+    function persistLastLocation(loc) {
+        try { localStorage.setItem(STORAGE_LAST_LOC, JSON.stringify(loc)); } catch (e) {}
+    }
+
+    function setPreferGps(val) {
+        preferGps = Boolean(val);
+        try { localStorage.setItem(STORAGE_USE_GPS, String(preferGps)); } catch (e) {}
+    }
+
+    function showGpsAlert(show) {
+        document.getElementById('gpsAlertBox').style.display = show ? 'block' : 'none';
+    }
+
+    function checkGpsAndUpdateLocation(forceMode = false) {
+        if (!navigator.geolocation || gpsCheckInProgress) return;
+        if (!preferGps && !forceMode) return;
+
+        gpsCheckInProgress = true;
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                gpsCheckInProgress = false;
+                showGpsAlert(false);
+                const lat = pos.coords.latitude;
+                const lon = pos.coords.longitude;
+                const acc = pos.coords.accuracy ? `±${Math.round(pos.coords.accuracy)}м` : '';
+                const subText = acc ? `${lat.toFixed(4)}, ${lon.toFixed(4)} (${acc})` : `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+
+                const movedSignificantly =
+                    Math.abs(currentLocation.lat - lat) > 0.0005 ||
+                    Math.abs(currentLocation.lon - lon) > 0.0005 ||
+                    !currentLocation.isGps;
+
+                currentLocation = {
+                    name: (translations[currentLang] || translations.tg).myLocation,
+                    country: subText,
+                    lat,
+                    lon,
+                    isGps: true
+                };
+                persistLastLocation(currentLocation);
+                document.getElementById('cityName').innerText = currentLocation.name;
+                document.getElementById('countryName').innerText = currentLocation.country;
+                renderSavedPlaces();
+                updateFavButton();
+
+                if (movedSignificantly) {
+                    fetchWeather();
+                }
+            },
+            () => {
+                gpsCheckInProgress = false;
+                showGpsAlert(true);
+            },
+            { enableHighAccuracy: true, timeout: 4500, maximumAge: 0 }
+        );
+    }
+
+    function requestGpsNow(enableAuto = true) {
+        if (enableAuto) setPreferGps(true);
+        gpsCheckInProgress = false;
+        checkGpsAndUpdateLocation(true);
+    }
+
+    function liveCycle() {
+        checkGpsAndUpdateLocation(preferGps);
+        fetchWeather();
+    }
+
+    function isSamePlace(a, b) {
+        if (!a || !b) return false;
+        return Number(a.lat).toFixed(2) === Number(b.lat).toFixed(2) &&
+               Number(a.lon).toFixed(2) === Number(b.lon).toFixed(2);
+    }
+
+    function updateFavButton() {
+        const t = translations[currentLang] || translations.tg;
+        const btn = document.getElementById('favBtn');
+        const exists = savedPlaces.some(p => isSamePlace(p, currentLocation));
+        btn.innerText = exists ? "★" : "☆";
+        btn.title = t.saveBtnTitle;
+    }
+
+    function toggleSavedPlace() {
+        const idx = savedPlaces.findIndex(p => isSamePlace(p, currentLocation));
+        if (idx >= 0) savedPlaces.splice(idx, 1);
+        else {
+            savedPlaces.unshift({
+                name: currentLocation.name,
+                country: currentLocation.country,
+                lat: currentLocation.lat,
+                lon: currentLocation.lon
+            });
+        }
+        persistSavedPlaces();
+        renderSavedPlaces();
+        updateFavButton();
+    }
+
+    function removeSavedPlace(index, event) {
+        event.stopPropagation();
+        savedPlaces.splice(index, 1);
+        persistSavedPlaces();
+        renderSavedPlaces();
+        updateFavButton();
+    }
+
+    function renderSavedPlaces() {
+        const t = translations[currentLang] || translations.tg;
+        const container = document.getElementById('savedList');
+        container.innerHTML = '';
+
+        if (!savedPlaces.length) {
+            const empty = document.createElement('div');
+            empty.className = 'empty-saved';
+            empty.innerText = t.emptySaved;
+            container.appendChild(empty);
+            return;
+        }
+
+        savedPlaces.forEach((place, index) => {
+            const chip = document.createElement('div');
+            chip.className = 'saved-chip' + (isSamePlace(place, currentLocation) ? ' active' : '');
+            chip.onclick = () => {
+                setPreferGps(false);
+                showGpsAlert(false);
+                selectLocation(place.name, place.country, place.lat, place.lon, true, false);
+            };
+
+            const label = document.createElement('span');
+            label.innerText = `★ ${place.name}`;
+
+            const del = document.createElement('span');
+            del.className = 'remove-saved';
+            del.innerText = '×';
+            del.title = t.removeBtnTitle;
+            del.onclick = (e) => removeSavedPlace(index, e);
+
+            chip.appendChild(label);
+            chip.appendChild(del);
+            container.appendChild(chip);
+        });
+    }
+
+    function changeLanguage() {
+        currentLang = document.getElementById('langSelect').value;
+        try { localStorage.setItem(STORAGE_LANG, currentLang); } catch (e) {}
+
+        const t = translations[currentLang] || translations.tg;
+        const container = document.getElementById('appContainer');
+        container.dir = (currentLang === 'fa_af' || currentLang === 'fa_ir') ? 'rtl' : 'ltr';
+
+        document.getElementById('cityInput').placeholder = t.placeholder;
+        document.getElementById('lblFeels').innerText = t.feels;
+        document.getElementById('lblHumidity').innerText = t.humidity;
+        document.getElementById('lblWind').innerText = t.wind;
+        document.getElementById('lblHourly').innerText = t.hourly;
+        document.getElementById('lblForecast').innerText = t.forecast;
+        document.getElementById('lblSavedTitle').innerText = t.savedTitle;
+        document.getElementById('liveText').innerText = t.live;
+        document.getElementById('gpsAlertText').innerText = t.gpsPrompt;
+        document.getElementById('gpsRetryBtn').innerText = t.gpsBtnText;
+        document.getElementById('errorMsg').innerText = '';
+
+        if (currentLocation.isGps) {
+            currentLocation.name = t.myLocation;
+            document.getElementById('cityName').innerText = t.myLocation;
+        }
+
+        updateSubscriptionUI();
+        renderSavedPlaces();
+        updateFavButton();
+
+        if (lastWeatherData) {
+            renderWeather(lastWeatherData);
+        }
+    }
+
+    function updateConditionText(code) {
+        const codes = (translations[currentLang] || translations.tg).codes;
+        const text = codes[code] || codes[Math.floor(code / 10) * 10] || codes[2];
+        document.getElementById('weatherCondition').innerText = text;
+    }
+
+    function searchLocations() {
+        clearTimeout(searchTimeout);
+        const rawQuery = document.getElementById('cityInput').value.trim();
+        const box = document.getElementById('suggestionsBox');
+        const errorEl = document.getElementById('errorMsg');
+        errorEl.innerText = '';
+
+        if (rawQuery.length < 2) {
+            box.style.display = 'none';
+            return;
+        }
+
+        searchTimeout = setTimeout(async () => {
+            const qLower = rawQuery.toLowerCase();
+            const qRu = normalizeToRussian(rawQuery);
+            const qLat = cyrillicToLatin(rawQuery);
+
+            const resultsMap = new Map();
+
+            localPlaces.forEach(item => {
+                const match = item.keys.some(k =>
+                    k.includes(qLower) || k.includes(qRu.toLowerCase()) || k.includes(qLat)
+                );
+                if (match) {
+                    const key = `${item.lat.toFixed(2)}_${item.lon.toFixed(2)}`;
+                    resultsMap.set(key, {
+                        name: item.name,
+                        subtitle: item.sub,
+                        lat: item.lat,
+                        lon: item.lon,
+                        tag: "🇹🇯"
+                    });
+                }
+            });
+
+            const queries = [...new Set([rawQuery, qRu, qLat])].filter(q => q.length >= 2);
+            const requests = queries.map(q =>
+                fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=ru&format=json`)
+                    .then(r => r.ok ? r.json() : null)
+                    .catch(() => null)
+            );
+
+            const responses = await Promise.all(requests);
+            responses.forEach(data => {
+                if (data && data.results) {
+                    data.results.forEach(place => {
+                        const key = `${place.latitude.toFixed(2)}_${place.longitude.toFixed(2)}`;
+                        if (!resultsMap.has(key)) {
+                            const subtitle = [place.admin1, place.country].filter(Boolean).join(', ');
+                            resultsMap.set(key, {
+                                name: place.name,
+                                subtitle: subtitle,
+                                lat: place.latitude,
+                                lon: place.longitude,
+                                tag: place.country_code || ""
+                            });
+                        }
+                    });
+                }
+            });
+
+            box.innerHTML = '';
+            if (resultsMap.size > 0) {
+                resultsMap.forEach(place => {
+                    const div = document.createElement('div');
+                    div.className = 'suggestion-item';
+                    div.innerHTML = `
+                        <span>${place.name}${place.subtitle ? ' — <small style="opacity:0.75">' + place.subtitle + '</small>' : ''}</span>
+                        ${place.tag ? `<span class="suggestion-tag">${place.tag}</span>` : ''}
+                    `;
+                    div.onclick = () => {
+                        setPreferGps(false);
+                        showGpsAlert(false);
+                        selectLocation(place.name, place.subtitle, place.lat, place.lon, true, false);
+                        box.style.display = 'none';
+                        document.getElementById('cityInput').value = '';
+                    };
+                    box.appendChild(div);
+                });
+                box.style.display = 'block';
+            } else {
+                box.style.display = 'none';
+                errorEl.innerText = (translations[currentLang] || translations.tg).notFound;
+            }
+        }, 300);
+    }
+
+    function selectLocation(name, country, lat, lon, shouldSave = true, isGps = false) {
+        currentLocation = { name, country, lat, lon, isGps };
+        if (shouldSave) persistLastLocation(currentLocation);
+        document.getElementById('cityName').innerText = name;
+        document.getElementById('countryName').innerText = country;
+        document.getElementById('errorMsg').innerText = '';
+        renderSavedPlaces();
+        updateFavButton();
+        fetchWeather();
+    }
+
+    function renderWeather(data) {
+        const t = translations[currentLang] || translations.tg;
+        const cur = data.current;
+
+        document.getElementById('temperature').innerText = `${Math.round(cur.temperature_2m)}°C`;
+        document.getElementById('feelsLike').innerText = `${Math.round(cur.apparent_temperature)}°C`;
+        document.getElementById('humidity').innerText = `${cur.relative_humidity_2m}%`;
+        document.getElementById('windSpeed').innerText = `${cur.wind_speed_10m} ${t.windUnit}`;
+        document.getElementById('weatherIcon').innerHTML = getWeatherSvg(cur.weather_code, cur.is_day, "main-icon-svg");
+        updateConditionText(cur.weather_code);
+        updateDynamicBackground(cur.temperature_2m, cur.is_day);
+
+        if (data.hourly && data.hourly.time) {
+            const hourlyList = document.getElementById('hourlyList');
+            hourlyList.innerHTML = '';
+
+            let startIdx = 0;
+            if (cur.time) {
+                const curHourPrefix = cur.time.slice(0, 13);
+                const foundIdx = data.hourly.time.findIndex(timeStr => timeStr.startsWith(curHourPrefix));
+                if (foundIdx >= 0) startIdx = foundIdx;
+            }
+
+            const endIdx = Math.min(startIdx + 24, data.hourly.time.length);
+            for (let i = startIdx; i < endIdx; i++) {
+                const isNow = (i === startIdx);
+                const timePart = data.hourly.time[i].slice(11, 16);
+                const label = isNow ? t.now : timePart;
+                const isDayHour = data.hourly.is_day ? data.hourly.is_day[i] : 1;
+                const codeH = data.hourly.weather_code[i];
+                const iconSvg = getWeatherSvg(codeH, isDayHour, "hourly-icon-svg");
+                const tempH = Math.round(data.hourly.temperature_2m[i]);
+                const probH = data.hourly.precipitation_probability ? (data.hourly.precipitation_probability[i] ?? 0) : 0;
+                const snowH = data.hourly.snowfall ? (data.hourly.snowfall[i] ?? 0) : 0;
+                const rainH = data.hourly.rain ? (data.hourly.rain[i] ?? 0) : 0;
+
+                let precipLabel = '';
+                let precipClass = 'hourly-precip';
+                if (snowH > 0.05) {
+                    precipLabel = `❄️ ${snowH.toFixed(1)}${t.snowUnit}`;
+                    precipClass += ' snow-tag';
+                } else if (rainH > 0.05 || probH >= 20) {
+                    precipLabel = probH >= 20 ? `${probH}%` : `${rainH.toFixed(1)}${t.rainUnit}`;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'hourly-item' + (isNow ? ' now' : '');
+                card.innerHTML = `
+                    <span class="hourly-time">${label}</span>
+                    ${iconSvg}
+                    <span class="hourly-temp">${tempH}°</span>
+                    <span class="${precipClass}">${precipLabel}</span>
+                `;
+                hourlyList.appendChild(card);
+            }
+        }
+
+        if (data.daily) {
+            const list = document.getElementById('forecastList');
+            list.innerHTML = '';
+            for (let i = 0; i < data.daily.time.length; i++) {
+                const dateObj = new Date(data.daily.time[i] + "T00:00:00");
+                const dayLabel = i === 0 ? t.today : t.days[dateObj.getDay()];
+                const codeD = data.daily.weather_code[i];
+                const iconSvg = getWeatherSvg(codeD, 1, "forecast-icon-svg");
+                const maxT = Math.round(data.daily.temperature_2m_max[i]);
+                const minT = Math.round(data.daily.temperature_2m_min[i]);
+
+                const probD = data.daily.precipitation_probability_max ? (data.daily.precipitation_probability_max[i] ?? 0) : 0;
+                const snowD = data.daily.snowfall_sum ? (data.daily.snowfall_sum[i] ?? 0) : 0;
+                const rainD = data.daily.rain_sum ? (data.daily.rain_sum[i] ?? 0) : 0;
+                const precipSumD = data.daily.precipitation_sum ? (data.daily.precipitation_sum[i] ?? 0) : 0;
+
+                const parts = [];
+                if (probD > 0) parts.push(`<span class="precip-prob">${probD}%</span>`);
+                if (snowD >= 0.1) parts.push(`<span class="precip-snow-amt">❄️ ${snowD.toFixed(1)}${t.snowUnit}</span>`);
+                else if (rainD >= 0.1) parts.push(`<span class="precip-rain-amt">💧 ${rainD.toFixed(1)}${t.rainUnit}</span>`);
+                else if (precipSumD >= 0.1) parts.push(`<span class="precip-rain-amt">💧 ${precipSumD.toFixed(1)}${t.rainUnit}</span>`);
+
+                const row = document.createElement('div');
+                row.className = 'forecast-row';
+                row.innerHTML = `
+                    <span class="forecast-day">${dayLabel}</span>
+                    <div class="forecast-center-group">
+                        <span class="forecast-icon-slot">${iconSvg}</span>
+                        <span class="precip-inline">${parts.join('')}</span>
+                    </div>
+                    <span class="forecast-temps">${maxT}° <span class="temp-min">${minT}°</span></span>
+                `;
+                list.appendChild(row);
+            }
+        }
+
+        if (lastUpdatedTime) {
+            document.getElementById('lastUpdated').innerText = `${t.updated}: ${lastUpdatedTime}`;
+        }
+    }
+
+    async function fetchWeather() {
+        updateSubscriptionUI();
+        const subState = getSubscriptionState();
+        if (!subState.allowed) {
+            openPaywall(true);
+            return;
+        }
+
+        const errorEl = document.getElementById('errorMsg');
+        try {
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentLocation.lat}&longitude=${currentLocation.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,is_day,precipitation_probability,rain,snowfall&forecast_days=7&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,rain_sum,snowfall_sum&timezone=auto&_t=${Date.now()}`;
+            const response = await fetch(url);
+            if (!response.ok) throw new Error("Weather response error");
+            const data = await response.json();
+
+            if (data && data.current) {
+                lastWeatherData = data;
+                lastUpdatedTime = new Date().toLocaleTimeString();
+                renderWeather(data);
+                errorEl.innerText = '';
+            }
+        } catch (error) {
+            console.error("Хатогӣ ҳангоми гирифтани обу ҳаво:", error);
+            errorEl.innerText = (translations[currentLang] || translations.tg).weatherError;
+        }
+    }
+
+    document.addEventListener("click", (e) => {
+        const searchBox = document.querySelector(".search-box");
+        const suggestionsBox = document.getElementById("suggestionsBox");
+        if (searchBox && !searchBox.contains(e.target)) {
+            suggestionsBox.style.display = "none";
+        }
+    });
+
+    window.onload = () => {
+        ensureTrialStart();
+        document.getElementById('langSelect').value = currentLang;
+        loadSavedPlaces();
+
+        try {
+            const savedLast = localStorage.getItem(STORAGE_LAST_LOC);
+            if (savedLast) {
+                const parsed = JSON.parse(savedLast);
+                if (parsed && typeof parsed.lat === 'number' && typeof parsed.lon === 'number') {
+                    currentLocation = parsed;
+                }
+            }
+        } catch (e) {}
+
+        document.getElementById('cityName').innerText = currentLocation.name;
+        document.getElementById('countryName').innerText = currentLocation.country || '';
+
+        changeLanguage();
+        fetchWeather();
+        checkGpsAndUpdateLocation(preferGps);
+
+        setInterval(() => {
+            checkGpsAndUpdateLocation(preferGps);
+            fetchWeather();
+        }, AUTO_REFRESH_MS);
+    };
+
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+            checkGpsAndUpdateLocation(preferGps);
+            fetchWeather();
+        }
+    });
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch((err) => {
+        console.error("SW error:", err);
+      });
+    });
+  }
+</script>
+</body>
+</html>
