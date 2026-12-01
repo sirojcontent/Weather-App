@@ -48,13 +48,13 @@
             -webkit-backdrop-filter: blur(18px);
             border: none;
             border-radius: 0;
-            padding: 10px 12px 9px;
+            padding: 9px 12px 8px;
             width: 100%;
             height: 100dvh;
             max-height: 100dvh;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: flex-start;
             gap: 6px;
             overflow: hidden;
             box-shadow: none;
@@ -301,18 +301,18 @@
         }
         .empty-saved {
             font-size: 11px;
-            opacity: 0.8;
+            opacity: 0.82;
             line-height: 1.25;
         }
         .weather-main {
             text-align: center;
-            padding: 4px 0;
-            flex: 1 1 auto;
+            padding: 2px 0 4px;
+            margin-top: 2px;
+            flex-shrink: 0;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             align-items: center;
-            min-height: 0;
         }
         .city-header-row {
             display: inline-flex;
@@ -323,7 +323,7 @@
         .city-title {
             font-size: 19px;
             font-weight: bold;
-            line-height: 1.2;
+            line-height: 1.15;
         }
         .fav-btn {
             background: rgba(255, 255, 255, 0.16);
@@ -343,38 +343,38 @@
         .country-subtitle {
             font-size: 11px;
             opacity: 0.85;
-            margin-top: 2px;
-            margin-bottom: 4px;
-            line-height: 1.2;
+            margin-top: 1px;
+            margin-bottom: 3px;
+            line-height: 1.15;
         }
         .weather-row {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            margin: 2px 0;
+            gap: 11px;
+            margin: 1px 0;
         }
         .main-icon-svg {
-            width: 48px;
-            height: 48px;
+            width: 46px;
+            height: 46px;
             flex-shrink: 0;
             filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
         }
         .temp {
-            font-size: 42px;
+            font-size: 40px;
             font-weight: bold;
             line-height: 1;
         }
         .condition {
-            font-size: 14px;
-            margin-top: 3px;
+            font-size: 13.5px;
+            margin-top: 2px;
             opacity: 0.96;
-            line-height: 1.2;
+            line-height: 1.15;
         }
         .hourly-section {
             background: rgba(0, 0, 0, 0.22);
             border-radius: 14px;
-            padding: 7px 10px;
+            padding: 7px 10px 8px;
             flex-shrink: 0;
         }
         .hourly-title {
@@ -404,12 +404,12 @@
             background: rgba(255, 255, 255, 0.12);
             border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 11px;
-            padding: 6px 5px;
+            padding: 7px 5px;
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 2.5px;
+            gap: 3px;
         }
         .hourly-item.now {
             background: rgba(2, 132, 199, 0.45);
@@ -425,7 +425,7 @@
             height: 21px;
         }
         .hourly-temp {
-            font-size: 13.5px;
+            font-size: 14px;
             font-weight: bold;
         }
         .hourly-precip {
@@ -528,6 +528,7 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 7px;
+            margin-top: auto;
             flex-shrink: 0;
         }
         .detail-card {
