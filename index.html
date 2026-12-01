@@ -399,13 +399,13 @@
             flex-direction: column;
             gap: 2px;
         }
-        /* Рӯз чап | [иконка + % + мм/см] дар байн ва иконкаҳо дар сутуни рости амудӣ таги ҳам | ҳарорат рост */
+        /* Номи пурраи рӯз чап | [иконкаи воқеӣ дар хатти рост таги ҳам + % + мм/см] дар байн | ҳарорат рост */
         .forecast-row {
             display: grid;
-            grid-template-columns: 76px 1fr 78px;
+            grid-template-columns: 98px 1fr 78px;
             align-items: center;
             font-size: 12px;
-            padding: 4px 0;
+            padding: 4.5px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             gap: 6px;
         }
@@ -617,7 +617,7 @@
             today: "Имрӯз",
             rainUnit: "мм",
             snowUnit: "см",
-            days: ["Якш", "Душ", "Сеш", "Чор", "Панҷ", "Ҷум", "Шан"],
+            days: ["Якшанбе", "Душанбе", "Сешанбе", "Чоршанбе", "Панҷшанбе", "Ҷумъа", "Шанбе"],
             updated: "Охирин навсозӣ",
             live: "LIVE 30с",
             savedTitle: "Ҷойҳои сабтшуда",
@@ -653,7 +653,7 @@
             today: "Сегодня",
             rainUnit: "мм",
             snowUnit: "см",
-            days: ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
+            days: ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"],
             updated: "Обновлено",
             live: "LIVE 30с",
             savedTitle: "Сохранённые места",
@@ -689,7 +689,7 @@
             today: "Bugun",
             rainUnit: "mm",
             snowUnit: "sm",
-            days: ["Yak", "Dush", "Sesh", "Chor", "Pay", "Jum", "Shan"],
+            days: ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"],
             updated: "Yangilandi",
             live: "LIVE 30s",
             savedTitle: "Saqlangan joylar",
@@ -782,7 +782,7 @@
             today: "Today",
             rainUnit: "mm",
             snowUnit: "cm",
-            days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+            days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
             updated: "Updated",
             live: "LIVE 30s",
             savedTitle: "Saved Places",
@@ -812,7 +812,7 @@
             today: "今天",
             rainUnit: "mm",
             snowUnit: "cm",
-            days: ["周日", "周一", "周二", "周三", "周四", "周五", "周六"],
+            days: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"],
             updated: "更新时间",
             live: "LIVE 30秒",
             savedTitle: "已保存地点",
@@ -842,7 +842,7 @@
             today: "Бүгүн",
             rainUnit: "мм",
             snowUnit: "см",
-            days: ["Жек", "Дүй", "Шей", "Шар", "Бей", "Жум", "Ишм"],
+            days: ["Жекшемби", "Дүйшөмбү", "Шейшемби", "Шаршемби", "Бейшемби", "Жума", "Ишемби"],
             updated: "Жаңыртылды",
             live: "LIVE 30с",
             savedTitle: "Сакталган жерлер",
@@ -872,7 +872,7 @@
             today: "Бүгін",
             rainUnit: "мм",
             snowUnit: "см",
-            days: ["Жек", "Дүй", "Сей", "Сәр", "Бей", "Жұм", "Сен"],
+            days: ["Жексенбі", "Дүйсенбі", "Сейсенбі", "Сәрсенбі", "Бейсенбі", "Жұма", "Сенбі"],
             updated: "Жаңартылды",
             live: "LIVE 30с",
             savedTitle: "Сақталған орындар",
@@ -1427,7 +1427,7 @@
             }
         }
 
-        // Пешгӯии 7-рӯза: [иконка + % + мм/см] дар байн ва иконкаҳо таги ҳам дар сутуни рост
+        // Пешгӯии 7-рӯза: номи пурраи рӯз чап | иконкаи воқеӣ дар хатти рост таги ҳам + % + мм/см дар байн | ҳарорат рост
         if (data.daily) {
             const list = document.getElementById('forecastList');
             list.innerHTML = '';
