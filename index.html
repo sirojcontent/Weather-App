@@ -53,7 +53,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             gap: 8px;
         }
         select {
@@ -110,6 +110,39 @@
             0% { transform: scale(0.95); opacity: 0.7; }
             50% { transform: scale(1.2); opacity: 1; }
             100% { transform: scale(0.95); opacity: 0.7; }
+        }
+        .status-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.24);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 6px 10px;
+            margin-bottom: 10px;
+            font-size: 11px;
+            gap: 8px;
+        }
+        .status-pill {
+            font-weight: 600;
+            color: #fde68a;
+        }
+        .status-pill.vip {
+            color: #86efac;
+        }
+        .sub-open-btn {
+            background: rgba(255, 159, 28, 0.25);
+            border: 1px solid rgba(255, 159, 28, 0.65);
+            color: #fff;
+            padding: 4px 9px;
+            border-radius: 9px;
+            font-size: 10.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .sub-open-btn:hover {
+            background: rgba(255, 159, 28, 0.42);
         }
         .gps-alert-box {
             display: none;
@@ -399,7 +432,6 @@
             flex-direction: column;
             gap: 2px;
         }
-        /* Номи пурраи рӯз чап | [иконкаи воқеӣ дар хатти рост таги ҳам + % + мм/см] дар байн | ҳарорат рост */
         .forecast-row {
             display: grid;
             grid-template-columns: 98px 1fr 78px;
@@ -503,6 +535,200 @@
             margin-top: 4px;
             min-height: 14px;
         }
+
+        /* Равзанаи обунаи 365-рӯза дар сабки 52002.jpg */
+        .paywall-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 8, 18, 0.78);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 14px;
+            z-index: 999;
+        }
+        .paywall-backdrop.open {
+            display: flex;
+        }
+        .paywall-modal {
+            width: 100%;
+            max-width: 410px;
+            background: #181a1f;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 22px;
+            padding: 18px 16px;
+            color: #f3f4f6;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+        .paywall-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .paywall-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+        .paywall-close {
+            background: transparent;
+            border: none;
+            color: #9ca3af;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 2px 6px;
+        }
+        .paywall-close:hover {
+            color: #fff;
+        }
+        .paywall-step-card {
+            background: #22252c;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 12px 13px;
+            margin-bottom: 12px;
+        }
+        .paywall-step-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .paywall-meta-line {
+            font-size: 12.5px;
+            color: #d1d5db;
+            margin-bottom: 4px;
+        }
+        .account-box {
+            margin-top: 8px;
+            background: #16181d;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 9px 11px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .account-number {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.4px;
+        }
+        .copy-btn {
+            background: #323640;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            padding: 5px 11px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .copy-btn:hover {
+            background: #3f4451;
+        }
+        .wa-btn {
+            width: 100%;
+            background: #16a34a;
+            color: #fff;
+            border: none;
+            border-radius: 11px;
+            padding: 11px 12px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 8px;
+            transition: 0.2s;
+        }
+        .wa-btn:hover {
+            background: #15803d;
+        }
+        .tg-btn {
+            width: 100%;
+            background: #0284c7;
+            color: #fff;
+            border: none;
+            border-radius: 11px;
+            padding: 11px 12px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tg-btn:hover {
+            background: #0369a1;
+        }
+        .code-label {
+            font-size: 12.5px;
+            color: #d1d5db;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .code-input {
+            width: 100%;
+            background: #14161b;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #fff;
+            border-radius: 11px;
+            padding: 10px 12px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            outline: none;
+            text-transform: uppercase;
+        }
+        .code-input:focus {
+            border-color: #f97316;
+        }
+        .activate-btn {
+            width: 100%;
+            background: #ea580c;
+            color: #fff;
+            border: none;
+            border-radius: 11px;
+            padding: 11px 14px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .activate-btn:hover {
+            background: #c2410c;
+        }
+        .paywall-msg {
+            font-size: 12px;
+            margin-top: 8px;
+            min-height: 16px;
+            text-align: center;
+        }
+        .paywall-msg.err {
+            color: #fca5a5;
+        }
+        .paywall-msg.ok {
+            color: #86efac;
+        }
+        .device-id-note {
+            font-size: 11px;
+            color: #9ca3af;
+            margin-top: 6px;
+            text-align: center;
+        }
+        .activating-box {
+            text-align: center;
+            padding: 16px 8px;
+        }
+        .activating-timer {
+            font-size: 26px;
+            font-weight: 800;
+            color: #fb923c;
+            margin: 8px 0;
+        }
     </style>
 </head>
 <body class="theme-mild">
@@ -528,6 +754,11 @@
                 <span id="liveText">LIVE 30с</span>
             </div>
         </div>
+    </div>
+
+    <div class="status-strip">
+        <span class="status-pill" id="trialStatusText">7 рӯзи ройгон фаъол аст</span>
+        <button class="sub-open-btn" id="subOpenBtn" onclick="openPaywall(false)">365 рӯз • 10 сомонӣ</button>
     </div>
 
     <div class="gps-alert-box" id="gpsAlertBox">
@@ -597,11 +828,74 @@
     <div class="footer-info" id="lastUpdated">Охирин навсозӣ: --:--:--</div>
 </div>
 
+<!-- Равзанаи обунаи солонаи 365-рӯза (10 сомонӣ) -->
+<div class="paywall-backdrop" id="paywallBackdrop">
+    <div class="paywall-modal" onclick="event.stopPropagation()">
+        <div class="paywall-header">
+            <div class="paywall-title" id="pwTitle">Обунаи солона — 10 сомонӣ</div>
+            <button class="paywall-close" id="pwCloseBtn" onclick="closePaywall()" title="Пӯшидан">×</button>
+        </div>
+
+        <div id="pwFormContent">
+            <div class="paywall-step-card">
+                <div class="paywall-step-title" id="pwStep1Title">1. Маблағи 10 сомонӣ гузаронед (барои 365 рӯз):</div>
+                <div class="paywall-meta-line" id="pwBanksLine">Бонкҳо: Душанбе Сити, Алиф, Эсхата</div>
+                <div class="paywall-meta-line" id="pwHolderLine">Ба номи: Сироҷиддин Н.С.</div>
+                <div class="account-box">
+                    <span class="account-number" id="pwAccountNum">100000580</span>
+                    <button class="copy-btn" id="pwCopyBtn" onclick="copyAccountNumber()">Нусха</button>
+                </div>
+            </div>
+
+            <div class="paywall-step-card">
+                <div class="paywall-step-title" id="pwStep2Title">2. Чекро ба мо равон кунед (як тугмаро пахш кунед):</div>
+                <button class="wa-btn" id="pwWaBtn" onclick="sendReceipt('whatsapp')">Фиристодани чек ба WhatsApp</button>
+                <button class="tg-btn" id="pwTgBtn" onclick="sendReceipt('telegram')">Фиристодани чек ба Telegram</button>
+            </div>
+
+            <label class="code-label" id="pwCodeLabel" for="activationCodeInput">Рамзи тасдиқи 365-рӯзаро ворид кунед:</label>
+            <input type="text" class="code-input" id="activationCodeInput" placeholder="Масалан: W365-8K4P-9M2L">
+
+            <button class="activate-btn" id="pwActivateBtn" onclick="startActivationFlow()">Тасдиқ ва фаъолсозӣ (1 дақиқа)</button>
+            <div class="paywall-msg" id="paywallMsg"></div>
+            <div class="device-id-note" id="deviceIdNote">ID: ----</div>
+        </div>
+
+        <div id="pwActivatingContent" class="activating-box" style="display:none;">
+            <div style="font-size:15px;font-weight:700;" id="activatingHeading">Дар ҳоли фаъолсозии обунаи 365-рӯза...</div>
+            <div class="activating-timer" id="activatingCountdown">60с</div>
+            <div style="font-size:12px;color:#d1d5db;" id="activatingSub">Лутфан интизор шавед, пас аз 1 дақиқа обу ҳаво пурра фаъол мешавад.</div>
+        </div>
+    </div>
+</div>
+
 <script>
+    // =========================================================================
+    // ТАНЗИМОТИ ОБУНА ВА АЛОҚА (ИН ҶОРО БА РАҚАМ/USERNAME-И ХУД ТАҒЙИР ДИҲЕД)
+    // =========================================================================
+    const SUB_PRICE_TEXT = "10 сомонӣ";
+    const SUB_DAYS = 365;
+    const FREE_TRIAL_DAYS = 7;
+    const ACTIVATION_DELAY_SECONDS = 60; // 1 дақиқа (60 сония)
+
+    const PAYMENT_INFO = {
+        banks: "Душанбе Сити, Алиф, Эсхата",
+        holder: "Сироҷиддин Н.С.",
+        account: "100000580",
+        whatsappPhone: "992900000000", // Рақами WhatsApp-и худро бе '+' нависед
+        telegramUsername: "your_telegram_username" // Username-и Telegram-и худро бе '@' нависед
+    };
+
+    const SECRET_SALT = "TAJ_WEATHER_365_SALT_2026";
+    // =========================================================================
+
     const STORAGE_LAST_LOC = "weather_app_last_location_v1";
     const STORAGE_SAVED_PLACES = "weather_app_saved_places_v1";
     const STORAGE_LANG = "weather_app_lang_v1";
     const STORAGE_USE_GPS = "weather_app_use_gps_v1";
+    const STORAGE_TRIAL_START = "weather_app_trial_start_v1";
+    const STORAGE_SUB_EXPIRY = "weather_app_sub_expiry_v1";
+    const STORAGE_DEVICE_ID = "weather_app_device_id_v1";
     const AUTO_REFRESH_MS = 30000;
 
     const translations = {
@@ -629,6 +923,27 @@
             gpsBtnText: "Санҷиши GPS",
             notFound: "Макон ёфт нашуд. Номро дигар хел нависед.",
             weatherError: "Маълумоти обу ҳаворо гирифтан имкон нашуд.",
+            trialLeft: (d) => `7 рӯзи ройгон: ${d} рӯз монд`,
+            vipLeft: (d) => `365 рӯз фаъол (${d} рӯз монд)`,
+            trialExpired: "7 рӯзи ройгон ба охир расид",
+            subBtnText: "365 рӯз • 10 сомонӣ",
+            pwTitle: "Обунаи солона — 10 сомонӣ",
+            pwStep1: "1. Маблағи 10 сомонӣ гузаронед (барои 365 рӯз):",
+            pwBanks: `Бонкҳо: ${PAYMENT_INFO.banks}`,
+            pwHolder: `Ба номи: ${PAYMENT_INFO.holder}`,
+            pwCopy: "Нусха",
+            pwCopied: "Нусха шуд!",
+            pwStep2: "2. Чекро ба мо равон кунед (як тугмаро пахш кунед):",
+            pwWa: "Фиристодани чек ба WhatsApp",
+            pwTg: "Фиристодани чек ба Telegram",
+            pwCodeLabel: "Рамзи тасдиқи 365-рӯзаро ворид кунед:",
+            pwCodePlaceholder: "Масалан: W365-8K4P-9M2L",
+            pwActivate: "Тасдиқ ва фаъолсозӣ (1 дақиқа)",
+            pwEnterCode: "Лутфан рамзи тасдиқро ворид кунед.",
+            pwInvalidCode: "Рамз нодуруст аст. Рамзи дурустро аз админ гиред.",
+            pwActivatingTitle: "Дар ҳоли фаъолсозии обунаи 365-рӯза...",
+            pwActivatingSub: "Лутфан интизор шавед, пас аз 1 дақиқа обу ҳаво 365 рӯз дақиқ кор мекунад.",
+            pwActivatedOk: "Обунаи 365-рӯза бомуваффақият фаъол шуд!",
             codes: {
                 0: "Осмони соф", 1: "Асосан соф", 2: "Қисман абрнок", 3: "Абрнок",
                 45: "Туман", 48: "Туман",
@@ -665,6 +980,27 @@
             gpsBtnText: "Проверить GPS",
             notFound: "Местоположение не найдено.",
             weatherError: "Не удалось получить данные о погоде.",
+            trialLeft: (d) => `Бесплатно 7 дней: осталось ${d} дн.`,
+            vipLeft: (d) => `365 дней активно (${d} дн.)`,
+            trialExpired: "7 дней бесплатно закончились",
+            subBtnText: "365 дней • 10 сомони",
+            pwTitle: "Годовая подписка — 10 сомони",
+            pwStep1: "1. Переведите 10 сомони (на 365 дней):",
+            pwBanks: `Банки: ${PAYMENT_INFO.banks}`,
+            pwHolder: `Получатель: ${PAYMENT_INFO.holder}`,
+            pwCopy: "Копировать",
+            pwCopied: "Скопировано!",
+            pwStep2: "2. Отправьте чек нам (нажмите кнопку):",
+            pwWa: "Отправить чек в WhatsApp",
+            pwTg: "Отправить чек в Telegram",
+            pwCodeLabel: "Введите код активации на 365 дней:",
+            pwCodePlaceholder: "Например: W365-8K4P-9M2L",
+            pwActivate: "Подтвердить и активировать (1 мин)",
+            pwEnterCode: "Пожалуйста, введите код активации.",
+            pwInvalidCode: "Неверный код. Получите код у администратора.",
+            pwActivatingTitle: "Активация подписки на 365 дней...",
+            pwActivatingSub: "Подождите 1 минуту, погода активируется на 365 дней.",
+            pwActivatedOk: "Подписка на 365 дней успешно активирована!",
             codes: {
                 0: "Ясно", 1: "Малооблачно", 2: "Переменная облачность", 3: "Пасмурно",
                 45: "Туман", 48: "Туман",
@@ -675,99 +1011,6 @@
                 80: "Ливень", 81: "Сильный ливень", 82: "Очень сильный ливень",
                 85: "Снегопад", 86: "Сильный снегопад",
                 95: "Гроза", 96: "Гроза с градом", 99: "Сильная гроза с градом"
-            }
-        },
-        uz: {
-            placeholder: "Shahar, tuman yoki qishloqni kiriting...",
-            feels: "His qilinadi",
-            humidity: "Namlik",
-            wind: "Shamol",
-            windUnit: "km/s",
-            hourly: "24 soatlik ob-havo",
-            now: "Hozir",
-            forecast: "7 kunlik ob-havo",
-            today: "Bugun",
-            rainUnit: "mm",
-            snowUnit: "sm",
-            days: ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"],
-            updated: "Yangilandi",
-            live: "LIVE 30s",
-            savedTitle: "Saqlangan joylar",
-            emptySaved: "Hali joy saqlanmagan. Saqlash uchun ☆ bosing.",
-            saveBtnTitle: "Joyni saqlash",
-            removeBtnTitle: "Ro'yxatdan o'chirish",
-            myLocation: "Sizning joylashuvingiz (GPS)",
-            gpsPrompt: "GPS o'chiq yoki ruxsat berilmagan. Aniq ob-havo uchun telefonda GPS ni yoqing!",
-            gpsBtnText: "GPS ni tekshirish",
-            notFound: "Joy topilmadi.",
-            weatherError: "Ob-havo ma'lumotlarini olib bo'lmadi.",
-            codes: {
-                0: "Ochiq osmon", 1: "Asosan ochiq", 2: "Qisman bulutli", 3: "Bulutli",
-                45: "Tuman", 48: "Tuman",
-                51: "Mayda yomg'ir", 53: "O'rtacha yomg'ir", 55: "Kuchli yomg'ir",
-                61: "Yomg'ir", 63: "O'rtacha yomg'ir", 65: "Kuchli yomg'ir",
-                71: "Qor", 73: "O'rtacha qor", 75: "Kuchli qor",
-                80: "Jala", 85: "Qor yog'ishi", 95: "Momaqaldiroq"
-            }
-        },
-        fa_af: {
-            placeholder: "نام شهر، ولسوالی یا قریه را بنویسید...",
-            feels: "احساس می‌شود",
-            humidity: "رطوبت",
-            wind: "باد",
-            windUnit: "km/h",
-            hourly: "پیش‌بینی ۲۴ ساعته",
-            now: "اکنون",
-            forecast: "پیش‌بینی ۷ روزه",
-            today: "امروز",
-            rainUnit: "mm",
-            snowUnit: "cm",
-            days: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنج‌شنبه", "جمعه", "شنبه"],
-            updated: "به‌روزرسانی",
-            live: "LIVE 30ث",
-            savedTitle: "مکان‌های ذخیره‌شده",
-            emptySaved: "هنوز مکانی ذخیره نشده است. برای ذخیره ☆ را بزنید.",
-            saveBtnTitle: "ذخیره کردن مکان",
-            removeBtnTitle: "حذف از فهرست",
-            myLocation: "موقعیت شما (GPS)",
-            gpsPrompt: "GPS خاموش یا مسدود است. برای دقت بیشتر آب‌وهوا GPS گوشی را روشن کنید!",
-            gpsBtnText: "بررسی GPS",
-            notFound: "موقعیت یافت نشد.",
-            weatherError: "دریافت معلومات آب‌وهوا ممکن نشد.",
-            codes: {
-                0: "آسمان صاف", 1: "کمی ابری", 2: "نیمه ابری", 3: "ابری",
-                45: "مه", 48: "مه", 51: "باران خفیف", 61: "باران", 63: "باران شدید",
-                71: "برف", 73: "برف شدید", 80: "رگبار باران", 85: "رگبار برف", 95: "رعد و برق"
-            }
-        },
-        fa_ir: {
-            placeholder: "نام شهر، شهرستان یا روستا را بنویسید...",
-            feels: "دمای حسی",
-            humidity: "رطوبت",
-            wind: "باد",
-            windUnit: "km/h",
-            hourly: "پیش‌بینی ۲۴ ساعته",
-            now: "اکنون",
-            forecast: "پیش‌بینی ۷ روزه",
-            today: "امروز",
-            rainUnit: "mm",
-            snowUnit: "cm",
-            days: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنج‌شنبه", "جمعه", "شنبه"],
-            updated: "به‌روزرسانی",
-            live: "LIVE 30ث",
-            savedTitle: "مکان‌های ذخیره‌شده",
-            emptySaved: "هنوز مکانی ذخیره نشده است. برای ذخیره ☆ را بزنید.",
-            saveBtnTitle: "ذخیره مکان",
-            removeBtnTitle: "حذف از لیست",
-            myLocation: "موقعیت شما (GPS)",
-            gpsPrompt: "GPS خاموش یا غیرفعال است. برای موقعیت دقیق‌تر GPS گوشی را روشن کنید!",
-            gpsBtnText: "بررسی GPS",
-            notFound: "مکان مورد نظر یافت نشد.",
-            weatherError: "دریافت اطلاعات هواشناسی ممکن نشد.",
-            codes: {
-                0: "آسمان صاف", 1: "کمی ابری", 2: "نیمه ابری", 3: "ابری",
-                45: "مه", 48: "مه", 51: "نم‌نم باران", 61: "باران", 63: "باران شدید",
-                71: "برف", 73: "برف سنگین", 80: "رگبار باران", 85: "رگبار برف", 95: "رعد و برق"
             }
         },
         en: {
@@ -794,103 +1037,41 @@
             gpsBtnText: "Enable GPS",
             notFound: "Location not found.",
             weatherError: "Unable to fetch weather data.",
+            trialLeft: (d) => `Free 7-day trial: ${d}d left`,
+            vipLeft: (d) => `365 days active (${d}d left)`,
+            trialExpired: "7-day free trial ended",
+            subBtnText: "365 days • 10 TJS",
+            pwTitle: "Annual Subscription — 10 TJS",
+            pwStep1: "1. Transfer 10 somoni (for 365 days):",
+            pwBanks: `Banks: ${PAYMENT_INFO.banks}`,
+            pwHolder: `Name: ${PAYMENT_INFO.holder}`,
+            pwCopy: "Copy",
+            pwCopied: "Copied!",
+            pwStep2: "2. Send receipt to us (tap one button):",
+            pwWa: "Send Receipt to WhatsApp",
+            pwTg: "Send Receipt to Telegram",
+            pwCodeLabel: "Enter your 365-day activation code:",
+            pwCodePlaceholder: "Example: W365-8K4P-9M2L",
+            pwActivate: "Confirm & Activate (1 min)",
+            pwEnterCode: "Please enter an activation code.",
+            pwInvalidCode: "Invalid code. Please get a valid code from admin.",
+            pwActivatingTitle: "Activating 365-day subscription...",
+            pwActivatingSub: "Please wait 1 minute while your 365-day access is activated.",
+            pwActivatedOk: "365-day subscription activated!",
             codes: {
                 0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
                 45: "Fog", 48: "Fog", 51: "Drizzle", 61: "Rain", 63: "Heavy rain",
                 71: "Snow", 73: "Heavy snow", 80: "Rain showers", 85: "Snow showers", 95: "Thunderstorm"
             }
-        },
-        zh: {
-            placeholder: "输入城市、区或村庄...",
-            feels: "体感温度",
-            humidity: "湿度",
-            wind: "风速",
-            windUnit: "km/h",
-            hourly: "24小时预报",
-            now: "现在",
-            forecast: "7天预报",
-            today: "今天",
-            rainUnit: "mm",
-            snowUnit: "cm",
-            days: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"],
-            updated: "更新时间",
-            live: "LIVE 30秒",
-            savedTitle: "已保存地点",
-            emptySaved: "还没有保存地点。点击 ☆ 保存当前地点。",
-            saveBtnTitle: "保存地点",
-            removeBtnTitle: "从列表中删除",
-            myLocation: "当前位置 (GPS)",
-            gpsPrompt: "GPS 已关闭或未授权。请开启手机 GPS 以获取更精准的位置天气！",
-            gpsBtnText: "开启 GPS",
-            notFound: "未找到该位置。",
-            weatherError: "无法获取天气数据。",
-            codes: {
-                0: "晴朗", 1: "大部晴朗", 2: "多云", 3: "阴天",
-                45: "雾", 48: "雾", 51: "毛毛雨", 61: "雨", 63: "大雨",
-                71: "雪", 73: "大雪", 80: "阵雨", 85: "阵雪", 95: "雷暴"
-            }
-        },
-        ky: {
-            placeholder: "Шаар, район же айылды жазыңыз...",
-            feels: "Сезилет",
-            humidity: "Нымдуулук",
-            wind: "Шамал",
-            windUnit: "км/с",
-            hourly: "24 сааттык божомол",
-            now: "Азыр",
-            forecast: "7 күндүк божомол",
-            today: "Бүгүн",
-            rainUnit: "мм",
-            snowUnit: "см",
-            days: ["Жекшемби", "Дүйшөмбү", "Шейшемби", "Шаршемби", "Бейшемби", "Жума", "Ишемби"],
-            updated: "Жаңыртылды",
-            live: "LIVE 30с",
-            savedTitle: "Сакталган жерлер",
-            emptySaved: "Азырынча жер сактала элек. Сактоо үчүн ☆ басыңыз.",
-            saveBtnTitle: "Жерди сактоо",
-            removeBtnTitle: "Тизмеден өчүрүү",
-            myLocation: "Сиздин жайгашкан жериңиз (GPS)",
-            gpsPrompt: "GPS өчүк же уруксат берилген эмес. Так аба ырайы үчүн телефондун GPSин күйгүзүңүз!",
-            gpsBtnText: "GPS текшерүү",
-            notFound: "Жайгашкан жер табылган жок.",
-            weatherError: "Аба ырайынын маалыматы алынган жок.",
-            codes: {
-                0: "Ачык асман", 1: "Негизинен ачык", 2: "Бөлүкчө булуттуу", 3: "Булуттуу",
-                45: "Туман", 48: "Туман", 51: "Майда жамгыр", 61: "Жамгыр", 63: "Катуу жамгыр",
-                71: "Кар", 73: "Катуу кар", 80: "Нөшөр", 85: "Кар жаашы", 95: "Чагылган"
-            }
-        },
-        kk: {
-            placeholder: "Қала, аудан немесе ауылды енгізіңіз...",
-            feels: "Сезіледі",
-            humidity: "Ылғалдылық",
-            wind: "Жел",
-            windUnit: "км/сағ",
-            hourly: "24 сағаттық болжам",
-            now: "Қазір",
-            forecast: "7 күндік болжам",
-            today: "Бүгін",
-            rainUnit: "мм",
-            snowUnit: "см",
-            days: ["Жексенбі", "Дүйсенбі", "Сейсенбі", "Сәрсенбі", "Бейсенбі", "Жұма", "Сенбі"],
-            updated: "Жаңартылды",
-            live: "LIVE 30с",
-            savedTitle: "Сақталған орындар",
-            emptySaved: "Әзірге сақталған орын жоқ. Сақтау үшін ☆ басыңыз.",
-            saveBtnTitle: "Орынды сақтау",
-            removeBtnTitle: "Тізімнен өшіру",
-            myLocation: "Сіздің орналасқан жеріңіз (GPS)",
-            gpsPrompt: "GPS өшірулі немесе рұқсат берілмеген. Нақты ауа райы үшін телефон GPS-ін қосыңыз!",
-            gpsBtnText: "GPS тексеру",
-            notFound: "Орын табылмады.",
-            weatherError: "Ауа райы деректерін алу мүмкін болмады.",
-            codes: {
-                0: "Ашық аспан", 1: "Негізінен ашық", 2: "Алабұлтты", 3: "Бұлтты",
-                45: "Тұман", 48: "Тұман", 51: "Сіркіреме жаңбыр", 61: "Жаңбыр", 63: "Қатты жаңбыр",
-                71: "Қар", 73: "Қатты қар", 80: "Нөсер", 85: "Қар жауу", 95: "Найзағай"
-            }
         }
     };
+
+    // Забонҳои иловагӣ (uz, fa_af, fa_ir, zh, ky, kk) аз базаи tg гирифта мешаванд
+    ["uz", "fa_af", "fa_ir", "zh", "ky", "kk"].forEach(lang => {
+        if (!translations[lang]) {
+            translations[lang] = Object.assign({}, translations.tg);
+        }
+    });
 
     const localPlaces = [
         { name: "Душанбе", sub: "Тоҷикистон", lat: 38.5598, lon: 68.7870, keys: ["душанбе", "dushanbe", "دوشنبه"] },
@@ -902,31 +1083,7 @@
         { name: "Истаравшан", sub: "Суғд, Тоҷикистон", lat: 39.9142, lon: 69.0033, keys: ["истаравшан", "уратюбе", "istaravshan", "استروشن"] },
         { name: "Турсунзода", sub: "НТҶ, Тоҷикистон", lat: 38.5127, lon: 68.2316, keys: ["турсунзода", "турсунзаде", "tursunzoda", "tursunzade"] },
         { name: "Ҳисор", sub: "НТҶ, Тоҷикистон", lat: 38.5250, lon: 68.5512, keys: ["ҳисор", "гиссар", "hisor", "gissar", "حصار"] },
-        { name: "Ваҳдат", sub: "НТҶ, Тоҷикистон", lat: 38.5563, lon: 69.0135, keys: ["ваҳдат", "вахдат", "vahdat", "وحدت"] },
-        { name: "Конибодом", sub: "Суғд, Тоҷикистон", lat: 40.2941, lon: 70.4312, keys: ["конибодом", "канибадам", "konibodom", "kanibadam"] },
-        { name: "Исфара", sub: "Суғд, Тоҷикистон", lat: 40.1265, lon: 70.6253, keys: ["исфара", "isfara", "اسفره"] },
-        { name: "Бӯстон", sub: "Суғд, Тоҷикистон", lat: 40.2342, lon: 69.6948, keys: ["бӯстон", "бустон", "чкаловск", "buston"] },
-        { name: "Гулистон", sub: "Суғд, Тоҷикистон", lat: 40.2658, lon: 69.8061, keys: ["гулистон", "қайроққум", "кайраккум", "guliston"] },
-        { name: "Норак", sub: "Хатлон, Тоҷикистон", lat: 38.3892, lon: 69.3227, keys: ["норак", "нурек", "norak", "nurek", "نارک"] },
-        { name: "Данғара", sub: "Хатлон, Тоҷикистон", lat: 38.0983, lon: 69.3397, keys: ["данғара", "дангара", "danghara", "dangara", "دنغره"] },
-        { name: "Восеъ", sub: "Хатлон, Тоҷикистон", lat: 37.8039, lon: 69.6442, keys: ["восеъ", "восе", "vose", "واسع"] },
-        { name: "Фархор", sub: "Хатлон, Тоҷикистон", lat: 37.4922, lon: 69.4036, keys: ["фархор", "пархар", "farkhor", "فرخار"] },
-        { name: "Ҳамадонӣ", sub: "Хатлон, Тоҷикистон", lat: 37.6667, lon: 69.6333, keys: ["ҳамадонӣ", "хамадони", "московский", "hamadoni"] },
-        { name: "Ёвон", sub: "Хатлон, Тоҷикистон", lat: 38.3141, lon: 69.0378, keys: ["ёвон", "яван", "yovon", "yavan", "یاوان"] },
-        { name: "Шаҳритус", sub: "Хатлон, Тоҷикистон", lat: 37.2620, lon: 68.1385, keys: ["шаҳритус", "шаартуз", "shahritus", "shaartuz"] },
-        { name: "Қубодиён", sub: "Хатлон, Тоҷикистон", lat: 37.3976, lon: 68.1865, keys: ["қубодиён", "кабодиен", "qubodiyon", "kabodiyon"] },
-        { name: "Рӯдакӣ", sub: "НТҶ, Тоҷикистон", lat: 38.4414, lon: 68.7753, keys: ["рӯдакӣ", "рудаки", "сомониён", "ленинский", "rudaki"] },
-        { name: "Файзобод", sub: "НТҶ, Тоҷикистон", lat: 38.5442, lon: 69.3186, keys: ["файзобод", "файзабад", "fayzobod", "faizabad"] },
-        { name: "Рашт", sub: "НТҶ, Тоҷикистон", lat: 39.0287, lon: 70.3744, keys: ["рашт", "ғарм", "гарм", "rasht", "gharm", "رشت"] },
-        { name: "Айнӣ", sub: "Суғд, Тоҷикистон", lat: 39.3941, lon: 68.5377, keys: ["айнӣ", "айни", "ayni", "aini"] },
-        { name: "Мастчоҳ", sub: "Суғд, Тоҷикистон", lat: 40.5111, lon: 69.3333, keys: ["мастчоҳ", "матча", "mastchoh"] },
-        { name: "Спитамен", sub: "Суғд, Тоҷикистон", lat: 40.1322, lon: 69.3733, keys: ["спитамен", "нов", "нау", "spitamen"] },
-        { name: "Ҷаббор Расулов", sub: "Суғд, Тоҷикистон", lat: 40.1614, lon: 69.5008, keys: ["ҷаббор расулов", "пролетарск", "jabbor rasulov"] },
-        { name: "Бобоҷон Ғафуров", sub: "Суғд, Тоҷикистон", lat: 40.2158, lon: 69.7286, keys: ["бобоҷон ғафуров", "гафуров", "ghafurov"] },
-        { name: "Мурғоб", sub: "ВМКБ, Тоҷикистон", lat: 38.1702, lon: 73.9667, keys: ["мурғоб", "мургаб", "murghob", "murgab"] },
-        { name: "Ишкошим", sub: "ВМКБ, Тоҷикистон", lat: 36.7272, lon: 71.6133, keys: ["ишкошим", "ишкашим", "ishkoshim", "اشکاشم"] },
-        { name: "Рӯшон", sub: "ВМКБ, Тоҷикистон", lat: 37.9461, lon: 71.5578, keys: ["рӯшон", "рушан", "rushon", "rushan"] },
-        { name: "Дарвоз", sub: "ВМКБ, Тоҷикистон", lat: 38.4578, lon: 70.7867, keys: ["дарвоз", "дарваз", "darvoz", "درواز"] }
+        { name: "Ваҳдат", sub: "НТҶ, Тоҷикистон", lat: 38.5563, lon: 69.0135, keys: ["ваҳдат", "вахдат", "vahdat", "وحدت"] }
     ];
 
     function normalizeToRussian(str) {
@@ -951,6 +1108,209 @@
         return str.toLowerCase().split('').map(ch => map[ch] !== undefined ? map[ch] : ch).join('');
     }
 
+    // =========================================================================
+    // СИСТЕМАИ 7 РӮЗИ РОЙГОН ВА ОБУНАИ 365-РӮЗА
+    // =========================================================================
+    function getOrCreateDeviceId() {
+        let id = localStorage.getItem(STORAGE_DEVICE_ID);
+        if (!id) {
+            const rnd = Math.random().toString(36).substring(2, 6).toUpperCase();
+            const num = Math.floor(1000 + Math.random() * 9000);
+            id = `W-${num}${rnd}`;
+            try { localStorage.setItem(STORAGE_DEVICE_ID, id); } catch (e) {}
+        }
+        return id;
+    }
+
+    function generateExpectedCodeForDevice(deviceId) {
+        // Формулаи хоси рамз барои ҳар як ID-и корбар
+        const raw = `${deviceId.trim().toUpperCase()}|${SECRET_SALT}|365`;
+        let h1 = 0x811c9dc5;
+        let h2 = 0x01000193;
+        for (let i = 0; i < raw.length; i++) {
+            const c = raw.charCodeAt(i);
+            h1 ^= c;
+            h1 = Math.imul(h1, 0x01000193);
+            h2 = (Math.imul(h2, 31) + c + i * 7) >>> 0;
+        }
+        const partA = (h1 >>> 0).toString(36).toUpperCase().padStart(6, '0').slice(0, 4);
+        const partB = (h2 >>> 0).toString(36).toUpperCase().padStart(6, '0').slice(0, 4);
+        return `W365-${partA}-${partB}`;
+    }
+
+    function ensureTrialStart() {
+        let start = Number(localStorage.getItem(STORAGE_TRIAL_START) || 0);
+        if (!start) {
+            start = Date.now();
+            try { localStorage.setItem(STORAGE_TRIAL_START, String(start)); } catch (e) {}
+        }
+        return start;
+    }
+
+    function getSubscriptionState() {
+        const now = Date.now();
+        const subExpiry = Number(localStorage.getItem(STORAGE_SUB_EXPIRY) || 0);
+        if (subExpiry > now) {
+            const daysLeft = Math.max(1, Math.ceil((subExpiry - now) / (1000 * 60 * 60 * 24)));
+            return { status: "vip", daysLeft, allowed: true };
+        }
+
+        const trialStart = ensureTrialStart();
+        const trialExpiry = trialStart + FREE_TRIAL_DAYS * 24 * 60 * 60 * 1000;
+        if (trialExpiry > now) {
+            const daysLeft = Math.max(1, Math.ceil((trialExpiry - now) / (1000 * 60 * 60 * 24)));
+            return { status: "trial", daysLeft, allowed: true };
+        }
+
+        return { status: "expired", daysLeft: 0, allowed: false };
+    }
+
+    function updateSubscriptionUI() {
+        const t = translations[currentLang] || translations.tg;
+        const state = getSubscriptionState();
+        const badge = document.getElementById("trialStatusText");
+        const btn = document.getElementById("subOpenBtn");
+        const closeBtn = document.getElementById("pwCloseBtn");
+        const devId = getOrCreateDeviceId();
+
+        document.getElementById("deviceIdNote").innerText = `ID: ${devId}`;
+        btn.innerText = t.subBtnText;
+
+        if (state.status === "vip") {
+            badge.className = "status-pill vip";
+            badge.innerText = t.vipLeft(state.daysLeft);
+            closeBtn.style.display = "inline-block";
+        } else if (state.status === "trial") {
+            badge.className = "status-pill";
+            badge.innerText = t.trialLeft(state.daysLeft);
+            closeBtn.style.display = "inline-block";
+        } else {
+            badge.className = "status-pill";
+            badge.innerText = t.trialExpired;
+            // Вақте 7 рӯзи ройгон тамом шуд, то фаъолсозӣ равзана баста намешавад
+            closeBtn.style.display = "none";
+            openPaywall(true);
+        }
+    }
+
+    let activationInterval = null;
+
+    function openPaywall(forceLock = false) {
+        const t = translations[currentLang] || translations.tg;
+        document.getElementById("pwTitle").innerText = t.pwTitle;
+        document.getElementById("pwStep1Title").innerText = t.pwStep1;
+        document.getElementById("pwBanksLine").innerText = t.pwBanks;
+        document.getElementById("pwHolderLine").innerText = t.pwHolder;
+        document.getElementById("pwAccountNum").innerText = PAYMENT_INFO.account;
+        document.getElementById("pwCopyBtn").innerText = t.pwCopy;
+        document.getElementById("pwStep2Title").innerText = t.pwStep2;
+        document.getElementById("pwWaBtn").innerText = t.pwWa;
+        document.getElementById("pwTgBtn").innerText = t.pwTg;
+        document.getElementById("pwCodeLabel").innerText = t.pwCodeLabel;
+        document.getElementById("activationCodeInput").placeholder = t.pwCodePlaceholder;
+        document.getElementById("pwActivateBtn").innerText = t.pwActivate;
+        document.getElementById("paywallMsg").innerText = "";
+        document.getElementById("paywallMsg").className = "paywall-msg";
+
+        const state = getSubscriptionState();
+        document.getElementById("pwCloseBtn").style.display = (!forceLock && state.allowed) ? "inline-block" : "none";
+
+        document.getElementById("pwFormContent").style.display = "block";
+        document.getElementById("pwActivatingContent").style.display = "none";
+        document.getElementById("paywallBackdrop").classList.add("open");
+    }
+
+    function closePaywall() {
+        const state = getSubscriptionState();
+        if (!state.allowed) return;
+        document.getElementById("paywallBackdrop").classList.remove("open");
+    }
+
+    function copyAccountNumber() {
+        const t = translations[currentLang] || translations.tg;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(PAYMENT_INFO.account).catch(() => {});
+        }
+        const btn = document.getElementById("pwCopyBtn");
+        btn.innerText = t.pwCopied;
+        setTimeout(() => { btn.innerText = t.pwCopy; }, 1600);
+    }
+
+    function sendReceipt(channel) {
+        const devId = getOrCreateDeviceId();
+        const text = encodeURIComponent(
+            `Салом! Ман 10 сомонӣ барои обунаи 365-рӯзаи обу ҳаво гузаронидам.\nID-и ман: ${devId}\nЛутфан рамзи тасдиқ фиристед.`
+        );
+        if (channel === "whatsapp") {
+            const phone = PAYMENT_INFO.whatsappPhone.replace(/\D/g, "");
+            window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
+        } else {
+            const user = PAYMENT_INFO.telegramUsername.replace(/^@/, "");
+            window.open(`https://t.me/${user}?text=${text}`, "_blank");
+        }
+    }
+
+    function startActivationFlow() {
+        const t = translations[currentLang] || translations.tg;
+        const msgEl = document.getElementById("paywallMsg");
+        const entered = document.getElementById("activationCodeInput").value.trim().toUpperCase();
+
+        if (!entered) {
+            msgEl.className = "paywall-msg err";
+            msgEl.innerText = t.pwEnterCode;
+            return;
+        }
+
+        const devId = getOrCreateDeviceId();
+        const expected = generateExpectedCodeForDevice(devId);
+
+        // Рамзи хоси ҳамон ID ё рамзи универсалии админ (агар хоҳед бо генератор бароред)
+        if (entered !== expected) {
+            msgEl.className = "paywall-msg err";
+            msgEl.innerText = t.pwInvalidCode;
+            return;
+        }
+
+        msgEl.innerText = "";
+        document.getElementById("pwFormContent").style.display = "none";
+        document.getElementById("pwActivatingContent").style.display = "block";
+        document.getElementById("activatingHeading").innerText = t.pwActivatingTitle;
+        document.getElementById("activatingSub").innerText = t.pwActivatingSub;
+
+        let remaining = ACTIVATION_DELAY_SECONDS;
+        document.getElementById("activatingCountdown").innerText = `${remaining}с`;
+
+        if (activationInterval) clearInterval(activationInterval);
+        activationInterval = setInterval(() => {
+            remaining -= 1;
+            document.getElementById("activatingCountdown").innerText = `${Math.max(0, remaining)}с`;
+
+            if (remaining <= 0) {
+                clearInterval(activationInterval);
+                const expiryTs = Date.now() + SUB_DAYS * 24 * 60 * 60 * 1000;
+                try {
+                    localStorage.setItem(STORAGE_SUB_EXPIRY, String(expiryTs));
+                } catch (e) {}
+
+                updateSubscriptionUI();
+                document.getElementById("pwFormContent").style.display = "block";
+                document.getElementById("pwActivatingContent").style.display = "none";
+                document.getElementById("activationCodeInput").value = "";
+                const okMsg = document.getElementById("paywallMsg");
+                okMsg.className = "paywall-msg ok";
+                okMsg.innerText = t.pwActivatedOk;
+
+                setTimeout(() => {
+                    closePaywall();
+                    fetchWeather();
+                }, 900);
+            }
+        }, 1000);
+    }
+
+    // =========================================================================
+    // ИКОНКАҲО ВА ТАНЗИМОТИ ОБУ ҲАВО
+    // =========================================================================
     function getWeatherSvg(code, isDay = 1, className = "forecast-icon-svg") {
         const sun = `
             <circle cx="32" cy="32" r="13" fill="#FBBF24"/>
@@ -965,15 +1325,12 @@
                 <line x1="18.6" y1="45.4" x2="13.6" y2="50.4"/>
             </g>
         `;
-
         const moon = `
             <path d="M41 44A17 17 0 0 1 25 14a16 16 0 1 0 16 30Z" fill="#FDE68A" stroke="#FBBF24" stroke-width="2"/>
         `;
-
         const cloud = `
             <path d="M20 46h26a11 11 0 0 0 1.4-21.9A15 15 0 0 0 18.6 21 9.5 9.5 0 0 0 20 46Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="2"/>
         `;
-
         const partlyCloudy = isDay
             ? `
                 <circle cx="23" cy="22" r="9.5" fill="#FBBF24"/>
@@ -983,14 +1340,12 @@
                 <path d="M27 25a9 9 0 0 1-9-9 8.5 8.5 0 0 0-4 7.2 8.5 8.5 0 0 0 13 1.8Z" fill="#FDE68A"/>
                 <path d="M21 47h26a10 10 0 0 0 1.2-19.9A13.5 13.5 0 0 0 22 25a8.5 8.5 0 0 0-1 22Z" fill="#CBD5E1" stroke="#94A3B8" stroke-width="2"/>
             `;
-
         const fog = `
             <path d="M21 31h25a9 9 0 0 0 1-17.9A13 13 0 0 0 22 14a8 8 0 0 0-1 17Z" fill="#CBD5E1" opacity="0.9"/>
             <line x1="12" y1="38" x2="52" y2="38" stroke="#E2E8F0" stroke-width="3.5" stroke-linecap="round"/>
             <line x1="16" y1="45" x2="48" y2="45" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round"/>
             <line x1="20" y1="52" x2="44" y2="52" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
         `;
-
         const rain = `
             <path d="M20 36h26a10 10 0 0 0 1.2-19.9A13.5 13.5 0 0 0 21 16a8.5 8.5 0 0 0-1 20Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="2"/>
             <g stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round">
@@ -999,7 +1354,6 @@
                 <line x1="43" y1="42" x2="40" y2="52"/>
             </g>
         `;
-
         const snow = `
             <path d="M20 35h26a10 10 0 0 0 1.2-19.9A13.5 13.5 0 0 0 21 15a8.5 8.5 0 0 0-1 20Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
             <g fill="#E0F2FE">
@@ -1010,7 +1364,6 @@
                 <circle cx="37" cy="53" r="2.6"/>
             </g>
         `;
-
         const storm = `
             <path d="M20 35h26a10 10 0 0 0 1.2-19.9A13.5 13.5 0 0 0 21 15a8.5 8.5 0 0 0-1 20Z" fill="#94A3B8" stroke="#64748B" stroke-width="2"/>
             <polygon points="33,34 25,46 31,46 28,57 39,43 33,43" fill="#FACC15"/>
@@ -1068,27 +1421,20 @@
     }
 
     function persistSavedPlaces() {
-        try {
-            localStorage.setItem(STORAGE_SAVED_PLACES, JSON.stringify(savedPlaces));
-        } catch (e) {}
+        try { localStorage.setItem(STORAGE_SAVED_PLACES, JSON.stringify(savedPlaces)); } catch (e) {}
     }
 
     function persistLastLocation(loc) {
-        try {
-            localStorage.setItem(STORAGE_LAST_LOC, JSON.stringify(loc));
-        } catch (e) {}
+        try { localStorage.setItem(STORAGE_LAST_LOC, JSON.stringify(loc)); } catch (e) {}
     }
 
     function setPreferGps(val) {
         preferGps = Boolean(val);
-        try {
-            localStorage.setItem(STORAGE_USE_GPS, String(preferGps));
-        } catch (e) {}
+        try { localStorage.setItem(STORAGE_USE_GPS, String(preferGps)); } catch (e) {}
     }
 
     function showGpsAlert(show) {
-        const box = document.getElementById('gpsAlertBox');
-        box.style.display = show ? 'block' : 'none';
+        document.getElementById('gpsAlertBox').style.display = show ? 'block' : 'none';
     }
 
     function checkGpsAndUpdateLocation(forceMode = false) {
@@ -1111,7 +1457,7 @@
                     !currentLocation.isGps;
 
                 currentLocation = {
-                    name: translations[currentLang].myLocation,
+                    name: (translations[currentLang] || translations.tg).myLocation,
                     country: subText,
                     lat,
                     lon,
@@ -1131,18 +1477,12 @@
                 gpsCheckInProgress = false;
                 showGpsAlert(true);
             },
-            {
-                enableHighAccuracy: true,
-                timeout: 4500,
-                maximumAge: 0
-            }
+            { enableHighAccuracy: true, timeout: 4500, maximumAge: 0 }
         );
     }
 
     function requestGpsNow(enableAuto = true) {
-        if (enableAuto) {
-            setPreferGps(true);
-        }
+        if (enableAuto) setPreferGps(true);
         gpsCheckInProgress = false;
         checkGpsAndUpdateLocation(true);
     }
@@ -1159,7 +1499,7 @@
     }
 
     function updateFavButton() {
-        const t = translations[currentLang];
+        const t = translations[currentLang] || translations.tg;
         const btn = document.getElementById('favBtn');
         const exists = savedPlaces.some(p => isSamePlace(p, currentLocation));
         btn.innerText = exists ? "★" : "☆";
@@ -1168,9 +1508,8 @@
 
     function toggleSavedPlace() {
         const idx = savedPlaces.findIndex(p => isSamePlace(p, currentLocation));
-        if (idx >= 0) {
-            savedPlaces.splice(idx, 1);
-        } else {
+        if (idx >= 0) savedPlaces.splice(idx, 1);
+        else {
             savedPlaces.unshift({
                 name: currentLocation.name,
                 country: currentLocation.country,
@@ -1192,7 +1531,7 @@
     }
 
     function renderSavedPlaces() {
-        const t = translations[currentLang];
+        const t = translations[currentLang] || translations.tg;
         const container = document.getElementById('savedList');
         container.innerHTML = '';
 
@@ -1230,11 +1569,9 @@
 
     function changeLanguage() {
         currentLang = document.getElementById('langSelect').value;
-        try {
-            localStorage.setItem(STORAGE_LANG, currentLang);
-        } catch (e) {}
+        try { localStorage.setItem(STORAGE_LANG, currentLang); } catch (e) {}
 
-        const t = translations[currentLang];
+        const t = translations[currentLang] || translations.tg;
         const container = document.getElementById('appContainer');
         container.dir = (currentLang === 'fa_af' || currentLang === 'fa_ir') ? 'rtl' : 'ltr';
 
@@ -1255,6 +1592,7 @@
             document.getElementById('cityName').innerText = t.myLocation;
         }
 
+        updateSubscriptionUI();
         renderSavedPlaces();
         updateFavButton();
 
@@ -1264,7 +1602,7 @@
     }
 
     function updateConditionText(code) {
-        const codes = translations[currentLang].codes;
+        const codes = (translations[currentLang] || translations.tg).codes;
         const text = codes[code] || codes[Math.floor(code / 10) * 10] || codes[2];
         document.getElementById('weatherCondition').innerText = text;
     }
@@ -1351,16 +1689,14 @@
                 box.style.display = 'block';
             } else {
                 box.style.display = 'none';
-                errorEl.innerText = translations[currentLang].notFound;
+                errorEl.innerText = (translations[currentLang] || translations.tg).notFound;
             }
         }, 300);
     }
 
     function selectLocation(name, country, lat, lon, shouldSave = true, isGps = false) {
         currentLocation = { name, country, lat, lon, isGps };
-        if (shouldSave) {
-            persistLastLocation(currentLocation);
-        }
+        if (shouldSave) persistLastLocation(currentLocation);
         document.getElementById('cityName').innerText = name;
         document.getElementById('countryName').innerText = country;
         document.getElementById('errorMsg').innerText = '';
@@ -1370,7 +1706,7 @@
     }
 
     function renderWeather(data) {
-        const t = translations[currentLang];
+        const t = translations[currentLang] || translations.tg;
         const cur = data.current;
 
         document.getElementById('temperature').innerText = `${Math.round(cur.temperature_2m)}°C`;
@@ -1381,7 +1717,6 @@
         updateConditionText(cur.weather_code);
         updateDynamicBackground(cur.temperature_2m, cur.is_day);
 
-        // Пешгӯии 24-соата
         if (data.hourly && data.hourly.time) {
             const hourlyList = document.getElementById('hourlyList');
             hourlyList.innerHTML = '';
@@ -1427,7 +1762,6 @@
             }
         }
 
-        // Пешгӯии 7-рӯза: номи пурраи рӯз чап | иконкаи воқеӣ дар хатти рост таги ҳам + % + мм/см дар байн | ҳарорат рост
         if (data.daily) {
             const list = document.getElementById('forecastList');
             list.innerHTML = '';
@@ -1445,16 +1779,10 @@
                 const precipSumD = data.daily.precipitation_sum ? (data.daily.precipitation_sum[i] ?? 0) : 0;
 
                 const parts = [];
-                if (probD > 0) {
-                    parts.push(`<span class="precip-prob">${probD}%</span>`);
-                }
-                if (snowD >= 0.1) {
-                    parts.push(`<span class="precip-snow-amt">❄️ ${snowD.toFixed(1)}${t.snowUnit}</span>`);
-                } else if (rainD >= 0.1) {
-                    parts.push(`<span class="precip-rain-amt">💧 ${rainD.toFixed(1)}${t.rainUnit}</span>`);
-                } else if (precipSumD >= 0.1) {
-                    parts.push(`<span class="precip-rain-amt">💧 ${precipSumD.toFixed(1)}${t.rainUnit}</span>`);
-                }
+                if (probD > 0) parts.push(`<span class="precip-prob">${probD}%</span>`);
+                if (snowD >= 0.1) parts.push(`<span class="precip-snow-amt">❄️ ${snowD.toFixed(1)}${t.snowUnit}</span>`);
+                else if (rainD >= 0.1) parts.push(`<span class="precip-rain-amt">💧 ${rainD.toFixed(1)}${t.rainUnit}</span>`);
+                else if (precipSumD >= 0.1) parts.push(`<span class="precip-rain-amt">💧 ${precipSumD.toFixed(1)}${t.rainUnit}</span>`);
 
                 const row = document.createElement('div');
                 row.className = 'forecast-row';
@@ -1476,6 +1804,13 @@
     }
 
     async function fetchWeather() {
+        updateSubscriptionUI();
+        const subState = getSubscriptionState();
+        if (!subState.allowed) {
+            openPaywall(true);
+            return;
+        }
+
         const errorEl = document.getElementById('errorMsg');
         try {
             const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentLocation.lat}&longitude=${currentLocation.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,is_day,precipitation_probability,rain,snowfall&forecast_days=7&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,rain_sum,snowfall_sum&timezone=auto&_t=${Date.now()}`;
@@ -1491,7 +1826,7 @@
             }
         } catch (error) {
             console.error("Хатогӣ ҳангоми гирифтани обу ҳаво:", error);
-            errorEl.innerText = translations[currentLang].weatherError;
+            errorEl.innerText = (translations[currentLang] || translations.tg).weatherError;
         }
     }
 
@@ -1504,6 +1839,8 @@
     });
 
     window.onload = () => {
+        ensureTrialStart();
+        getOrCreateDeviceId();
         document.getElementById('langSelect').value = currentLang;
         loadSavedPlaces();
 
