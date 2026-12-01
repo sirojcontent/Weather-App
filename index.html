@@ -48,14 +48,14 @@
             -webkit-backdrop-filter: blur(18px);
             border: none;
             border-radius: 0;
-            padding: 8px 12px 8px;
+            padding: 9px 12px 8px;
             width: 100%;
             height: 100dvh;
             max-height: 100dvh;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
-            gap: 5px;
+            gap: 6px;
             overflow: hidden;
             box-shadow: none;
         }
@@ -128,7 +128,7 @@
             background: rgba(0, 0, 0, 0.25);
             border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 11px;
-            padding: 5px 10px;
+            padding: 5.5px 10px;
             font-size: 11.5px;
             gap: 8px;
             flex-shrink: 0;
@@ -192,7 +192,7 @@
         }
         input {
             width: 100%;
-            padding: 7px 12px;
+            padding: 7.5px 12px;
             border-radius: 11px;
             border: none;
             background: rgba(255, 255, 255, 0.95);
@@ -201,7 +201,7 @@
             outline: none;
         }
         .search-btn {
-            padding: 7px 12px;
+            padding: 7.5px 12px;
             border-radius: 11px;
             border: none;
             background: #00c6ff;
@@ -216,7 +216,7 @@
         }
         .suggestions {
             position: absolute;
-            top: 38px;
+            top: 39px;
             left: 0;
             right: 0;
             background: #162440;
@@ -253,65 +253,32 @@
         .saved-section {
             display: flex;
             flex-direction: column;
-            gap: 1.5px;
+            gap: 2px;
             flex-shrink: 0;
         }
         .saved-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 600;
-            opacity: 0.92;
-        }
-        .saved-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-        }
-        .saved-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            background: rgba(255, 255, 255, 0.18);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 2.5px 8px;
-            border-radius: 8px;
-            font-size: 10.5px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .saved-chip:hover {
-            background: rgba(255, 255, 255, 0.3);
-        }
-        .saved-chip.active {
-            background: rgba(0, 198, 255, 0.35);
-            border-color: #00c6ff;
-            font-weight: bold;
-        }
-        .remove-saved {
-            font-size: 11.5px;
-            opacity: 0.75;
-            padding: 0 1px;
-            cursor: pointer;
-        }
-        .remove-saved:hover {
-            opacity: 1;
-            color: #ff9e9e;
+            opacity: 0.9;
         }
         .empty-saved {
             font-size: 10.5px;
-            opacity: 0.82;
-            line-height: 1.2;
+            opacity: 0.8;
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .weather-main {
             text-align: center;
-            padding: 0 0 2px;
-            margin-top: 0;
+            padding: 3px 0 4px;
             flex-shrink: 0;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;
+            justify-content: center;
             align-items: center;
         }
         .city-header-row {
@@ -323,7 +290,7 @@
         .city-title {
             font-size: 18.5px;
             font-weight: bold;
-            line-height: 1.1;
+            line-height: 1.15;
         }
         .fav-btn {
             background: rgba(255, 255, 255, 0.16);
@@ -341,18 +308,14 @@
             transform: scale(1.05);
         }
         .country-subtitle {
-            font-size: 10.5px;
-            opacity: 0.85;
-            margin-top: 1px;
-            margin-bottom: 2px;
-            line-height: 1.1;
+            display: none;
         }
         .weather-row {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            margin: 0;
+            gap: 11px;
+            margin: 2px 0;
         }
         .main-icon-svg {
             width: 44px;
@@ -361,27 +324,27 @@
             filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
         }
         .temp {
-            font-size: 38px;
+            font-size: 40px;
             font-weight: bold;
             line-height: 1;
         }
         .condition {
-            font-size: 13px;
-            margin-top: 1px;
+            font-size: 13.5px;
+            margin-top: 2px;
             opacity: 0.96;
-            line-height: 1.1;
+            line-height: 1.15;
         }
         .hourly-section {
             background: rgba(0, 0, 0, 0.22);
             border-radius: 14px;
-            padding: 6px 10px 6px;
+            padding: 7px 10px;
             flex-shrink: 0;
         }
         .hourly-title {
             font-size: 12px;
             font-weight: bold;
             opacity: 0.95;
-            margin-bottom: 4px;
+            margin-bottom: 5px;
         }
         .hourly-scroll {
             display: flex;
@@ -400,16 +363,16 @@
         }
         .hourly-item {
             flex: 0 0 auto;
-            min-width: 58px;
+            min-width: 56px;
             background: rgba(255, 255, 255, 0.12);
             border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 11px;
-            padding: 5px 5px;
+            padding: 5.5px 5px;
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 2px;
+            gap: 2.5px;
         }
         .hourly-item.now {
             background: rgba(2, 132, 199, 0.45);
@@ -539,26 +502,26 @@
         }
         .detail-card {
             background: rgba(0, 0, 0, 0.24);
-            padding: 5.5px 6px;
-            border-radius: 11px;
+            padding: 4px 6px;
+            border-radius: 10px;
             text-align: center;
         }
         .detail-label {
-            font-size: 10.5px;
+            font-size: 10px;
             opacity: 0.8;
-            margin-bottom: 1.5px;
+            margin-bottom: 1px;
         }
         .detail-value {
-            font-size: 13px;
+            font-size: 12px;
             font-weight: bold;
         }
         .footer-info {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 11px;
+            font-size: 10.5px;
             opacity: 0.88;
-            padding: 1px 2px 0;
+            padding: 0 2px;
             gap: 8px;
             flex-shrink: 0;
         }
@@ -819,15 +782,15 @@
         <div class="saved-header">
             <span id="lblSavedTitle">Ҷойҳои сабтшуда</span>
         </div>
-        <div class="saved-list" id="savedList"></div>
+        <div class="empty-saved" id="savedSummaryText">Ҳанӯз ҷое сабт нашудааст. Барои сабт ☆-ро пахш кунед.</div>
     </div>
 
     <div class="weather-main">
         <div class="city-header-row">
-            <div class="city-title" id="cityName">Душанбе</div>
+            <div class="city-title" id="cityName">Макони шумо (GPS)</div>
             <button class="fav-btn" id="favBtn" onclick="toggleSavedPlace()" title="Сабт кардан">☆</button>
         </div>
-        <div class="country-subtitle" id="countryName">Тоҷикистон</div>
+        <div class="country-subtitle" id="countryName"></div>
         <div class="weather-row">
             <div id="weatherIcon"></div>
             <div class="temp" id="temperature">--°C</div>
@@ -976,8 +939,8 @@
             live: "LIVE 30с",
             savedTitle: "Ҷойҳои сабтшуда",
             emptySaved: "Ҳанӯз ҷое сабт нашудааст. Барои сабт ☆-ро пахш кунед.",
+            savedCount: (n, names) => `Сабтшуда (${n}): ${names}`,
             saveBtnTitle: "Ин маконро сабт кунед",
-            removeBtnTitle: "Аз рӯйхат нест кунед",
             myLocation: "Макони шумо (GPS)",
             gpsPrompt: "GPS-и телефон хомӯш ё баста аст. Барои муайянкунии дақиқи обу ҳаво GPS-ро фаъол кунед!",
             gpsBtnText: "Санҷиши GPS",
@@ -1034,8 +997,8 @@
             live: "LIVE 30с",
             savedTitle: "Сохранённые места",
             emptySaved: "Пока нет сохранённых мест. Нажмите ☆, чтобы сохранить.",
+            savedCount: (n, names) => `Сохранено (${n}): ${names}`,
             saveBtnTitle: "Сохранить место",
-            removeBtnTitle: "Удалить из списка",
             myLocation: "Ваше местоположение (GPS)",
             gpsPrompt: "GPS выключен или запрещён. Включите GPS на телефоне для точного определения погоды!",
             gpsBtnText: "Проверить GPS",
@@ -1092,8 +1055,8 @@
             live: "LIVE 30s",
             savedTitle: "Saved Places",
             emptySaved: "No saved places yet. Tap ☆ to save this location.",
+            savedCount: (n, names) => `Saved (${n}): ${names}`,
             saveBtnTitle: "Save location",
-            removeBtnTitle: "Remove from saved",
             myLocation: "Your Location (GPS)",
             gpsPrompt: "GPS is off or blocked. Turn on your phone's GPS for accurate location weather!",
             gpsBtnText: "Enable GPS",
@@ -1452,11 +1415,11 @@
     let currentLang = localStorage.getItem(STORAGE_LANG) || 'tg';
     let preferGps = localStorage.getItem(STORAGE_USE_GPS) !== 'false';
     let currentLocation = {
-        name: 'Душанбе',
+        name: 'Макони шумо (GPS)',
         country: 'Тоҷикистон',
         lat: 38.5598,
         lon: 68.7870,
-        isGps: false
+        isGps: true
     };
     let savedPlaces = [];
     let lastWeatherData = null;
@@ -1501,8 +1464,7 @@
                 showGpsAlert(false);
                 const lat = pos.coords.latitude;
                 const lon = pos.coords.longitude;
-                const acc = pos.coords.accuracy ? `±${Math.round(pos.coords.accuracy)}м` : '';
-                const subText = acc ? `${lat.toFixed(4)}, ${lon.toFixed(4)} (${acc})` : `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+                const subText = `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
 
                 const movedSignificantly =
                     Math.abs(currentLocation.lat - lat) > 0.0005 ||
@@ -1518,7 +1480,6 @@
                 };
                 persistLastLocation(currentLocation);
                 document.getElementById('cityName').innerText = currentLocation.name;
-                document.getElementById('countryName').innerText = currentLocation.country;
                 renderSavedPlaces();
                 updateFavButton();
 
@@ -1575,49 +1536,15 @@
         updateFavButton();
     }
 
-    function removeSavedPlace(index, event) {
-        event.stopPropagation();
-        savedPlaces.splice(index, 1);
-        persistSavedPlaces();
-        renderSavedPlaces();
-        updateFavButton();
-    }
-
     function renderSavedPlaces() {
         const t = translations[currentLang] || translations.tg;
-        const container = document.getElementById('savedList');
-        container.innerHTML = '';
-
+        const el = document.getElementById('savedSummaryText');
         if (!savedPlaces.length) {
-            const empty = document.createElement('div');
-            empty.className = 'empty-saved';
-            empty.innerText = t.emptySaved;
-            container.appendChild(empty);
+            el.innerText = t.emptySaved;
             return;
         }
-
-        savedPlaces.forEach((place, index) => {
-            const chip = document.createElement('div');
-            chip.className = 'saved-chip' + (isSamePlace(place, currentLocation) ? ' active' : '');
-            chip.onclick = () => {
-                setPreferGps(false);
-                showGpsAlert(false);
-                selectLocation(place.name, place.country, place.lat, place.lon, true, false);
-            };
-
-            const label = document.createElement('span');
-            label.innerText = `★ ${place.name}`;
-
-            const del = document.createElement('span');
-            del.className = 'remove-saved';
-            del.innerText = '×';
-            del.title = t.removeBtnTitle;
-            del.onclick = (e) => removeSavedPlace(index, e);
-
-            chip.appendChild(label);
-            chip.appendChild(del);
-            container.appendChild(chip);
-        });
+        const names = savedPlaces.slice(0, 3).map(p => p.name).join(', ');
+        el.innerText = t.savedCount(savedPlaces.length, names);
     }
 
     function changeLanguage() {
@@ -1751,7 +1678,6 @@
         currentLocation = { name, country, lat, lon, isGps };
         if (shouldSave) persistLastLocation(currentLocation);
         document.getElementById('cityName').innerText = name;
-        document.getElementById('countryName').innerText = country;
         document.getElementById('errorMsg').innerText = '';
         renderSavedPlaces();
         updateFavButton();
@@ -1908,7 +1834,6 @@
         } catch (e) {}
 
         document.getElementById('cityName').innerText = currentLocation.name;
-        document.getElementById('countryName').innerText = currentLocation.country || '';
 
         changeLanguage();
         fetchWeather();
