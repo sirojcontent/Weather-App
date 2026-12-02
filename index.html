@@ -17,6 +17,7 @@
             height: 100%;
             width: 100%;
             overflow: hidden;
+            overscroll-behavior-y: contain;
         }
         body {
             background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
@@ -42,6 +43,33 @@
         body.theme-night {
             background: linear-gradient(135deg, #090d16 0%, #162238 100%);
         }
+
+        /* Индикатори кашидан аз боло ба поён (Pull-to-Refresh) */
+        .ptr-indicator {
+            position: fixed;
+            top: -46px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(11, 17, 32, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 950;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+            transition: top 0.2s ease, opacity 0.2s ease;
+            pointer-events: none;
+            opacity: 0;
+        }
+        .ptr-indicator.visible {
+            opacity: 1;
+        }
+
         .app-container {
             background: rgba(255, 255, 255, 0.14);
             backdrop-filter: blur(18px);
@@ -56,8 +84,10 @@
             flex-direction: column;
             justify-content: flex-start;
             gap: 5px;
-            overflow: hidden;
+            overflow-y: auto;
+            overscroll-behavior-y: contain;
             box-shadow: none;
+            transition: transform 0.2s ease;
         }
         .top-bar {
             display: flex;
@@ -771,6 +801,11 @@
 </head>
 <body class="theme-mild">
 
+<div class="ptr-indicator" id="ptrIndicator">
+    <span id="ptrIcon">↓</span>
+    <span id="ptrText">Барои навсозӣ кашед...</span>
+</div>
+
 <div class="app-container" id="appContainer">
     <div class="top-bar">
         <select id="langSelect" onchange="changeLanguage()">
@@ -787,9 +822,9 @@
 
         <div class="top-actions">
             <button class="gps-btn" onclick="requestGpsNow(true)" id="gpsBtn" title="GPS">📍</button>
-            <div class="live-badge" onclick="liveCycle()" title="Навсозии 30 сония">
+            <div class="live-badge" onclick="liveCycle()" title="Навсозии 5 сония">
                 <div class="dot"></div>
-                <span id="liveText">LIVE 30с</span>
+                <span id="liveText">LIVE 5с</span>
             </div>
         </div>
     </div>
@@ -956,7 +991,7 @@
     const STORAGE_TRIAL_START = "weather_app_trial_start_v1";
     const STORAGE_SUB_EXPIRY = "weather_app_sub_expiry_v1";
     const STORAGE_USED_CODES = "weather_app_used_codes_v1";
-    const AUTO_REFRESH_MS = 30000;
+    const AUTO_REFRESH_MS = 5000; // 5 сония
 
     const translations = {
         tg: {
@@ -973,7 +1008,10 @@
             snowUnit: "см",
             days: ["Якшанбе", "Душанбе", "Сешанбе", "Чоршанбе", "Панҷшанбе", "Ҷумъа", "Шанбе"],
             updated: "Охирин навсозӣ",
-            live: "LIVE 30с",
+            live: "LIVE 5с",
+            ptrPull: "Барои навсозӣ кашед...",
+            ptrRelease: "Сар диҳед — навсозӣ мешавад",
+            ptrRefreshing: "Навсозӣ шуда истодааст...",
             savedTitle: "Ҷойҳои сабтшуда",
             emptySaved: "Ҳанӯз ҷое сабт нашудааст. Барои сабт ☆-ро пахш кунед.",
             saveBtnTitle: "Ин маконро сабт кунед",
@@ -1031,7 +1069,10 @@
             snowUnit: "см",
             days: ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"],
             updated: "Обновлено",
-            live: "LIVE 30с",
+            live: "LIVE 5с",
+            ptrPull: "Потяните вниз для обновления...",
+            ptrRelease: "Отпустите для обновления",
+            ptrRefreshing: "Обновление...",
             savedTitle: "Сохранённые места",
             emptySaved: "Пока нет сохранённых мест. Нажмите ☆, чтобы сохранить.",
             saveBtnTitle: "Сохранить место",
@@ -1089,7 +1130,10 @@
             snowUnit: "cm",
             days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
             updated: "Updated",
-            live: "LIVE 30s",
+            live: "LIVE 5s",
+            ptrPull: "Pull down to refresh...",
+            ptrRelease: "Release to refresh",
+            ptrRefreshing: "Refreshing...",
             savedTitle: "Saved Places",
             emptySaved: "No saved places yet. Tap ☆ to save this location.",
             saveBtnTitle: "Save location",
@@ -1540,9 +1584,9 @@
         checkGpsAndUpdateLocation(true);
     }
 
-    function liveCycle() {
+    async function liveCycle() {
         checkGpsAndUpdateLocation(preferGps);
-        fetchWeather();
+        await fetchWeather();
     }
 
     function isSamePlace(a, b) {
@@ -1636,6 +1680,7 @@
         document.getElementById('lblForecast').innerText = t.forecast;
         document.getElementById('lblSavedTitle').innerText = t.savedTitle;
         document.getElementById('liveText').innerText = t.live;
+        document.getElementById('ptrText').innerText = t.ptrPull;
         document.getElementById('gpsAlertText').innerText = t.gpsPrompt;
         document.getElementById('gpsRetryBtn').innerText = t.gpsBtnText;
         document.getElementById('errorMsg').innerText = '';
@@ -1883,6 +1928,92 @@
             errorEl.innerText = (translations[currentLang] || translations.tg).weatherError;
         }
     }
+
+    // =========================================================================
+    // КАШИДАН АЗ БОЛО БА ПОЁН ВА САР ДОДАН БАРОИ НАВСОЗӢ (PULL-TO-REFRESH)
+    // =========================================================================
+    (function initPullToRefresh() {
+        const container = document.getElementById("appContainer");
+        const indicator = document.getElementById("ptrIndicator");
+        const ptrIcon = document.getElementById("ptrIcon");
+        const ptrText = document.getElementById("ptrText");
+
+        let startY = 0;
+        let pullDistance = 0;
+        let isPulling = false;
+        let isRefreshing = false;
+        const THRESHOLD = 68;
+
+        function resetVisual() {
+            container.style.transform = "";
+            indicator.style.top = "-46px";
+            indicator.classList.remove("visible");
+        }
+
+        container.addEventListener("touchstart", (e) => {
+            if (isRefreshing) return;
+            if (document.getElementById("paywallBackdrop").classList.contains("open")) return;
+            if (e.target && e.target.closest(".hourly-scroll")) return;
+            if (container.scrollTop <= 0 && e.touches.length === 1) {
+                startY = e.touches[0].clientY;
+                pullDistance = 0;
+                isPulling = true;
+            }
+        }, { passive: true });
+
+        container.addEventListener("touchmove", (e) => {
+            if (!isPulling || isRefreshing) return;
+            const currentY = e.touches[0].clientY;
+            const diff = currentY - startY;
+
+            if (diff > 0 && container.scrollTop <= 0) {
+                pullDistance = Math.min(diff * 0.55, 110);
+                container.style.transform = `translateY(${pullDistance}px)`;
+
+                const t = translations[currentLang] || translations.tg;
+                const badgeTop = Math.min(pullDistance - 34, 14);
+                indicator.style.top = `${badgeTop}px`;
+                indicator.classList.add("visible");
+
+                if (pullDistance >= THRESHOLD) {
+                    ptrIcon.innerText = "↑";
+                    ptrText.innerText = t.ptrRelease;
+                } else {
+                    ptrIcon.innerText = "↓";
+                    ptrText.innerText = t.ptrPull;
+                }
+            } else if (diff < 0) {
+                isPulling = false;
+                resetVisual();
+            }
+        }, { passive: true });
+
+        async function finishTouch() {
+            if (!isPulling || isRefreshing) return;
+            isPulling = false;
+
+            if (pullDistance >= THRESHOLD) {
+                isRefreshing = true;
+                const t = translations[currentLang] || translations.tg;
+                container.style.transform = "translateY(36px)";
+                indicator.style.top = "14px";
+                indicator.classList.add("visible");
+                ptrIcon.innerText = "↻";
+                ptrText.innerText = t.ptrRefreshing;
+
+                await liveCycle();
+
+                isRefreshing = false;
+                resetVisual();
+            } else {
+                resetVisual();
+            }
+            pullDistance = 0;
+        }
+
+        container.addEventListener("touchend", finishTouch);
+        container.addEventListener("touchcancel", finishTouch);
+    })();
 
     document.addEventListener("click", (e) => {
         const searchBox = document.querySelector(".search-box");
