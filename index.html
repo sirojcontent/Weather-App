@@ -677,8 +677,14 @@
             color: #d1d5db;
             margin-bottom: 4px;
         }
+        .visa-section-label {
+            font-size: 11.5px;
+            color: #9ca3af;
+            margin-top: 10px;
+            margin-bottom: 6px;
+        }
         .account-box {
-            margin-top: 8px;
+            margin-top: 7px;
             background: #16181d;
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 10px;
@@ -688,8 +694,22 @@
             align-items: center;
             gap: 8px;
         }
+        .account-box.visa-box {
+            border-style: dashed;
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+        .account-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .account-sublabel {
+            font-size: 12px;
+            font-weight: 700;
+            color: #e5e7eb;
+        }
         .account-number {
-            font-size: 15px;
+            font-size: 14.5px;
             font-weight: 700;
             color: #fff;
             letter-spacing: 0.4px;
@@ -703,6 +723,7 @@
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
+            flex-shrink: 0;
         }
         .copy-btn:hover {
             background: #3f4451;
@@ -917,9 +938,28 @@
                 <div class="paywall-step-title" id="pwStep1Title">1. Маблағи 10 сомонӣ гузаронед (барои 365 рӯз):</div>
                 <div class="paywall-meta-line" id="pwBanksLine">Бонкҳо: Душанбе Сити, Алиф, Эсхата</div>
                 <div class="paywall-meta-line" id="pwHolderLine">Ба номи: Sirojiddin Naqimov</div>
+                
                 <div class="account-box">
                     <span class="account-number" id="pwAccountNum">100000580</span>
-                    <button class="copy-btn" id="pwCopyBtn" onclick="copyAccountNumber()">Нусха</button>
+                    <button class="copy-btn" id="pwCopyBtn" onclick="copyTextValue(PAYMENT_INFO.account, this)">Нусха</button>
+                </div>
+
+                <div class="visa-section-label" id="pwVisaNote">Барои хориҷиён / кортҳои Visa:</div>
+
+                <div class="account-box visa-box">
+                    <div class="account-info">
+                        <span class="account-sublabel" id="pwVisaTjsLabel">Visa (сомонӣ):</span>
+                        <span class="account-number" id="pwVisaTjsNum">4439200020243860</span>
+                    </div>
+                    <button class="copy-btn" id="pwCopyVisaTjsBtn" onclick="copyTextValue(PAYMENT_INFO.visaTjs, this)">Нусха</button>
+                </div>
+
+                <div class="account-box visa-box">
+                    <div class="account-info">
+                        <span class="account-sublabel" id="pwVisaUsdLabel">Visa ($ доллар):</span>
+                        <span class="account-number" id="pwVisaUsdNum">4439200025900944</span>
+                    </div>
+                    <button class="copy-btn" id="pwCopyVisaUsdBtn" onclick="copyTextValue(PAYMENT_INFO.visaUsd, this)">Нусха</button>
                 </div>
             </div>
 
@@ -956,6 +996,8 @@
         banks: "Душанбе Сити, Алиф, Эсхата",
         holder: "Sirojiddin Naqimov",
         account: "100000580",
+        visaTjs: "4439200020243860",
+        visaUsd: "4439200025900944",
         whatsappPhone: "992100000580",
         telegramUsername: "Sirojiddin_Naqimov"
     };
@@ -1029,6 +1071,9 @@
             pwStep1: "1. Маблағи 10 сомонӣ гузаронед (барои 365 рӯз):",
             pwBanks: `Бонкҳо: ${PAYMENT_INFO.banks}`,
             pwHolder: `Ба номи: ${PAYMENT_INFO.holder}`,
+            pwVisaNote: "Барои хориҷиён / кортҳои Visa:",
+            pwVisaTjsLabel: "Visa (сомонӣ):",
+            pwVisaUsdLabel: "Visa ($ доллар):",
             pwCopy: "Нусха",
             pwCopied: "Нусха шуд!",
             pwStep2: "2. Чекро ба мо равон кунед (як тугмаро пахш кунед):",
@@ -1090,6 +1135,9 @@
             pwStep1: "1. Переведите 10 сомони (на 365 дней):",
             pwBanks: `Банки: ${PAYMENT_INFO.banks}`,
             pwHolder: `Получатель: ${PAYMENT_INFO.holder}`,
+            pwVisaNote: "Для иностранцев / карты Visa:",
+            pwVisaTjsLabel: "Visa (сомони):",
+            pwVisaUsdLabel: "Visa ($ доллар):",
             pwCopy: "Копировать",
             pwCopied: "Скопировано!",
             pwStep2: "2. Отправьте чек нам (нажмите кнопку):",
@@ -1151,6 +1199,9 @@
             pwStep1: "1. Transfer 10 somoni (for 365 days):",
             pwBanks: `Banks: ${PAYMENT_INFO.banks}`,
             pwHolder: `Name: ${PAYMENT_INFO.holder}`,
+            pwVisaNote: "For international / Visa cards:",
+            pwVisaTjsLabel: "Visa (TJS somoni):",
+            pwVisaUsdLabel: "Visa ($ USD):",
             pwCopy: "Copy",
             pwCopied: "Copied!",
             pwStep2: "2. Send receipt to us (tap one button):",
@@ -1298,6 +1349,13 @@
         document.getElementById("pwHolderLine").innerText = t.pwHolder;
         document.getElementById("pwAccountNum").innerText = PAYMENT_INFO.account;
         document.getElementById("pwCopyBtn").innerText = t.pwCopy;
+        document.getElementById("pwVisaNote").innerText = t.pwVisaNote;
+        document.getElementById("pwVisaTjsLabel").innerText = t.pwVisaTjsLabel;
+        document.getElementById("pwVisaTjsNum").innerText = PAYMENT_INFO.visaTjs;
+        document.getElementById("pwCopyVisaTjsBtn").innerText = t.pwCopy;
+        document.getElementById("pwVisaUsdLabel").innerText = t.pwVisaUsdLabel;
+        document.getElementById("pwVisaUsdNum").innerText = PAYMENT_INFO.visaUsd;
+        document.getElementById("pwCopyVisaUsdBtn").innerText = t.pwCopy;
         document.getElementById("pwStep2Title").innerText = t.pwStep2;
         document.getElementById("pwWaBtn").innerText = t.pwWa;
         document.getElementById("pwTgBtn").innerText = t.pwTg;
@@ -1321,14 +1379,15 @@
         document.getElementById("paywallBackdrop").classList.remove("open");
     }
 
-    function copyAccountNumber() {
+    function copyTextValue(textValue, btnEl) {
         const t = translations[currentLang] || translations.tg;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(PAYMENT_INFO.account).catch(() => {});
+            navigator.clipboard.writeText(textValue).catch(() => {});
         }
-        const btn = document.getElementById("pwCopyBtn");
-        btn.innerText = t.pwCopied;
-        setTimeout(() => { btn.innerText = t.pwCopy; }, 1600);
+        if (btnEl) {
+            btnEl.innerText = t.pwCopied;
+            setTimeout(() => { btnEl.innerText = t.pwCopy; }, 1600);
+        }
     }
 
     function sendReceipt(channel) {
