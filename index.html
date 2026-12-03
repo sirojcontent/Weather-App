@@ -44,7 +44,6 @@
             background: linear-gradient(135deg, #090d16 0%, #162238 100%);
         }
 
-        /* Индикатори кашидан аз боло ба поён (Pull-to-Refresh) */
         .ptr-indicator {
             position: fixed;
             top: -46px;
@@ -169,6 +168,9 @@
         }
         .status-pill.vip {
             color: #86efac;
+        }
+        .status-pill.tamper {
+            color: #fca5a5;
         }
         .sub-open-btn {
             background: rgba(255, 159, 28, 0.28);
@@ -609,7 +611,6 @@
             line-height: 1.1;
         }
 
-        /* Равзанаи обунаи солонаи 365-рӯза (10 сомонӣ) */
         .paywall-backdrop {
             position: fixed;
             inset: 0;
@@ -891,19 +892,16 @@
         <div class="condition" id="weatherCondition">Боргирӣ...</div>
     </div>
 
-    <!-- Пешгӯии 24-соата -->
     <div class="hourly-section">
         <div class="hourly-title" id="lblHourly">Пешгӯии 24-соата</div>
         <div class="hourly-scroll" id="hourlyList"></div>
     </div>
 
-    <!-- Пешгӯии 7-рӯза -->
     <div class="forecast-section">
         <div class="forecast-title" id="lblForecast">Пешгӯии 7-рӯза</div>
         <div class="forecast-list" id="forecastList"></div>
     </div>
 
-    <!-- 3 функсия: Ҳис мешавад, Намнокӣ, Шамол -->
     <div class="details-grid">
         <div class="detail-card">
             <div class="detail-label" id="lblFeels">Ҳис мешавад</div>
@@ -925,7 +923,6 @@
     </div>
 </div>
 
-<!-- Равзанаи обунаи солонаи 365-рӯза (10 сомонӣ) -->
 <div class="paywall-backdrop" id="paywallBackdrop">
     <div class="paywall-modal" onclick="event.stopPropagation()">
         <div class="paywall-header">
@@ -938,7 +935,7 @@
                 <div class="paywall-step-title" id="pwStep1Title">1. Маблағи 10 сомонӣ гузаронед (барои 365 рӯз):</div>
                 <div class="paywall-meta-line" id="pwBanksLine">Бонкҳо: Душанбе Сити, Алиф, Эсхата</div>
                 <div class="paywall-meta-line" id="pwHolderLine">Ба номи: Sirojiddin Naqimov</div>
-                
+
                 <div class="account-box">
                     <span class="account-number" id="pwAccountNum">100000580</span>
                     <button class="copy-btn" id="pwCopyBtn" onclick="copyTextValue(PAYMENT_INFO.account, this)">Нусха</button>
@@ -985,12 +982,10 @@
 </div>
 
 <script>
-    // =========================================================================
-    // ТАНЗИМОТИ ОБУНА ВА 100 РАМЗИ ОМОДАИ 8-АЛОМАТА
-    // =========================================================================
     const SUB_DAYS = 365;
     const FREE_TRIAL_DAYS = 7;
-    const ACTIVATION_DELAY_SECONDS = 60; // 1 дақиқа
+    const ACTIVATION_DELAY_SECONDS = 60;
+    const CLOCK_DRIFT_TOLERANCE_MS = 60000; // 1 дақиқа имтиёз барои тағйири табиии соат
 
     const PAYMENT_INFO = {
         banks: "Душанбе Сити, Алиф, Эсхата",
@@ -1024,7 +1019,6 @@
         "Q4W8E3R6", "N2M7B5V9", "X8C4Z7L2", "H6J3K8P5", "D9F5G2H8",
         "R7T3Y6U9", "B4V8N3M7", "K6L3P9Q5", "G8H5J2K9", "T5Y7U9I3"
     ]);
-    // =========================================================================
 
     const STORAGE_LAST_LOC = "weather_app_last_location_v1";
     const STORAGE_SAVED_PLACES = "weather_app_saved_places_v1";
@@ -1033,7 +1027,9 @@
     const STORAGE_TRIAL_START = "weather_app_trial_start_v1";
     const STORAGE_SUB_EXPIRY = "weather_app_sub_expiry_v1";
     const STORAGE_USED_CODES = "weather_app_used_codes_v1";
-    const AUTO_REFRESH_MS = 5000; // 5 сония
+    const STORAGE_MAX_SEEN_TIME = "weather_app_max_seen_time_v1";
+    const STORAGE_CLOCK_TAMPERED = "weather_app_clock_tampered_v1";
+    const AUTO_REFRESH_MS = 5000;
 
     const translations = {
         tg: {
@@ -1066,6 +1062,7 @@
             trialLeft: (d) => `7 рӯзи ройгон: ${d} рӯз монд`,
             vipLeft: (d) => `365 рӯз фаъол (${d} рӯз монд)`,
             trialExpired: "7 рӯзи ройгон ба охир расид",
+            clockTampered: "Соат ба қафо гардонда шуд — обуна лозим аст",
             subBtnText: "365 рӯз • 10 сомонӣ",
             pwTitle: "Обунаи солона — 10 сомонӣ",
             pwStep1: "1. Маблағи 10 сомонӣ гузаронед (барои 365 рӯз):",
@@ -1130,6 +1127,7 @@
             trialLeft: (d) => `Бесплатно 7 дней: осталось ${d} дн.`,
             vipLeft: (d) => `365 дней активно (${d} дн.)`,
             trialExpired: "7 дней бесплатно закончились",
+            clockTampered: "Время отмотано назад — нужна подписка",
             subBtnText: "365 дней • 10 сомони",
             pwTitle: "Годовая подписка — 10 сомони",
             pwStep1: "1. Переведите 10 сомони (на 365 дней):",
@@ -1194,6 +1192,7 @@
             trialLeft: (d) => `Free 7-day trial: ${d}d left`,
             vipLeft: (d) => `365 days active (${d}d left)`,
             trialExpired: "7-day free trial ended",
+            clockTampered: "Clock rolled back — subscription required",
             subBtnText: "365 days • 10 TJS",
             pwTitle: "Annual Subscription — 10 TJS",
             pwStep1: "1. Transfer 10 somoni (for 365 days):",
@@ -1266,7 +1265,7 @@
     }
 
     // =========================================================================
-    // СИСТЕМАИ 7 РӮЗИ РОЙГОН ВА 100 РАМЗИ ОМОДАИ 365-РӮЗА
+    // СИСТЕМАИ 7 РӮЗИ РОЙГОН, МУҲОФИЗАТ АЗ БОЗГАШТИ СОАТ ВА 100 РАМЗ
     // =========================================================================
     function getUsedCodes() {
         try {
@@ -1287,7 +1286,40 @@
         } catch (e) {}
     }
 
+    function isClockTampered() {
+        return localStorage.getItem(STORAGE_CLOCK_TAMPERED) === "1";
+    }
+
+    function markClockTampered() {
+        try {
+            localStorage.setItem(STORAGE_CLOCK_TAMPERED, "1");
+        } catch (e) {}
+    }
+
+    function clearClockTampered() {
+        try {
+            localStorage.removeItem(STORAGE_CLOCK_TAMPERED);
+        } catch (e) {}
+    }
+
+    function syncClockGuard() {
+        const now = Date.now();
+        const maxSeen = Number(localStorage.getItem(STORAGE_MAX_SEEN_TIME) || 0);
+
+        if (maxSeen > 0 && now < maxSeen - CLOCK_DRIFT_TOLERANCE_MS) {
+            markClockTampered();
+            return;
+        }
+
+        if (now > maxSeen) {
+            try {
+                localStorage.setItem(STORAGE_MAX_SEEN_TIME, String(now));
+            } catch (e) {}
+        }
+    }
+
     function ensureTrialStart() {
+        syncClockGuard();
         let start = Number(localStorage.getItem(STORAGE_TRIAL_START) || 0);
         if (!start) {
             start = Date.now();
@@ -1297,11 +1329,17 @@
     }
 
     function getSubscriptionState() {
+        syncClockGuard();
         const now = Date.now();
         const subExpiry = Number(localStorage.getItem(STORAGE_SUB_EXPIRY) || 0);
+
         if (subExpiry > now) {
             const daysLeft = Math.max(1, Math.ceil((subExpiry - now) / (1000 * 60 * 60 * 24)));
             return { status: "vip", daysLeft, allowed: true };
+        }
+
+        if (isClockTampered()) {
+            return { status: "tampered", daysLeft: 0, allowed: false };
         }
 
         const trialStart = ensureTrialStart();
@@ -1331,6 +1369,11 @@
             badge.className = "status-pill";
             badge.innerText = t.trialLeft(state.daysLeft);
             closeBtn.style.display = "inline-block";
+        } else if (state.status === "tampered") {
+            badge.className = "status-pill tamper";
+            badge.innerText = t.clockTampered;
+            closeBtn.style.display = "none";
+            openPaywall(true);
         } else {
             badge.className = "status-pill";
             badge.innerText = t.trialExpired;
@@ -1443,9 +1486,12 @@
             if (remaining <= 0) {
                 clearInterval(activationInterval);
                 markCodeAsUsed(entered);
-                const expiryTs = Date.now() + SUB_DAYS * 24 * 60 * 60 * 1000;
+                clearClockTampered();
+                const now = Date.now();
+                const expiryTs = now + SUB_DAYS * 24 * 60 * 60 * 1000;
                 try {
                     localStorage.setItem(STORAGE_SUB_EXPIRY, String(expiryTs));
+                    localStorage.setItem(STORAGE_MAX_SEEN_TIME, String(now));
                 } catch (e) {}
 
                 updateSubscriptionUI();
@@ -1988,9 +2034,6 @@
         }
     }
 
-    // =========================================================================
-    // КАШИДАН АЗ БОЛО БА ПОЁН ВА САР ДОДАН БАРОИ НАВСОЗӢ (PULL-TO-REFRESH)
-    // =========================================================================
     (function initPullToRefresh() {
         const container = document.getElementById("appContainer");
         const indicator = document.getElementById("ptrIndicator");
