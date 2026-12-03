@@ -1,4 +1,4 @@
-const CACHE_NAME = "weather-pwa-v4";
+const CACHE_NAME = "weather-pwa-v5";
 const ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
