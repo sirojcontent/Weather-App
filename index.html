@@ -27,6 +27,7 @@
             display: flex;
             flex-direction: column;
             transition: background 0.8s ease;
+            position: relative;
         }
         body.theme-cold {
             background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
@@ -42,6 +43,68 @@
         }
         body.theme-night {
             background: linear-gradient(135deg, #090d16 0%, #162238 100%);
+        }
+
+        /* Қабати аниматсияи пасманзар */
+        .fx-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .rain-drop {
+            position: absolute;
+            top: -20px;
+            width: 1.5px;
+            height: 16px;
+            background: linear-gradient(to bottom, transparent, rgba(186, 230, 253, 0.65));
+            animation: rainFall linear infinite;
+        }
+        @keyframes rainFall {
+            0% { transform: translateY(-20px); opacity: 0; }
+            15% { opacity: 0.8; }
+            100% { transform: translateY(105dvh); opacity: 0; }
+        }
+        .snow-flake {
+            position: absolute;
+            top: -12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+            animation: snowFall linear infinite;
+        }
+        @keyframes snowFall {
+            0% { transform: translateY(-12px) translateX(0); opacity: 0; }
+            15% { opacity: 0.9; }
+            50% { transform: translateY(50dvh) translateX(10px); }
+            100% { transform: translateY(105dvh) translateX(-8px); opacity: 0; }
+        }
+        .star-dot {
+            position: absolute;
+            border-radius: 50%;
+            background: #fef08a;
+            animation: starTwinkle ease-in-out infinite;
+        }
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 0.95; transform: scale(1.25); }
+        }
+        .lightning-flash {
+            position: fixed;
+            inset: 0;
+            background: rgba(254, 240, 138, 0.16);
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            animation: lightningPulse 6s infinite;
+        }
+        @keyframes lightningPulse {
+            0%, 92%, 100% { opacity: 0; }
+            93% { opacity: 1; }
+            94% { opacity: 0; }
+            95.5% { opacity: 0.85; }
+            97% { opacity: 0; }
         }
 
         .ptr-indicator {
@@ -70,6 +133,8 @@
         }
 
         .app-container {
+            position: relative;
+            z-index: 5;
             background: rgba(255, 255, 255, 0.14);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
@@ -100,7 +165,7 @@
             font-size: 12.5px;
             outline: none;
             cursor: pointer;
-            max-width: 68%;
+            max-width: 62%;
         }
         select option {
             background: #1e3c72;
@@ -109,15 +174,15 @@
         .top-actions {
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
         }
-        .gps-btn {
+        .icon-action-btn {
             background: rgba(255, 255, 255, 0.2);
             border: 1px solid rgba(255, 255, 255, 0.35);
             color: #fff;
-            padding: 4.5px 9px;
+            padding: 4.5px 8px;
             border-radius: 10px;
-            font-size: 13px;
+            font-size: 12.5px;
             cursor: pointer;
         }
         .live-badge {
@@ -305,6 +370,18 @@
             opacity: 0.82;
         }
 
+        .alert-banner {
+            display: none;
+            background: rgba(245, 158, 11, 0.25);
+            border: 1px solid rgba(251, 191, 36, 0.65);
+            color: #fef08a;
+            border-radius: 9px;
+            padding: 3.5px 9px;
+            font-size: 10.5px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
         .weather-main {
             flex-shrink: 0;
             display: flex;
@@ -384,6 +461,11 @@
             height: 68px;
             flex-shrink: 0;
             filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+            animation: floatIcon 4s ease-in-out infinite;
+        }
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
         }
         .smart-tip {
             margin-top: 6px;
@@ -398,6 +480,16 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
+        .road-tip {
+            margin-top: 4px;
+            background: rgba(56, 189, 248, 0.16);
+            border: 1px solid rgba(125, 211, 252, 0.3);
+            border-radius: 8px;
+            padding: 3px 9px;
+            font-size: 10.5px;
+            color: #bae6fd;
+            display: none;
+        }
 
         .hourly-section {
             background: rgba(0, 0, 0, 0.22);
@@ -405,10 +497,22 @@
             padding: 6px 10px;
             flex-shrink: 0;
         }
+        .hourly-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+            gap: 6px;
+        }
         .hourly-title {
             font-size: 12px;
             font-weight: bold;
-            margin-bottom: 4px;
+        }
+        .hourly-selected-info {
+            font-size: 10.5px;
+            color: #7dd3fc;
+            font-weight: 600;
+            cursor: pointer;
         }
         .hourly-scroll {
             display: flex;
@@ -428,10 +532,13 @@
             flex-direction: column;
             align-items: center;
             gap: 2px;
+            cursor: pointer;
+            transition: transform 0.12s ease, background 0.15s ease;
         }
-        .hourly-item.now {
-            background: rgba(2, 132, 199, 0.45);
-            border-color: rgba(56, 189, 248, 0.85);
+        .hourly-item.selected-hour {
+            background: rgba(2, 132, 199, 0.48);
+            border-color: rgba(56, 189, 248, 0.9);
+            transform: translateY(-1px);
         }
         .hourly-time {
             font-size: 10.5px;
@@ -491,7 +598,6 @@
             white-space: nowrap;
             text-align: left;
         }
-        /* Гурӯҳи мутавозини иконка ва эҳтимоли бориш дар маркази сатр */
         .forecast-center-group {
             display: flex;
             align-items: center;
@@ -529,30 +635,30 @@
         }
         .details-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
             flex-shrink: 0;
         }
         .detail-card {
             background: rgba(0, 0, 0, 0.24);
-            padding: 5px 6px;
+            padding: 4.5px 5px;
             border-radius: 11px;
             text-align: center;
         }
         .detail-label {
-            font-size: 10px;
+            font-size: 9.5px;
             opacity: 0.8;
             margin-bottom: 1px;
         }
         .detail-value {
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: bold;
         }
         .footer-info {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 11px;
+            font-size: 10.5px;
             opacity: 0.9;
             padding: 0 2px;
             gap: 6px;
@@ -633,7 +739,7 @@
         }
         .plan-badge {
             display: inline-block;
-            font-size: 10px;
+            font-size: 9.5px;
             font-weight: 700;
             background: #ea580c;
             color: #fff;
@@ -793,6 +899,9 @@
 </head>
 <body class="theme-mild">
 
+<div class="fx-layer" id="fxLayer"></div>
+<div class="lightning-flash" id="lightningFlash" style="display:none;"></div>
+
 <div class="ptr-indicator" id="ptrIndicator">
     <span id="ptrIcon">↓</span>
     <span id="ptrText">Барои навсозӣ кашед...</span>
@@ -843,14 +952,15 @@
             <option value="sk">🇸🇰 Slovenčina</option>
             <option value="da">🇩🇰 Dansk</option>
             <option value="fi">🇫🇮 Suomi</option>
-            <option value="no">🇳🇴 Norsk</option>           
+            <option value="no">🇳🇴 Norsk</option>
             <option value="ms">🇲🇾 Bahasa Melayu</option>
             <option value="sw">🇰🇪 Kiswahili</option>
             <option value="af">🇿🇦 Afrikaans</option>
         </select>
 
         <div class="top-actions">
-            <button class="gps-btn" onclick="requestGpsNow(true)" id="gpsBtn" title="GPS">📍</button>
+            <button class="icon-action-btn" onclick="shareWeather()" id="shareBtn" title="Мубодила">📤</button>
+            <button class="icon-action-btn" onclick="requestGpsNow(true)" id="gpsBtn" title="GPS">📍</button>
             <div class="live-badge" onclick="liveCycle()" title="Навсозӣ">
                 <div class="dot"></div>
                 <span id="liveText">LIVE</span>
@@ -882,6 +992,8 @@
         <div class="saved-list" id="savedList"></div>
     </div>
 
+    <div class="alert-banner" id="weatherAlertBanner"></div>
+
     <div class="weather-main">
         <div class="weather-hero-layout">
             <div class="weather-left-block">
@@ -898,10 +1010,14 @@
             <div class="weather-right-icon" id="weatherIcon"></div>
         </div>
         <div class="smart-tip" id="smartTip" style="display:none;"></div>
+        <div class="road-tip" id="roadTip"></div>
     </div>
 
     <div class="hourly-section">
-        <div class="hourly-title" id="lblHourly">Пешгӯии 24-соата</div>
+        <div class="hourly-header">
+            <div class="hourly-title" id="lblHourly">Пешгӯии 24-соата</div>
+            <div class="hourly-selected-info" id="hourlySelectedInfo" onclick="resetSelectedHour()"></div>
+        </div>
         <div class="hourly-scroll" id="hourlyList"></div>
     </div>
 
@@ -922,6 +1038,10 @@
         <div class="detail-card">
             <div class="detail-label" id="lblPressure">Фишор / Абр</div>
             <div class="detail-value" id="pressureVal">-- мм</div>
+        </div>
+        <div class="detail-card">
+            <div class="detail-label" id="lblUv">UV / Рӯз</div>
+            <div class="detail-value" id="uvDayVal">-- • --</div>
         </div>
     </div>
 
@@ -947,7 +1067,7 @@
                     <div class="plan-sub" id="subPlanMonth">30 рӯз • Хориҷиён: $2</div>
                 </div>
                 <div class="plan-card selected" id="planYearCard" onclick="selectPlan('year')">
-                    <div class="plan-badge" id="badgePlanYear">-58% САРФА</div>
+                    <div class="plan-badge" id="badgePlanYear">МАЪМУЛТАРИН • -58%</div>
                     <div class="plan-name" id="lblPlanYear">1 Сол</div>
                     <div class="plan-price" id="pricePlanYear">50 сомонӣ</div>
                     <div class="plan-sub" id="subPlanYear">365 рӯз • Хориҷиён: $7</div>
@@ -1090,6 +1210,7 @@
             feels: "Ҳис / Шамол",
             humidity: "Намнокӣ",
             pressure: "Фишор / Абр",
+            uvLabel: "UV / Рӯз",
             pressureUnit: "мм",
             windUnit: "км/с",
             brandGroup: "Боэътимод Гурух",
@@ -1123,6 +1244,7 @@
             lblPlanMonth: "1 Моҳ",
             pricePlanMonth: "10 сомонӣ",
             subPlanMonth: "30 рӯз • Хориҷиён: $2",
+            badgePlanYear: "МАЪМУЛТАРИН • -58%",
             lblPlanYear: "1 Сол",
             pricePlanYear: "50 сомонӣ",
             subPlanYear: "365 рӯз • Хориҷиён: $7",
@@ -1150,6 +1272,12 @@
             tipCold: "Ҳаво сард аст — гарм пӯшед.",
             tipHot: "Ҳаво хеле гарм аст — об бисёр нӯшед.",
             tipMild: "Ҳаво мусоид ва форам аст.",
+            roadIce: "⚠️ Ронандагон: ҳарорат назди 0°C ва бориш ҳаст — роҳ лағжанда буда метавонад.",
+            roadWind: "⚠️ Ронандагон: шамоли нисбатан сахт — эҳтиёт дар роҳҳои кушод.",
+            alertTempDrop: (diff) => `⚡ Тағйири ҳарорат дар соатҳои наздик: ${diff > 0 ? "+" : ""}${diff}°`,
+            alertPrecip: (p) => `🌧 Эҳтимоли баланди бориш дар соатҳои наздик: ${p}%`,
+            hourHint: "Барои дидани соат пахш кунед",
+            shareCopied: "Маълумоти ҳаво нусха шуд!",
             codes: DEFAULT_CODES_TG
         },
         ru: {
@@ -1157,6 +1285,7 @@
             feels: "Ощущ / Ветер",
             humidity: "Влажность",
             pressure: "Давл / Обл",
+            uvLabel: "UV / День",
             pressureUnit: "мм",
             windUnit: "км/ч",
             brandGroup: "Боэътимод Гурух",
@@ -1186,11 +1315,18 @@
             trialExpired: "7 дней бесплатно закончились",
             clockTampered: "Время отмотано назад",
             subBtnText: "10с / мес • 50с / год",
+            badgePlanYear: "ПОПУЛЯРНЫЙ • -58%",
             tipRain: "Возможен дождь — возьмите зонт.",
             tipSnow: "Ожидается снег — одевайтесь теплее.",
             tipCold: "Прохладно — одевайтесь теплее.",
             tipHot: "Жарко — пейте больше воды.",
             tipMild: "Комфортная погода.",
+            roadIce: "⚠️ Водителям: температура около 0°C и осадки — возможен гололёд.",
+            roadWind: "⚠️ Водителям: порывистый ветер — будьте внимательны на трассе.",
+            alertTempDrop: (diff) => `⚡ Изменение температуры в ближайшие часы: ${diff > 0 ? "+" : ""}${diff}°`,
+            alertPrecip: (p) => `🌧 Высокая вероятность осадков в ближайшие часы: ${p}%`,
+            hourHint: "Нажмите на час для деталей",
+            shareCopied: "Сводка погоды скопирована!",
             codes: {
                 0: "Ясно", 1: "Малооблачно", 2: "Переменная облачность", 3: "Пасмурно",
                 45: "Туман", 48: "Туман", 51: "Морось", 53: "Морось", 55: "Сильная морось",
@@ -1203,6 +1339,7 @@
             feels: "Feels / Wind",
             humidity: "Humidity",
             pressure: "Press / Cloud",
+            uvLabel: "UV / Day",
             pressureUnit: "mmHg",
             windUnit: "km/h",
             brandGroup: "Боэътимод Гурух",
@@ -1232,137 +1369,24 @@
             trialExpired: "7-day trial ended",
             clockTampered: "Clock rolled back",
             subBtnText: "10 TJS / mo • 50 TJS / yr",
+            badgePlanYear: "MOST POPULAR • -58%",
             tipRain: "Rain expected today — bring an umbrella.",
             tipSnow: "Snow expected — dress warmly and drive safely.",
             tipCold: "Chilly weather — wear warm layers.",
             tipHot: "Hot weather — stay hydrated.",
             tipMild: "Pleasant weather conditions.",
+            roadIce: "⚠️ Drivers: near-freezing temp and precipitation — watch for slippery roads.",
+            roadWind: "⚠️ Drivers: strong gusts ahead — drive carefully on open roads.",
+            alertTempDrop: (diff) => `⚡ Temp shift in upcoming hours: ${diff > 0 ? "+" : ""}${diff}°`,
+            alertPrecip: (p) => `🌧 High precipitation chance soon: ${p}%`,
+            hourHint: "Tap an hour to inspect",
+            shareCopied: "Weather summary copied!",
             codes: {
                 0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
                 45: "Fog", 48: "Fog", 51: "Drizzle", 53: "Drizzle", 55: "Dense drizzle",
                 61: "Rain", 63: "Rain", 65: "Heavy rain", 71: "Snow", 73: "Snow",
                 75: "Heavy snow", 80: "Rain showers", 85: "Snow showers", 95: "Thunderstorm"
             }
-        },
-        uz: {
-            placeholder: "Davlat, shahar, tuman, qishloq yoki ko‘cha...",
-            feels: "His / Shamol",
-            humidity: "Namlik",
-            pressure: "Bosim / Bulut",
-            days: ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"],
-            today: "Bugun", now: "Hozir", hourly: "24 soatlik bashorat", forecast: "7 kunlik bashorat",
-            savedTitle: "Saqlangan joylar", myLocation: "Sizning joylashuvingiz (GPS)",
-            detectingLoc: "Joylashuv aniqlanmoqda...",
-            gpsPrompt: "GPS o‘chirilgan. Aniq ob-havo uchun GPS ni yoqing.", gpsBtnText: "GPS ni tekshirish",
-            codes: { 0: "Musaffo osmon", 1: "BiRAZ bulutli", 2: "Qisman bulutli", 3: "Bulutli", 45: "Tuman", 48: "Tuman", 51: "Mayda yomg‘ir", 61: "Yomg‘ir", 71: "Qor", 80: "Jala", 95: "Momaqaldiroq" }
-        },
-        zh: {
-            placeholder: "国家、城市、区县、村庄或街道...",
-            feels: "体感 / 风速", humidity: "湿度", pressure: "气压 / 云量",
-            days: ["周日", "周一", "周二", "周三", "周四", "周五", "周六"],
-            today: "今天", now: "现在", hourly: "24小时预报", forecast: "7天预报",
-            savedTitle: "已保存地点", myLocation: "您的位置 (GPS)", detectingLoc: "正在定位...",
-            gpsPrompt: "GPS 已关闭，请开启 GPS 获取精准定位。", gpsBtnText: "检查 GPS",
-            codes: { 0: "晴朗", 1: "大部晴朗", 2: "多云", 3: "阴天", 45: "雾", 48: "雾", 51: "毛毛雨", 61: "降雨", 71: "降雪", 80: "阵雨", 95: "雷暴" }
-        },
-        "fa-AF": {
-            placeholder: "کشور، شهر، ولسوالی، قریه یا سرک...",
-            feels: "احساس / باد", humidity: "رطوبت", pressure: "فشار / ابر",
-            days: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"],
-            today: "امروز", now: "اکنون", hourly: "پیش‌بینی ۲۴ ساعته", forecast: "پیش‌بینی ۷ روزه",
-            savedTitle: "مکان‌های ذخیره شده", myLocation: "موقعیت شما (GPS)", detectingLoc: "در حال تشخیص موقعیت...",
-            gpsPrompt: "GPS خاموش است. برای موقعیت دقیق GPS را فعال کنید.", gpsBtnText: "بررسی GPS",
-            codes: { 0: "آسمان صاف", 1: "کم‌ابر", 2: "نیمه‌ابری", 3: "ابری", 45: "مه‌آلود", 48: "مه‌آلود", 51: "نم‌نم باران", 61: "باران", 71: "برف", 80: "رگبار", 95: "رعد و برق" }
-        },
-        ky: {
-            placeholder: "Өлкө, шаар, район, айыл же көчө...",
-            feels: "Сезилет / Шамал", humidity: "Нымдуулук", pressure: "Басым / Булут",
-            days: ["Жекшемби", "Дүйшөмбү", "Шейшемби", "Шаршемби", "Бейшемби", "Жума", "Ишемби"],
-            today: "Бүгүн", now: "Азыр", hourly: "24 сааттык прогноз", forecast: "7 күндүк прогноз",
-            savedTitle: "Сакталган жерлер", myLocation: "Сиздин жайгашкан жериңиз (GPS)", detectingLoc: "Жайгашкан жер аныкталууда...",
-            gpsPrompt: "GPS өчүк. Так аба ырайы үчүн GPS күйгүзүңүз.", gpsBtnText: "GPS текшерүү",
-            codes: { 0: "Ачык асман", 1: "Бир аз булуттуу", 2: "Ала булут", 3: "Булуттуу", 45: "Туман", 48: "Туман", 51: "Себээлеген жамгыр", 61: "Жамгыр", 71: "Кар", 80: "Нөшөр", 95: "Күн күркүрөйт" }
-        },
-        uk: {
-            placeholder: "Країна, місто, район, село або вулиця...",
-            feels: "Відчут / Вітер", humidity: "Вологість", pressure: "Тиск / Хмари",
-            days: ["Неділя", "Понеділок", "Вівторок", "Середа", "Четвер", "П'ятниця", "Субота"],
-            today: "Сьогодні", now: "Зараз", hourly: "Прогноз на 24 години", forecast: "Прогноз на 7 днів",
-            savedTitle: "Збережені місця", myLocation: "Ваше місцезнаходження (GPS)", detectingLoc: "Визначення місцезнаходження...",
-            gpsPrompt: "GPS вимкнено. Увімкніть GPS для точної погоди.", gpsBtnText: "Перевірити GPS",
-            codes: { 0: "Ясно", 1: "Переважно ясно", 2: "Мінлива хмарність", 3: "Хмарно", 45: "Туман", 48: "Туман", 51: "Мряка", 61: "Дощ", 71: "Сніг", 80: "Злива", 95: "Гроза" }
-        },
-        ja: {
-            placeholder: "国、都市、地区、村、通りを検索...",
-            feels: "体感 / 風", humidity: "湿度", pressure: "気圧 / 雲",
-            days: ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"],
-            today: "今日", now: "現在", hourly: "24時間予報", forecast: "7日間予報",
-            savedTitle: "保存した場所", myLocation: "現在地 (GPS)", detectingLoc: "位置情報を取得中...",
-            gpsPrompt: "GPSがオフです。正確な天気のためにGPSを有効にしてください。", gpsBtnText: "GPSを確認",
-            codes: { 0: "快晴", 1: "晴れ", 2: "一部曇り", 3: "曇り", 45: "霧", 48: "霧", 51: "霧雨", 61: "雨", 71: "雪", 80: "にわか雨", 95: "雷雨" }
-        },
-        kk: {
-            placeholder: "Ел, қала, аудан, ауыл немесе көше...",
-            feels: "Сезілу / Жел", humidity: "Ылғалдылық", pressure: "Қысым / Бұлт",
-            days: ["Жексенбі", "Дүйсенбі", "Сейсенбі", "Сәрсенбі", "Бейсенбі", "Жұма", "Сенбі"],
-            today: "Бүгін", now: "Қазір", hourly: "24 сағаттық болжам", forecast: "7 күндік болжам",
-            savedTitle: "Сақталған орындар", myLocation: "Сіздің орналасқан жеріңіз (GPS)", detectingLoc: "Орналасқан жер анықталуда...",
-            gpsPrompt: "GPS өшірулі. Нақты ауа райы үшін GPS қосыңыз.", gpsBtnText: "GPS тексеру",
-            codes: { 0: "Ашық аспан", 1: "Аздаған бұлт", 2: "Ала бұлтты", 3: "Бұлтты", 45: "Тұман", 48: "Тұман", 51: "Сібірсіген жаңбыр", 61: "Жаңбыр", 71: "Қар", 80: "Нөсер", 95: "Найзағай" }
-        },
-        tr: {
-            placeholder: "Ülke, şehir, ilçe, köy veya sokak...",
-            feels: "Hiss / Rüzgar", humidity: "Nem", pressure: "Basınç / Bulut",
-            days: ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"],
-            today: "Bugün", now: "Şimdi", hourly: "24 Saatlik Tahmin", forecast: "7 Günlük Tahmin",
-            savedTitle: "Kayıtlı Yerler", myLocation: "Konumunuz (GPS)", detectingLoc: "Konum belirleniyor...",
-            gpsPrompt: "GPS kapalı. Doğru konum için GPS'i açın.", gpsBtnText: "GPS Kontrolü",
-            codes: { 0: "Açık", 1: "Az bulutlu", 2: "Parçalı bulutlu", 3: "Kapalı", 45: "Sis", 48: "Sis", 51: "Çiseleme", 61: "Yağmur", 71: "Kar", 80: "Sağanak", 95: "Fırtına" }
-        },
-        ar: {
-            placeholder: "الدولة، المدينة، الحي، القرية أو الشارع...",
-            feels: "الإحساس / الرياح", humidity: "الرطوبة", pressure: "الضغط / الغيوم",
-            days: ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
-            today: "اليوم", now: "الآن", hourly: "توقعات 24 ساعة", forecast: "توقعات 7 أيام",
-            savedTitle: "الأماكن المحفوظة", myLocation: "موقعك (GPS)", detectingLoc: "جاري تحديد الموقع...",
-            gpsPrompt: "GPS متوقف. فعّل GPS لتحديد الموقع بدقة.", gpsBtnText: "فحص GPS",
-            codes: { 0: "سماء صافية", 1: "صافية غالباً", 2: "غائم جزئياً", 3: "غائم", 45: "ضباب", 48: "ضباب", 51: "رذاذ", 61: "مطر", 71: "ثلج", 80: "زخات مطر", 95: "عاصفة رعدية" }
-        },
-        de: {
-            placeholder: "Land, Stadt, Bezirk, Dorf oder Straße...",
-            feels: "Gefühlt / Wind", humidity: "Luftfeuchte", pressure: "Druck / Wolken",
-            days: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"],
-            today: "Heute", now: "Jetzt", hourly: "24-Stunden-Vorhersage", forecast: "7-Tage-Vorhersage",
-            savedTitle: "Gespeicherte Orte", myLocation: "Ihr Standort (GPS)", detectingLoc: "Standort wird ermittelt...",
-            gpsPrompt: "GPS ist aus. Aktivieren Sie GPS für genaue Daten.", gpsBtnText: "GPS prüfen",
-            codes: { 0: "Klar", 1: "Überwiegend klar", 2: "Teilweise bewölkt", 3: "Bedeckt", 45: "Nebel", 48: "Nebel", 51: "Nieselregen", 61: "Regen", 71: "Schnee", 80: "Schauer", 95: "Gewitter" }
-        },
-        fr: {
-            placeholder: "Pays, ville, quartier, village ou rue...",
-            feels: "Ressenti / Vent", humidity: "Humidité", pressure: "Press / Nuages",
-            days: ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"],
-            today: "Aujourd'hui", now: "Maintenant", hourly: "Prévisions 24h", forecast: "Prévisions 7 jours",
-            savedTitle: "Lieux enregistrés", myLocation: "Votre position (GPS)", detectingLoc: "Localisation en cours...",
-            gpsPrompt: "GPS désactivé. Activez le GPS pour plus de précision.", gpsBtnText: "Vérifier GPS",
-            codes: { 0: "Ciel dégagé", 1: "Plutôt clair", 2: "Partiellement nuageux", 3: "Couvert", 45: "Brouillard", 48: "Brouillard", 51: "Bruine", 61: "Pluie", 71: "Neige", 80: "Averses", 95: "Orage" }
-        },
-        es: {
-            placeholder: "País, ciudad, distrito, pueblo o calle...",
-            feels: "Sensac / Viento", humidity: "Humedad", pressure: "Presión / Nubes",
-            days: ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
-            today: "Hoy", now: "Ahora", hourly: "Pronóstico 24h", forecast: "Pronóstico 7 días",
-            savedTitle: "Lugares guardados", myLocation: "Tu ubicación (GPS)", detectingLoc: "Detectando ubicación...",
-            gpsPrompt: "GPS desactivado. Activa el GPS para mayor precisión.", gpsBtnText: "Comprobar GPS",
-            codes: { 0: "Despejado", 1: "Mayormente despejado", 2: "Parcialmente nublado", 3: "Nublado", 45: "Niebla", 48: "Niebla", 51: "Llovizna", 61: "Lluvia", 71: "Nieve", 80: "Chubascos", 95: "Tormenta" }
-        },
-        ko: {
-            placeholder: "국가, 도시, 구/군, 마을 또는 도로...",
-            feels: "체감 / 바람", humidity: "습도", pressure: "기압 / 구름",
-            days: ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"],
-            today: "오늘", now: "현재", hourly: "24시간 예보", forecast: "7일 예보",
-            savedTitle: "저장된 장소", myLocation: "내 위치 (GPS)", detectingLoc: "위치 확인 중...",
-            gpsPrompt: "GPS가 꺼져 있습니다. 정확한 날씨를 위해 GPS를 켜세요.", gpsBtnText: "GPS 확인",
-            codes: { 0: "맑음", 1: "대체로 맑음", 2: "구름 조금", 3: "흐림", 45: "안개", 48: "안개", 51: "이슬비", 61: "비", 71: "눈", 80: "소나기", 95: "뇌우" }
         }
     };
 
@@ -1436,11 +1460,65 @@
     let savedPlaces = [];
     let lastWeatherData = null;
     let lastUpdatedTime = null;
+    let selectedHourIndex = null;
     let searchTimeout;
     let gpsCheckInProgress = false;
     let ipFallbackDone = false;
     let lastReverseKey = "";
+    let lastFxKey = "";
     let activationInterval = null;
+
+    function updateWeatherEffects(weatherCode, isDay) {
+        const fxLayer = document.getElementById("fxLayer");
+        const flashEl = document.getElementById("lightningFlash");
+        const isRain = (weatherCode >= 51 && weatherCode <= 67) || weatherCode === 80 || weatherCode >= 95;
+        const isSnow = (weatherCode >= 71 && weatherCode <= 77) || weatherCode === 85;
+        const isStorm = weatherCode >= 95;
+        const isNightStars = isDay === 0 && !isRain && !isSnow;
+
+        flashEl.style.display = isStorm ? "block" : "none";
+
+        const fxKey = `${isRain ? "r" : ""}${isSnow ? "s" : ""}${isNightStars ? "n" : ""}`;
+        if (fxKey === lastFxKey) return;
+        lastFxKey = fxKey;
+        fxLayer.innerHTML = "";
+
+        if (isRain) {
+            for (let i = 0; i < 26; i++) {
+                const drop = document.createElement("div");
+                drop.className = "rain-drop";
+                drop.style.left = `${Math.random() * 100}%`;
+                drop.style.animationDuration = `${0.65 + Math.random() * 0.55}s`;
+                drop.style.animationDelay = `${Math.random() * 1.2}s`;
+                fxLayer.appendChild(drop);
+            }
+        } else if (isSnow) {
+            for (let i = 0; i < 24; i++) {
+                const flake = document.createElement("div");
+                flake.className = "snow-flake";
+                const size = 3 + Math.random() * 4;
+                flake.style.width = `${size}px`;
+                flake.style.height = `${size}px`;
+                flake.style.left = `${Math.random() * 100}%`;
+                flake.style.animationDuration = `${3.5 + Math.random() * 3.5}s`;
+                flake.style.animationDelay = `${Math.random() * 3}s`;
+                fxLayer.appendChild(flake);
+            }
+        } else if (isNightStars) {
+            for (let i = 0; i < 22; i++) {
+                const star = document.createElement("div");
+                star.className = "star-dot";
+                const size = 1.5 + Math.random() * 2;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 65}%`;
+                star.style.animationDuration = `${2 + Math.random() * 2.5}s`;
+                star.style.animationDelay = `${Math.random() * 2}s`;
+                fxLayer.appendChild(star);
+            }
+        }
+    }
 
     function selectPlan(plan) {
         selectedPlan = plan;
@@ -1544,6 +1622,7 @@
         document.getElementById("lblPlanMonth").innerText = t.lblPlanMonth;
         document.getElementById("pricePlanMonth").innerText = t.pricePlanMonth;
         document.getElementById("subPlanMonth").innerText = t.subPlanMonth;
+        document.getElementById("badgePlanYear").innerText = t.badgePlanYear;
         document.getElementById("lblPlanYear").innerText = t.lblPlanYear;
         document.getElementById("pricePlanYear").innerText = t.pricePlanYear;
         document.getElementById("subPlanYear").innerText = t.subPlanYear;
@@ -1669,6 +1748,29 @@
                 }, 700);
             }
         }, 1000);
+    }
+
+    async function shareWeather() {
+        const t = translations[currentLang] || translations.tg;
+        const place = document.getElementById("cityName").innerText || "";
+        const temp = document.getElementById("temperature").innerText || "";
+        const cond = document.getElementById("weatherCondition").innerText || "";
+        const text = `${place}: ${temp} (${cond}) — ${t.brandGroup}`;
+
+        if (navigator.share) {
+            try {
+                await navigator.share({ title: document.title, text });
+                return;
+            } catch (e) {}
+        }
+        await copyTextValue(text, null);
+        const errEl = document.getElementById("errorMsg");
+        errEl.style.color = "#86efac";
+        errEl.innerText = t.shareCopied;
+        setTimeout(() => {
+            errEl.style.color = "#ffb4b4";
+            errEl.innerText = "";
+        }, 1800);
     }
 
     function getWeatherSvg(code, isDay = 1, className = "forecast-icon-svg") {
@@ -1906,6 +2008,16 @@
         });
     }
 
+    function selectHour(idx) {
+        selectedHourIndex = (selectedHourIndex === idx) ? null : idx;
+        if (lastWeatherData) renderWeather(lastWeatherData);
+    }
+
+    function resetSelectedHour() {
+        selectedHourIndex = null;
+        if (lastWeatherData) renderWeather(lastWeatherData);
+    }
+
     function changeLanguage() {
         currentLang = document.getElementById("langSelect").value;
         if (!translations[currentLang]) currentLang = "tg";
@@ -1916,6 +2028,7 @@
         document.getElementById("lblFeels").innerText = t.feels;
         document.getElementById("lblHumidity").innerText = t.humidity;
         document.getElementById("lblPressure").innerText = t.pressure;
+        document.getElementById("lblUv").innerText = t.uvLabel;
         document.getElementById("brandGroupText").innerText = t.brandGroup;
         document.getElementById("lblHourly").innerText = t.hourly;
         document.getElementById("lblForecast").innerText = t.forecast;
@@ -2055,6 +2168,7 @@
     function selectLocation(name, country, lat, lon, shouldSave = true, isGps = false) {
         const t = translations[currentLang] || translations.tg;
         const displayName = isGps ? t.myLocation : name;
+        selectedHourIndex = null;
         currentLocation = { name: displayName, country, lat, lon, isGps };
         if (shouldSave) persistLastLocation(currentLocation);
         document.getElementById("cityName").innerText = displayName;
@@ -2068,7 +2182,22 @@
     function renderWeather(data, isOffline = false) {
         const t = translations[currentLang] || translations.tg;
         const cur = data.current;
-        const tempRounded = Math.round(cur.temperature_2m);
+
+        let startIdx = 0;
+        if (data.hourly && data.hourly.time && cur.time) {
+            const foundIdx = data.hourly.time.findIndex(ts => ts.startsWith(cur.time.slice(0, 13)));
+            if (foundIdx >= 0) startIdx = foundIdx;
+        }
+
+        const activeIdx = (selectedHourIndex !== null && data.hourly && data.hourly.time && data.hourly.time[selectedHourIndex] !== undefined)
+            ? selectedHourIndex
+            : null;
+
+        const activeTempRaw = activeIdx !== null ? data.hourly.temperature_2m[activeIdx] : cur.temperature_2m;
+        const activeCode = activeIdx !== null ? data.hourly.weather_code[activeIdx] : cur.weather_code;
+        const activeIsDay = activeIdx !== null && data.hourly.is_day ? data.hourly.is_day[activeIdx] : cur.is_day;
+
+        const tempRounded = Math.round(activeTempRaw);
         const windRounded = Number.isFinite(Number(cur.wind_speed_10m)) ? Math.round(Number(cur.wind_speed_10m)) : null;
         const cloudRounded = Number.isFinite(Number(cur.cloud_cover)) ? Math.round(Number(cur.cloud_cover)) : null;
 
@@ -2086,34 +2215,95 @@
             ? `${mmHg} ${t.pressureUnit} • ☁${cloudRounded}%`
             : `${mmHg} ${t.pressureUnit}`;
 
-        document.getElementById("weatherIcon").innerHTML = getWeatherSvg(cur.weather_code, cur.is_day, "main-icon-svg");
-        document.getElementById("weatherCondition").innerText = t.codes[cur.weather_code] || t.codes[2];
-        updateDynamicBackground(cur.temperature_2m, cur.is_day);
+        const uvVal = (data.daily && data.daily.uv_index_max && data.daily.uv_index_max[0] !== undefined)
+            ? Math.round(data.daily.uv_index_max[0])
+            : 0;
+        let dayLenStr = "--";
+        if (data.daily && data.daily.sunrise && data.daily.sunset && data.daily.sunrise[0] && data.daily.sunset[0]) {
+            const [srH, srM] = data.daily.sunrise[0].slice(11, 16).split(":").map(Number);
+            const [ssH, ssM] = data.daily.sunset[0].slice(11, 16).split(":").map(Number);
+            const diffMin = Math.max(0, (ssH * 60 + ssM) - (srH * 60 + srM));
+            dayLenStr = `${Math.floor(diffMin / 60)}с${diffMin % 60}д`;
+        }
+        document.getElementById("uvDayVal").innerText = `UV${uvVal} • ${dayLenStr}`;
+
+        document.getElementById("weatherIcon").innerHTML = getWeatherSvg(activeCode, activeIsDay, "main-icon-svg");
+        const baseCond = t.codes[activeCode] || t.codes[2];
+        document.getElementById("weatherCondition").innerText = activeIdx !== null
+            ? `${data.hourly.time[activeIdx].slice(11, 16)} • ${baseCond}`
+            : baseCond;
+
+        updateDynamicBackground(activeTempRaw, activeIsDay);
+        updateWeatherEffects(activeCode, activeIsDay);
+
+        // Ҳушдори тағйири тез дар 6 соати оянда
+        const alertBanner = document.getElementById("weatherAlertBanner");
+        let alertMsg = "";
+        if (data.hourly && data.hourly.temperature_2m) {
+            const lookEnd = Math.min(startIdx + 6, data.hourly.temperature_2m.length);
+            let maxDiff = 0;
+            let maxProb = 0;
+            for (let k = startIdx + 1; k < lookEnd; k++) {
+                const d = Math.round(data.hourly.temperature_2m[k] - cur.temperature_2m);
+                if (Math.abs(d) > Math.abs(maxDiff)) maxDiff = d;
+                const pr = data.hourly.precipitation_probability ? (data.hourly.precipitation_probability[k] ?? 0) : 0;
+                if (pr > maxProb) maxProb = pr;
+            }
+            if (Math.abs(maxDiff) >= 5) {
+                alertMsg = t.alertTempDrop(maxDiff);
+            } else if (maxProb >= 65) {
+                alertMsg = t.alertPrecip(maxProb);
+            }
+        }
+        if (alertMsg) {
+            alertBanner.innerText = alertMsg;
+            alertBanner.style.display = "block";
+        } else {
+            alertBanner.style.display = "none";
+        }
 
         const tipEl = document.getElementById("smartTip");
         let tipText = t.tipMild;
-        if ((cur.weather_code >= 71 && cur.weather_code <= 77) || cur.weather_code === 85) tipText = t.tipSnow;
-        else if ((cur.weather_code >= 51 && cur.weather_code <= 67) || cur.weather_code === 80) tipText = t.tipRain;
+        if ((activeCode >= 71 && activeCode <= 77) || activeCode === 85) tipText = t.tipSnow;
+        else if ((activeCode >= 51 && activeCode <= 67) || activeCode === 80) tipText = t.tipRain;
         else if (tempRounded <= 4) tipText = t.tipCold;
         else if (tempRounded >= 32) tipText = t.tipHot;
         tipEl.innerText = `💡 ${tipText}`;
         tipEl.style.display = "block";
 
+        // Паёми муфид барои ронандагон
+        const roadTipEl = document.getElementById("roadTip");
+        const isPrecipNow = (activeCode >= 51 && activeCode <= 85);
+        if (tempRounded <= 1 && isPrecipNow) {
+            roadTipEl.innerText = t.roadIce;
+            roadTipEl.style.display = "block";
+        } else if (windRounded !== null && windRounded >= 30) {
+            roadTipEl.innerText = t.roadWind;
+            roadTipEl.style.display = "block";
+        } else {
+            roadTipEl.style.display = "none";
+        }
+
+        const selInfoEl = document.getElementById("hourlySelectedInfo");
+        if (activeIdx !== null) {
+            const p = data.hourly.precipitation_probability ? (data.hourly.precipitation_probability[activeIdx] ?? 0) : 0;
+            selInfoEl.innerText = `${data.hourly.time[activeIdx].slice(11, 16)}: ${Math.round(data.hourly.temperature_2m[activeIdx])}° • ${p}% ✕`;
+        } else {
+            selInfoEl.innerText = t.hourHint;
+        }
+
         if (data.hourly && data.hourly.time) {
             const hourlyList = document.getElementById("hourlyList");
             hourlyList.innerHTML = "";
-            let startIdx = 0;
-            if (cur.time) {
-                const foundIdx = data.hourly.time.findIndex(ts => ts.startsWith(cur.time.slice(0, 13)));
-                if (foundIdx >= 0) startIdx = foundIdx;
-            }
             const endIdx = Math.min(startIdx + 24, data.hourly.time.length);
             for (let i = startIdx; i < endIdx; i++) {
                 const isNow = i === startIdx;
+                const isSelected = activeIdx === i;
                 const label = isNow ? t.now : data.hourly.time[i].slice(11, 16);
                 const prob = data.hourly.precipitation_probability ? (data.hourly.precipitation_probability[i] ?? 0) : 0;
                 const card = document.createElement("div");
-                card.className = "hourly-item" + (isNow ? " now" : "");
+                card.className = "hourly-item" + (isSelected ? " selected-hour" : "");
+                card.onclick = () => selectHour(i);
                 card.innerHTML = `
                     <span class="hourly-time">${label}</span>
                     ${getWeatherSvg(data.hourly.weather_code[i], data.hourly.is_day ? data.hourly.is_day[i] : 1, "hourly-icon-svg")}
@@ -2169,7 +2359,7 @@
 
         const errorEl = document.getElementById("errorMsg");
         try {
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentLocation.lat}&longitude=${currentLocation.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,surface_pressure,wind_speed_10m,cloud_cover&hourly=temperature_2m,weather_code,is_day,precipitation_probability&forecast_days=7&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto`;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentLocation.lat}&longitude=${currentLocation.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,surface_pressure,wind_speed_10m,cloud_cover&hourly=temperature_2m,weather_code,is_day,precipitation_probability&forecast_days=7&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise,sunset&timezone=auto`;
             const response = await fetch(url);
             if (!response.ok) throw new Error("Network error");
             const data = await response.json();
