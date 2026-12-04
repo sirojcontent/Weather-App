@@ -393,21 +393,11 @@
             padding: 9px 13px;
         }
         .weather-hero-layout {
-            display: flex;
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) auto minmax(0, 1fr);
             align-items: center;
-            justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
             width: 100%;
-        }
-        .weather-hero-layout.night-side {
-            flex-direction: row-reverse;
-        }
-        .weather-hero-layout.night-side .weather-left-block {
-            align-items: flex-end;
-            text-align: right;
-        }
-        .weather-hero-layout.night-side .weather-row {
-            justify-content: flex-end;
         }
         .weather-left-block {
             display: flex;
@@ -415,61 +405,66 @@
             align-items: flex-start;
             text-align: left;
             min-width: 0;
-            flex: 1 1 auto;
+        }
+        .weather-right-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            text-align: right;
+            min-width: 0;
         }
         .city-header-row {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+            max-width: 100%;
         }
         .city-title {
-            font-size: 20px;
+            font-size: 17px;
             font-weight: 800;
             line-height: 1.15;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .fav-btn {
             background: rgba(255, 255, 255, 0.18);
             border: 1px solid rgba(255, 255, 255, 0.32);
             color: #ffd54f;
-            font-size: 15px;
-            padding: 2px 8px;
+            font-size: 14px;
+            padding: 1.5px 7px;
             border-radius: 8px;
             cursor: pointer;
             line-height: 1.2;
+            flex-shrink: 0;
         }
         .country-subtitle {
-            font-size: 12px;
+            font-size: 11px;
             opacity: 0.88;
             margin-top: 2px;
-        }
-        .weather-row {
-            display: flex;
-            align-items: baseline;
-            justify-content: flex-start;
-            gap: 10px;
-            margin-top: 4px;
-            flex-wrap: wrap;
+            line-height: 1.25;
         }
         .temp {
-            font-size: 42px;
+            font-size: 38px;
             font-weight: 800;
             line-height: 1;
         }
         .condition {
-            font-size: 14px;
+            font-size: 12.5px;
             font-weight: 600;
             opacity: 0.96;
+            margin-top: 4px;
+            line-height: 1.2;
         }
-        .weather-right-icon {
+        .weather-center-icon {
             flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 0 4px;
+            padding: 0 2px;
         }
         .main-icon-svg {
-            width: 68px;
-            height: 68px;
+            width: 62px;
+            height: 62px;
             flex-shrink: 0;
             filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
             animation: floatIcon 4s ease-in-out infinite;
@@ -1035,12 +1030,12 @@
                     <button class="fav-btn" id="favBtn" onclick="toggleSavedPlace()" title="Сабт кардан">☆</button>
                 </div>
                 <div class="country-subtitle" id="countryName">...</div>
-                <div class="weather-row">
-                    <div class="temp" id="temperature">--°C</div>
-                    <div class="condition" id="weatherCondition">Боргирӣ...</div>
-                </div>
             </div>
-            <div class="weather-right-icon" id="weatherIcon"></div>
+            <div class="weather-center-icon" id="weatherIcon"></div>
+            <div class="weather-right-block">
+                <div class="temp" id="temperature">--°C</div>
+                <div class="condition" id="weatherCondition">Боргирӣ...</div>
+            </div>
         </div>
         <div class="smart-tip" id="smartTip" style="display:none;"></div>
         <div class="road-tip" id="roadTip"></div>
@@ -2230,9 +2225,6 @@
         const activeTempRaw = activeIdx !== null ? data.hourly.temperature_2m[activeIdx] : cur.temperature_2m;
         const activeCode = activeIdx !== null ? data.hourly.weather_code[activeIdx] : cur.weather_code;
         const activeIsDay = activeIdx !== null && data.hourly.is_day ? data.hourly.is_day[activeIdx] : cur.is_day;
-
-        const heroLayout = document.getElementById("weatherHeroLayout");
-        heroLayout.classList.toggle("night-side", activeIsDay === 0);
 
         const tempRounded = Math.round(activeTempRaw);
         const windRounded = Number.isFinite(Number(cur.wind_speed_10m)) ? Math.round(Number(cur.wind_speed_10m)) : null;
