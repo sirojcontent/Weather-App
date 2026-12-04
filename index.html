@@ -383,40 +383,23 @@
             flex-shrink: 0;
         }
 
+        /* Тартиби марказии корти обу ҳаво ба мисли сурат */
         .weather-main {
             flex-shrink: 0;
             display: flex;
             flex-direction: column;
-            background: rgba(0, 0, 0, 0.18);
+            align-items: center;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.16);
             border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 15px;
-            padding: 9px 13px;
-        }
-        .weather-hero-layout {
-            display: grid;
-            grid-template-columns: minmax(0, 1.35fr) auto minmax(0, 1fr);
-            align-items: center;
-            gap: 10px;
-            width: 100%;
-        }
-        .weather-left-block {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            text-align: left;
-            min-width: 0;
-        }
-        .weather-right-block {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            text-align: right;
-            min-width: 0;
+            padding: 8px 12px;
         }
         .city-header-row {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            justify-content: center;
+            gap: 7px;
             max-width: 100%;
         }
         .city-title {
@@ -427,44 +410,32 @@
             text-overflow: ellipsis;
         }
         .fav-btn {
-            background: rgba(255, 255, 255, 0.18);
-            border: 1px solid rgba(255, 255, 255, 0.32);
-            color: #ffd54f;
-            font-size: 14px;
-            padding: 1.5px 7px;
-            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            font-size: 13px;
+            padding: 1.5px 8px;
+            border-radius: 9px;
             cursor: pointer;
             line-height: 1.2;
             flex-shrink: 0;
         }
         .country-subtitle {
             font-size: 11px;
-            opacity: 0.88;
+            opacity: 0.9;
             margin-top: 2px;
             line-height: 1.25;
         }
-        .temp {
-            font-size: 38px;
-            font-weight: 800;
-            line-height: 1;
-        }
-        .condition {
-            font-size: 12.5px;
-            font-weight: 600;
-            opacity: 0.96;
-            margin-top: 4px;
-            line-height: 1.2;
-        }
-        .weather-center-icon {
-            flex-shrink: 0;
+        .temp-row {
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 0 2px;
+            gap: 10px;
+            margin-top: 4px;
         }
         .main-icon-svg {
-            width: 62px;
-            height: 62px;
+            width: 48px;
+            height: 48px;
             flex-shrink: 0;
             filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
             animation: floatIcon 4s ease-in-out infinite;
@@ -472,6 +443,18 @@
         @keyframes floatIcon {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-3px); }
+        }
+        .temp {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1;
+        }
+        .condition {
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0.96;
+            margin-top: 3px;
+            line-height: 1.2;
         }
         .smart-tip {
             margin-top: 6px;
@@ -1023,20 +1006,16 @@
     </div>
 
     <div class="weather-main">
-        <div class="weather-hero-layout" id="weatherHeroLayout">
-            <div class="weather-left-block">
-                <div class="city-header-row">
-                    <div class="city-title" id="cityName">Муайянкунии макон...</div>
-                    <button class="fav-btn" id="favBtn" onclick="toggleSavedPlace()" title="Сабт кардан">☆</button>
-                </div>
-                <div class="country-subtitle" id="countryName">...</div>
-            </div>
-            <div class="weather-center-icon" id="weatherIcon"></div>
-            <div class="weather-right-block">
-                <div class="temp" id="temperature">--°C</div>
-                <div class="condition" id="weatherCondition">Боргирӣ...</div>
-            </div>
+        <div class="city-header-row">
+            <div class="city-title" id="cityName">Муайянкунии макон...</div>
+            <button class="fav-btn" id="favBtn" onclick="toggleSavedPlace()" title="Сабт кардан">☆</button>
         </div>
+        <div class="country-subtitle" id="countryName">...</div>
+        <div class="temp-row">
+            <div id="weatherIcon"></div>
+            <div class="temp" id="temperature">--°C</div>
+        </div>
+        <div class="condition" id="weatherCondition">Боргирӣ...</div>
         <div class="smart-tip" id="smartTip" style="display:none;"></div>
         <div class="road-tip" id="roadTip"></div>
     </div>
@@ -1255,7 +1234,7 @@
             ptrRelease: "Сар диҳед — навсозӣ",
             ptrRefreshing: "Навсозӣ...",
             savedTitle: "Ҷойҳои сабтшуда",
-            emptySaved: "Ҳанӯз ҷое сабт нашудааст. ☆-ро пахш кунед.",
+            emptySaved: "Ҳанӯз ҷое сабт нашудааст. Барои сабт ☆-ро пахш кунед.",
             myLocation: "Макони шумо (GPS)",
             detectingLoc: "Муайянкунии макон...",
             selectOrEnableLoc: "GPS-ро фаъол кунед ё маконро ҷустуҷӯ намоед",
@@ -1855,11 +1834,17 @@
         box.style.display = show ? "block" : "none";
     }
 
-    async function resolvePlaceLabel(lat, lon) {
+    function formatGpsSubtitle(lat, lon, acc = null) {
+        const accPart = (typeof acc === "number" && acc > 0) ? ` (±${Math.round(acc)}м)` : "";
+        return `${lat.toFixed(4)}, ${lon.toFixed(4)}${accPart}`;
+    }
+
+    async function resolvePlaceLabel(lat, lon, acc = null) {
         const t = translations[currentLang] || translations.tg;
+        const coordText = formatGpsSubtitle(lat, lon, acc);
         const key = `${lat.toFixed(3)}_${lon.toFixed(3)}_${currentLang}`;
         if (lastReverseKey === key && currentLocation && currentLocation.resolvedSub) {
-            return { title: t.myLocation, sub: currentLocation.resolvedSub };
+            return { title: t.myLocation, sub: `${currentLocation.resolvedSub} • ${coordText}` };
         }
         lastReverseKey = key;
         const langCode = currentLang.split("-")[0] || "en";
@@ -1871,13 +1856,13 @@
                 const regionPart = [addr.city || addr.town || addr.county, addr.state, addr.country].filter((v, i, a) => v && a.indexOf(v) === i).join(", ");
                 return {
                     title: t.myLocation,
-                    sub: `${regionPart ? regionPart + " • " : ""}${lat.toFixed(4)}, ${lon.toFixed(4)}`
+                    sub: `${regionPart ? regionPart + " • " : ""}${coordText}`
                 };
             }
         } catch (e) {}
         return {
             title: t.myLocation,
-            sub: `${lat.toFixed(4)}, ${lon.toFixed(4)}`
+            sub: coordText
         };
     }
 
@@ -1947,7 +1932,7 @@
 
                 currentLocation = {
                     name: t.myLocation,
-                    country: (currentLocation && currentLocation.isGps && currentLocation.resolvedSub) ? currentLocation.resolvedSub : `${lat.toFixed(4)}, ${lon.toFixed(4)}`,
+                    country: formatGpsSubtitle(lat, lon, acc),
                     lat, lon, isGps: true, accuracy: acc
                 };
                 persistLastLocation(currentLocation);
@@ -1957,7 +1942,7 @@
                 updateFavButton();
                 if (moved) fetchWeather();
 
-                const rev = await resolvePlaceLabel(lat, lon);
+                const rev = await resolvePlaceLabel(lat, lon, acc);
                 if (rev && currentLocation && currentLocation.isGps) {
                     currentLocation.resolvedTitle = t.myLocation;
                     currentLocation.resolvedSub = rev.sub;
@@ -2070,7 +2055,7 @@
         if (currentLocation && currentLocation.isGps) {
             currentLocation.name = t.myLocation;
             document.getElementById("cityName").innerText = currentLocation.name;
-            resolvePlaceLabel(currentLocation.lat, currentLocation.lon).then(rev => {
+            resolvePlaceLabel(currentLocation.lat, currentLocation.lon, currentLocation.accuracy || null).then(rev => {
                 if (rev && currentLocation && currentLocation.isGps) {
                     currentLocation.resolvedTitle = t.myLocation;
                     currentLocation.resolvedSub = rev.sub;
