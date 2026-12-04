@@ -100,6 +100,7 @@
             font-size: 12.5px;
             outline: none;
             cursor: pointer;
+            max-width: 68%;
         }
         select option {
             background: #1e3c72;
@@ -304,7 +305,6 @@
             opacity: 0.82;
         }
 
-        /* Блоки асосии обу ҳаво: чап калоншуда, рост иконкаи абрака */
         .weather-main {
             flex-shrink: 0;
             display: flex;
@@ -541,7 +541,7 @@
             margin-bottom: 1px;
         }
         .detail-value {
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: bold;
         }
         .footer-info {
@@ -800,6 +800,50 @@
             <option value="tg">🇹🇯 Тоҷикӣ</option>
             <option value="ru">🇷🇺 Русский</option>
             <option value="en">🇬🇧 English</option>
+            <option value="uz">🇺🇿 Oʻzbekcha</option>
+            <option value="zh">🇨🇳 中文 (简体)</option>
+            <option value="fa-AF">🇦🇫 دری (Афғонистон)</option>
+            <option value="ky">🇰🇬 Кыргызча</option>
+            <option value="uk">🇺🇦 Українська</option>
+            <option value="ja">🇯🇵 日本語</option>
+            <option value="kk">🇰🇿 Қазақша</option>
+            <option value="tk">🇹🇲 Türkmençe</option>
+            <option value="az">🇦🇿 Azərbaycan</option>
+            <option value="hy">🇦🇲 Հայերեն</option>
+            <option value="ka">🇬🇪 ქართული</option>
+            <option value="fa">🇮🇷 فارسی</option>
+            <option value="ps">🇦🇫 پښتو</option>
+            <option value="tr">🇹🇷 Türkçe</option>
+            <option value="ar">🇸🇦 العربية</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="it">🇮🇹 Italiano</option>
+            <option value="pt">🇵🇹 Português</option>
+            <option value="ko">🇰🇷 한국어</option>
+            <option value="hi">🇮🇳 हिन्दी</option>
+            <option value="bn">🇧🇩 বাংলা</option>
+            <option value="pl">🇵🇱 Polski</option>
+            <option value="nl">🇳🇱 Nederlands</option>
+            <option value="sv">🇸🇪 Svenska</option>
+            <option value="vi">🇻🇳 Tiếng Việt</option>
+            <option value="id">🇮🇩 Bahasa Indonesia</option>
+            <option value="th">🇹🇭 ไทย</option>
+            <option value="el">🇬🇷 Ελληνικά</option>
+            <option value="cs">🇨🇿 Čeština</option>
+            <option value="hu">🇭🇺 Magyar</option>
+            <option value="ro">🇷🇴 Română</option>
+            <option value="bg">🇧🇬 Български</option>
+            <option value="sr">🇷🇸 Српски</option>
+            <option value="hr">🇭🇷 Hrvatski</option>
+            <option value="sk">🇸🇰 Slovenčina</option>
+            <option value="da">🇩🇰 Dansk</option>
+            <option value="fi">🇫🇮 Suomi</option>
+            <option value="no">🇳🇴 Norsk</option>
+            <option value="he">🇮🇱 עברית</option>
+            <option value="ms">🇲🇾 Bahasa Melayu</option>
+            <option value="sw">🇰🇪 Kiswahili</option>
+            <option value="af">🇿🇦 Afrikaans</option>
         </select>
 
         <div class="top-actions">
@@ -865,7 +909,7 @@
 
     <div class="details-grid">
         <div class="detail-card">
-            <div class="detail-label" id="lblFeels">Ҳис мешавад</div>
+            <div class="detail-label" id="lblFeels">Ҳис / Шамол</div>
             <div class="detail-value" id="feelsLike">--°C</div>
         </div>
         <div class="detail-card">
@@ -873,7 +917,7 @@
             <div class="detail-value" id="humidity">--%</div>
         </div>
         <div class="detail-card">
-            <div class="detail-label" id="lblPressure">Фишор</div>
+            <div class="detail-label" id="lblPressure">Фишор / Абр</div>
             <div class="detail-value" id="pressureVal">-- мм</div>
         </div>
     </div>
@@ -1019,24 +1063,32 @@
         telegramUsername: "Sirojiddin_Naqimov"
     };
 
-    const STORAGE_LAST_LOC = "weather_app_last_location_gh_v2";
-    const STORAGE_SAVED_PLACES = "weather_app_saved_places_gh_v2";
-    const STORAGE_LANG = "weather_app_lang_gh_v2";
-    const STORAGE_USE_GPS = "weather_app_use_gps_gh_v2";
-    const STORAGE_TRIAL_START = "weather_app_trial_start_gh_v2";
-    const STORAGE_SUB_EXPIRY = "weather_app_sub_expiry_gh_v2";
-    const STORAGE_USED_CODES = "weather_app_used_codes_gh_v2";
-    const STORAGE_MAX_SEEN_TIME = "weather_app_max_seen_time_gh_v2";
-    const STORAGE_CLOCK_TAMPERED = "weather_app_clock_tampered_gh_v2";
-    const STORAGE_CACHED_WEATHER = "weather_app_cached_data_gh_v2";
+    const STORAGE_LAST_LOC = "weather_app_last_location_gh_v3";
+    const STORAGE_SAVED_PLACES = "weather_app_saved_places_gh_v3";
+    const STORAGE_LANG = "weather_app_lang_gh_v3";
+    const STORAGE_USE_GPS = "weather_app_use_gps_gh_v3";
+    const STORAGE_TRIAL_START = "weather_app_trial_start_gh_v3";
+    const STORAGE_SUB_EXPIRY = "weather_app_sub_expiry_gh_v3";
+    const STORAGE_USED_CODES = "weather_app_used_codes_gh_v3";
+    const STORAGE_MAX_SEEN_TIME = "weather_app_max_seen_time_gh_v3";
+    const STORAGE_CLOCK_TAMPERED = "weather_app_clock_tampered_gh_v3";
+    const STORAGE_CACHED_WEATHER = "weather_app_cached_data_gh_v3";
 
-    const translations = {
+    const DEFAULT_CODES_TG = {
+        0: "Осмони соф", 1: "Асосан соф", 2: "Қисман абрнок", 3: "Абрнок",
+        45: "Туман", 48: "Туман", 51: "Борони майда", 53: "Борони миёна", 55: "Борони зич",
+        61: "Борон", 63: "Борони миёна", 65: "Борони сахт", 71: "Барф", 73: "Барфи миёна",
+        75: "Барфи сахт", 80: "Борони кӯтоҳмуддат", 85: "Барфи кӯтоҳмуддат", 95: "Раъду барқ"
+    };
+
+    const baseTranslations = {
         tg: {
             placeholder: "Давлат, шаҳр, ноҳия, деҳа ё кӯча...",
-            feels: "Ҳис мешавад",
+            feels: "Ҳис / Шамол",
             humidity: "Намнокӣ",
-            pressure: "Фишор",
+            pressure: "Фишор / Абр",
             pressureUnit: "мм",
+            windUnit: "км/с",
             brandGroup: "Боэътимод Гурух",
             hourly: "Пешгӯии 24-соата",
             now: "Ҳозир",
@@ -1055,6 +1107,7 @@
             detectingLoc: "Муайянкунии макон...",
             selectOrEnableLoc: "GPS-ро фаъол кунед ё маконро ҷустуҷӯ намоед",
             gpsPrompt: "GPS хомӯш ё баста аст. Барои макони дақиқ GPS-ро фаъол кунед.",
+            gpsLowAcc: (m) => `Дақиқии GPS ~${m}м аст. Барои дақиқтар шудан дар фазои кушод санҷед.`,
             gpsBtnText: "Санҷиши GPS",
             notFound: "Макон ёфт нашуд.",
             weatherError: "Интернет нест — маълумоти охирин нишон дода мешавад.",
@@ -1094,19 +1147,15 @@
             tipCold: "Ҳаво сард аст — гарм пӯшед.",
             tipHot: "Ҳаво хеле гарм аст — об бисёр нӯшед.",
             tipMild: "Ҳаво мусоид ва форам аст.",
-            codes: {
-                0: "Осмони соф", 1: "Асосан соф", 2: "Қисман абрнок", 3: "Абрнок",
-                45: "Туман", 48: "Туман", 51: "Борони майда", 53: "Борони миёна", 55: "Борони зич",
-                61: "Борон", 63: "Борони миёна", 65: "Борони сахт", 71: "Барф", 73: "Барфи миёна",
-                75: "Барфи сахт", 80: "Борони кӯтоҳмуддат", 85: "Барфи кӯтоҳмуддат", 95: "Раъду барқ"
-            }
+            codes: DEFAULT_CODES_TG
         },
         ru: {
             placeholder: "Страна, город, район, село или улица...",
-            feels: "Ощущается",
+            feels: "Ощущ / Ветер",
             humidity: "Влажность",
-            pressure: "Давление",
+            pressure: "Давл / Обл",
             pressureUnit: "мм",
+            windUnit: "км/ч",
             brandGroup: "Боэътимод Гурух",
             hourly: "Прогноз на 24 часа",
             now: "Сейчас",
@@ -1125,6 +1174,7 @@
             detectingLoc: "Определение местоположения...",
             selectOrEnableLoc: "Включите GPS или найдите место",
             gpsPrompt: "GPS выключен. Включите GPS для точной погоды.",
+            gpsLowAcc: (m) => `Точность GPS ~${m}м. Выйдите на открытое место для точности.`,
             gpsBtnText: "Проверить GPS",
             notFound: "Место не найдено.",
             weatherError: "Нет сети — показаны сохранённые данные.",
@@ -1133,32 +1183,6 @@
             trialExpired: "7 дней бесплатно закончились",
             clockTampered: "Время отмотано назад",
             subBtnText: "10с / мес • 50с / год",
-            pwTitle: "Выбор подписки",
-            lblPlanMonth: "1 Месяц",
-            pricePlanMonth: "10 сомони",
-            subPlanMonth: "30 дней • Иностранцам: $2",
-            lblPlanYear: "1 Год",
-            pricePlanYear: "50 сомони",
-            subPlanYear: "365 дней • Иностранцам: $7",
-            foreignNote: "🌍 Для иностранцев: 1 месяц = $2, 1 год = $7. Переведите на карту Visa и отправьте чек.",
-            pwStep1: "1. Переведите сумму:",
-            pwBanks: `Банки: ${PAYMENT_INFO.banks}`,
-            pwHolder: `Получатель: ${PAYMENT_INFO.holder}`,
-            pwVisaTjsLabel: "Visa (сомони / TJS):",
-            pwVisaUsdLabel: "Visa ($ доллар / USD):",
-            pwCopy: "Копировать",
-            pwCopied: "Скопировано!",
-            pwStep2: "2. Отправьте чек:",
-            pwWa: "Отправить в WhatsApp",
-            pwTg: "Отправить в Telegram",
-            pwCodeLabel: "Введите код активации:",
-            pwActivate: "Активировать",
-            pwEnterCode: "Введите код.",
-            pwInvalidCode: "Неверный код.",
-            pwUsedCode: "Код уже использован.",
-            pwActivatingTitle: "Активация подписки...",
-            pwActivatingSub: "Подождите 5 секунд...",
-            pwActivatedOk: (days) => `Подписка активирована на ${days} дн.!`,
             tipRain: "Возможен дождь — возьмите зонт.",
             tipSnow: "Ожидается снег — одевайтесь теплее.",
             tipCold: "Прохладно — одевайтесь теплее.",
@@ -1173,10 +1197,11 @@
         },
         en: {
             placeholder: "Country, city, district, village or street...",
-            feels: "Feels like",
+            feels: "Feels / Wind",
             humidity: "Humidity",
-            pressure: "Pressure",
+            pressure: "Press / Cloud",
             pressureUnit: "mmHg",
+            windUnit: "km/h",
             brandGroup: "Боэътимод Гурух",
             hourly: "24-Hour Forecast",
             now: "Now",
@@ -1195,6 +1220,7 @@
             detectingLoc: "Detecting location...",
             selectOrEnableLoc: "Enable GPS or search a place",
             gpsPrompt: "GPS is off. Enable GPS for accurate location.",
+            gpsLowAcc: (m) => `GPS accuracy ~${m}m. Move to an open area for higher accuracy.`,
             gpsBtnText: "Check GPS",
             notFound: "Location not found.",
             weatherError: "Offline — showing cached weather.",
@@ -1203,32 +1229,6 @@
             trialExpired: "7-day trial ended",
             clockTampered: "Clock rolled back",
             subBtnText: "10 TJS / mo • 50 TJS / yr",
-            pwTitle: "Choose Subscription",
-            lblPlanMonth: "1 Month",
-            pricePlanMonth: "10 TJS",
-            subPlanMonth: "30 days • International: $2",
-            lblPlanYear: "1 Year",
-            pricePlanYear: "50 TJS",
-            subPlanYear: "365 days • International: $7",
-            foreignNote: "🌍 International users: 1 month = $2, 1 year = $7. Transfer via Visa card and send receipt.",
-            pwStep1: "1. Transfer payment:",
-            pwBanks: `Banks: ${PAYMENT_INFO.banks}`,
-            pwHolder: `Recipient: ${PAYMENT_INFO.holder}`,
-            pwVisaTjsLabel: "Visa (TJS somoni):",
-            pwVisaUsdLabel: "Visa ($ USD dollar):",
-            pwCopy: "Copy",
-            pwCopied: "Copied!",
-            pwStep2: "2. Send receipt:",
-            pwWa: "Send to WhatsApp",
-            pwTg: "Send to Telegram",
-            pwCodeLabel: "Enter activation code:",
-            pwActivate: "Activate",
-            pwEnterCode: "Enter a code.",
-            pwInvalidCode: "Invalid code.",
-            pwUsedCode: "Code already used.",
-            pwActivatingTitle: "Activating subscription...",
-            pwActivatingSub: "Please wait 5 seconds...",
-            pwActivatedOk: (days) => `Activated for ${days} days!`,
             tipRain: "Rain expected today — bring an umbrella.",
             tipSnow: "Snow expected — dress warmly and drive safely.",
             tipCold: "Chilly weather — wear warm layers.",
@@ -1240,8 +1240,149 @@
                 61: "Rain", 63: "Rain", 65: "Heavy rain", 71: "Snow", 73: "Snow",
                 75: "Heavy snow", 80: "Rain showers", 85: "Snow showers", 95: "Thunderstorm"
             }
+        },
+        uz: {
+            placeholder: "Davlat, shahar, tuman, qishloq yoki ko‘cha...",
+            feels: "His / Shamol",
+            humidity: "Namlik",
+            pressure: "Bosim / Bulut",
+            days: ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"],
+            today: "Bugun", now: "Hozir", hourly: "24 soatlik bashorat", forecast: "7 kunlik bashorat",
+            savedTitle: "Saqlangan joylar", myLocation: "Sizning joylashuvingiz (GPS)",
+            detectingLoc: "Joylashuv aniqlanmoqda...",
+            gpsPrompt: "GPS o‘chirilgan. Aniq ob-havo uchun GPS ni yoqing.", gpsBtnText: "GPS ni tekshirish",
+            codes: { 0: "Musaffo osmon", 1: "BiRAZ bulutli", 2: "Qisman bulutli", 3: "Bulutli", 45: "Tuman", 48: "Tuman", 51: "Mayda yomg‘ir", 61: "Yomg‘ir", 71: "Qor", 80: "Jala", 95: "Momaqaldiroq" }
+        },
+        zh: {
+            placeholder: "国家、城市、区县、村庄或街道...",
+            feels: "体感 / 风速", humidity: "湿度", pressure: "气压 / 云量",
+            days: ["周日", "周一", "周二", "周三", "周四", "周五", "周六"],
+            today: "今天", now: "现在", hourly: "24小时预报", forecast: "7天预报",
+            savedTitle: "已保存地点", myLocation: "您的位置 (GPS)", detectingLoc: "正在定位...",
+            gpsPrompt: "GPS 已关闭，请开启 GPS 获取精准定位。", gpsBtnText: "检查 GPS",
+            codes: { 0: "晴朗", 1: "大部晴朗", 2: "多云", 3: "阴天", 45: "雾", 48: "雾", 51: "毛毛雨", 61: "降雨", 71: "降雪", 80: "阵雨", 95: "雷暴" }
+        },
+        "fa-AF": {
+            placeholder: "کشور، شهر، ولسوالی، قریه یا سرک...",
+            feels: "احساس / باد", humidity: "رطوبت", pressure: "فشار / ابر",
+            days: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"],
+            today: "امروز", now: "اکنون", hourly: "پیش‌بینی ۲۴ ساعته", forecast: "پیش‌بینی ۷ روزه",
+            savedTitle: "مکان‌های ذخیره شده", myLocation: "موقعیت شما (GPS)", detectingLoc: "در حال تشخیص موقعیت...",
+            gpsPrompt: "GPS خاموش است. برای موقعیت دقیق GPS را فعال کنید.", gpsBtnText: "بررسی GPS",
+            codes: { 0: "آسمان صاف", 1: "کم‌ابر", 2: "نیمه‌ابری", 3: "ابری", 45: "مه‌آلود", 48: "مه‌آلود", 51: "نم‌نم باران", 61: "باران", 71: "برف", 80: "رگبار", 95: "رعد و برق" }
+        },
+        ky: {
+            placeholder: "Өлкө, шаар, район, айыл же көчө...",
+            feels: "Сезилет / Шамал", humidity: "Нымдуулук", pressure: "Басым / Булут",
+            days: ["Жекшемби", "Дүйшөмбү", "Шейшемби", "Шаршемби", "Бейшемби", "Жума", "Ишемби"],
+            today: "Бүгүн", now: "Азыр", hourly: "24 сааттык прогноз", forecast: "7 күндүк прогноз",
+            savedTitle: "Сакталган жерлер", myLocation: "Сиздин жайгашкан жериңиз (GPS)", detectingLoc: "Жайгашкан жер аныкталууда...",
+            gpsPrompt: "GPS өчүк. Так аба ырайы үчүн GPS күйгүзүңүз.", gpsBtnText: "GPS текшерүү",
+            codes: { 0: "Ачык асман", 1: "Бир аз булуттуу", 2: "Ала булут", 3: "Булуттуу", 45: "Туман", 48: "Туман", 51: "Себээлеген жамгыр", 61: "Жамгыр", 71: "Кар", 80: "Нөшөр", 95: "Күн күркүрөйт" }
+        },
+        uk: {
+            placeholder: "Країна, місто, район, село або вулиця...",
+            feels: "Відчут / Вітер", humidity: "Вологість", pressure: "Тиск / Хмари",
+            days: ["Неділя", "Понеділок", "Вівторок", "Середа", "Четвер", "П'ятниця", "Субота"],
+            today: "Сьогодні", now: "Зараз", hourly: "Прогноз на 24 години", forecast: "Прогноз на 7 днів",
+            savedTitle: "Збережені місця", myLocation: "Ваше місцезнаходження (GPS)", detectingLoc: "Визначення місцезнаходження...",
+            gpsPrompt: "GPS вимкнено. Увімкніть GPS для точної погоди.", gpsBtnText: "Перевірити GPS",
+            codes: { 0: "Ясно", 1: "Переважно ясно", 2: "Мінлива хмарність", 3: "Хмарно", 45: "Туман", 48: "Туман", 51: "Мряка", 61: "Дощ", 71: "Сніг", 80: "Злива", 95: "Гроза" }
+        },
+        ja: {
+            placeholder: "国、都市、地区、村、通りを検索...",
+            feels: "体感 / 風", humidity: "湿度", pressure: "気圧 / 雲",
+            days: ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"],
+            today: "今日", now: "現在", hourly: "24時間予報", forecast: "7日間予報",
+            savedTitle: "保存した場所", myLocation: "現在地 (GPS)", detectingLoc: "位置情報を取得中...",
+            gpsPrompt: "GPSがオフです。正確な天気のためにGPSを有効にしてください。", gpsBtnText: "GPSを確認",
+            codes: { 0: "快晴", 1: "晴れ", 2: "一部曇り", 3: "曇り", 45: "霧", 48: "霧", 51: "霧雨", 61: "雨", 71: "雪", 80: "にわか雨", 95: "雷雨" }
+        },
+        kk: {
+            placeholder: "Ел, қала, аудан, ауыл немесе көше...",
+            feels: "Сезілу / Жел", humidity: "Ылғалдылық", pressure: "Қысым / Бұлт",
+            days: ["Жексенбі", "Дүйсенбі", "Сейсенбі", "Сәрсенбі", "Бейсенбі", "Жұма", "Сенбі"],
+            today: "Бүгін", now: "Қазір", hourly: "24 сағаттық болжам", forecast: "7 күндік болжам",
+            savedTitle: "Сақталған орындар", myLocation: "Сіздің орналасқан жеріңіз (GPS)", detectingLoc: "Орналасқан жер анықталуда...",
+            gpsPrompt: "GPS өшірулі. Нақты ауа райы үшін GPS қосыңыз.", gpsBtnText: "GPS тексеру",
+            codes: { 0: "Ашық аспан", 1: "Аздаған бұлт", 2: "Ала бұлтты", 3: "Бұлтты", 45: "Тұман", 48: "Тұман", 51: "Сібірсіген жаңбыр", 61: "Жаңбыр", 71: "Қар", 80: "Нөсер", 95: "Найзағай" }
+        },
+        tr: {
+            placeholder: "Ülke, şehir, ilçe, köy veya sokak...",
+            feels: "Hiss / Rüzgar", humidity: "Nem", pressure: "Basınç / Bulut",
+            days: ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"],
+            today: "Bugün", now: "Şimdi", hourly: "24 Saatlik Tahmin", forecast: "7 Günlük Tahmin",
+            savedTitle: "Kayıtlı Yerler", myLocation: "Konumunuz (GPS)", detectingLoc: "Konum belirleniyor...",
+            gpsPrompt: "GPS kapalı. Doğru konum için GPS'i açın.", gpsBtnText: "GPS Kontrolü",
+            codes: { 0: "Açık", 1: "Az bulutlu", 2: "Parçalı bulutlu", 3: "Kapalı", 45: "Sis", 48: "Sis", 51: "Çiseleme", 61: "Yağmur", 71: "Kar", 80: "Sağanak", 95: "Fırtına" }
+        },
+        ar: {
+            placeholder: "الدولة، المدينة، الحي، القرية أو الشارع...",
+            feels: "الإحساس / الرياح", humidity: "الرطوبة", pressure: "الضغط / الغيوم",
+            days: ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
+            today: "اليوم", now: "الآن", hourly: "توقعات 24 ساعة", forecast: "توقعات 7 أيام",
+            savedTitle: "الأماكن المحفوظة", myLocation: "موقعك (GPS)", detectingLoc: "جاري تحديد الموقع...",
+            gpsPrompt: "GPS متوقف. فعّل GPS لتحديد الموقع بدقة.", gpsBtnText: "فحص GPS",
+            codes: { 0: "سماء صافية", 1: "صافية غالباً", 2: "غائم جزئياً", 3: "غائم", 45: "ضباب", 48: "ضباب", 51: "رذاذ", 61: "مطر", 71: "ثلج", 80: "زخات مطر", 95: "عاصفة رعدية" }
+        },
+        de: {
+            placeholder: "Land, Stadt, Bezirk, Dorf oder Straße...",
+            feels: "Gefühlt / Wind", humidity: "Luftfeuchte", pressure: "Druck / Wolken",
+            days: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"],
+            today: "Heute", now: "Jetzt", hourly: "24-Stunden-Vorhersage", forecast: "7-Tage-Vorhersage",
+            savedTitle: "Gespeicherte Orte", myLocation: "Ihr Standort (GPS)", detectingLoc: "Standort wird ermittelt...",
+            gpsPrompt: "GPS ist aus. Aktivieren Sie GPS für genaue Daten.", gpsBtnText: "GPS prüfen",
+            codes: { 0: "Klar", 1: "Überwiegend klar", 2: "Teilweise bewölkt", 3: "Bedeckt", 45: "Nebel", 48: "Nebel", 51: "Nieselregen", 61: "Regen", 71: "Schnee", 80: "Schauer", 95: "Gewitter" }
+        },
+        fr: {
+            placeholder: "Pays, ville, quartier, village ou rue...",
+            feels: "Ressenti / Vent", humidity: "Humidité", pressure: "Press / Nuages",
+            days: ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"],
+            today: "Aujourd'hui", now: "Maintenant", hourly: "Prévisions 24h", forecast: "Prévisions 7 jours",
+            savedTitle: "Lieux enregistrés", myLocation: "Votre position (GPS)", detectingLoc: "Localisation en cours...",
+            gpsPrompt: "GPS désactivé. Activez le GPS pour plus de précision.", gpsBtnText: "Vérifier GPS",
+            codes: { 0: "Ciel dégagé", 1: "Plutôt clair", 2: "Partiellement nuageux", 3: "Couvert", 45: "Brouillard", 48: "Brouillard", 51: "Bruine", 61: "Pluie", 71: "Neige", 80: "Averses", 95: "Orage" }
+        },
+        es: {
+            placeholder: "País, ciudad, distrito, pueblo o calle...",
+            feels: "Sensac / Viento", humidity: "Humedad", pressure: "Presión / Nubes",
+            days: ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
+            today: "Hoy", now: "Ahora", hourly: "Pronóstico 24h", forecast: "Pronóstico 7 días",
+            savedTitle: "Lugares guardados", myLocation: "Tu ubicación (GPS)", detectingLoc: "Detectando ubicación...",
+            gpsPrompt: "GPS desactivado. Activa el GPS para mayor precisión.", gpsBtnText: "Comprobar GPS",
+            codes: { 0: "Despejado", 1: "Mayormente despejado", 2: "Parcialmente nublado", 3: "Nublado", 45: "Niebla", 48: "Niebla", 51: "Llovizna", 61: "Lluvia", 71: "Nieve", 80: "Chubascos", 95: "Tormenta" }
+        },
+        ko: {
+            placeholder: "국가, 도시, 구/군, 마을 또는 도로...",
+            feels: "체감 / 바람", humidity: "습도", pressure: "기압 / 구름",
+            days: ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"],
+            today: "오늘", now: "현재", hourly: "24시간 예보", forecast: "7일 예보",
+            savedTitle: "저장된 장소", myLocation: "내 위치 (GPS)", detectingLoc: "위치 확인 중...",
+            gpsPrompt: "GPS가 꺼져 있습니다. 정확한 날씨를 위해 GPS를 켜세요.", gpsBtnText: "GPS 확인",
+            codes: { 0: "맑음", 1: "대체로 맑음", 2: "구름 조금", 3: "흐림", 45: "안개", 48: "안개", 51: "이슬비", 61: "비", 71: "눈", 80: "소나기", 95: "뇌우" }
         }
     };
+
+    const translations = {};
+    const fallbackEn = baseTranslations.en;
+    const allLangCodes = [
+        "tg", "ru", "en", "uz", "zh", "fa-AF", "ky", "uk", "ja", "kk", "tk", "az",
+        "hy", "ka", "fa", "ps", "tr", "ar", "de", "fr", "es", "it", "pt", "ko",
+        "hi", "bn", "pl", "nl", "sv", "vi", "id", "th", "el", "cs", "hu", "ro",
+        "bg", "sr", "hr", "sk", "da", "fi", "no", "he", "ms", "sw", "af"
+    ];
+
+    allLangCodes.forEach(code => {
+        const custom = baseTranslations[code] || {};
+        translations[code] = {
+            ...fallbackEn,
+            ...custom,
+            codes: {
+                ...fallbackEn.codes,
+                ...(custom.codes || {})
+            }
+        };
+    });
 
     const localPlaces = [
         { name: "Душанбе", sub: "Тоҷикистон", lat: 38.5598, lon: 68.7870, keys: ["душанбе", "dushanbe"] },
@@ -1285,6 +1426,7 @@
     ];
 
     let currentLang = localStorage.getItem(STORAGE_LANG) || "tg";
+    if (!translations[currentLang]) currentLang = "tg";
     let preferGps = localStorage.getItem(STORAGE_USE_GPS) !== "false";
     let selectedPlan = "year";
     let currentLocation = null;
@@ -1294,6 +1436,7 @@
     let searchTimeout;
     let gpsCheckInProgress = false;
     let ipFallbackDone = false;
+    let lastReverseKey = "";
     let activationInterval = null;
 
     function selectPlan(plan) {
@@ -1570,8 +1713,35 @@
         try { localStorage.setItem(STORAGE_USE_GPS, String(preferGps)); } catch (e) {}
     }
 
-    function showGpsAlert(show) {
-        document.getElementById("gpsAlertBox").style.display = show ? "block" : "none";
+    function showGpsAlert(show, customMessage = "") {
+        const box = document.getElementById("gpsAlertBox");
+        const textEl = document.getElementById("gpsAlertText");
+        const t = translations[currentLang] || translations.tg;
+        textEl.innerText = customMessage || t.gpsPrompt;
+        box.style.display = show ? "block" : "none";
+    }
+
+    async function resolvePlaceLabel(lat, lon) {
+        const key = `${lat.toFixed(3)}_${lon.toFixed(3)}_${currentLang}`;
+        if (lastReverseKey === key && currentLocation && currentLocation.resolvedTitle) {
+            return { title: currentLocation.resolvedTitle, sub: currentLocation.resolvedSub };
+        }
+        lastReverseKey = key;
+        const langCode = currentLang.split("-")[0] || "en";
+        try {
+            const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&format=json&addressdetails=1&accept-language=${encodeURIComponent(langCode)}`);
+            if (resp.ok) {
+                const info = await resp.json();
+                const addr = info.address || {};
+                const localSpot = addr.road || addr.street || addr.village || addr.hamlet || addr.suburb || addr.neighbourhood || addr.town || addr.city || addr.county;
+                const regionPart = [addr.city || addr.town || addr.county, addr.state, addr.country].filter((v, i, a) => v && v !== localSpot && a.indexOf(v) === i).join(", ");
+                return {
+                    title: localSpot || info.name || `${lat.toFixed(4)}, ${lon.toFixed(4)}`,
+                    sub: `${regionPart ? regionPart + " • " : ""}${lat.toFixed(4)}, ${lon.toFixed(4)}`
+                };
+            }
+        } catch (e) {}
+        return null;
     }
 
     async function detectLocationByIp() {
@@ -1620,20 +1790,28 @@
 
         gpsCheckInProgress = true;
         navigator.geolocation.getCurrentPosition(
-            (pos) => {
+            async (pos) => {
                 gpsCheckInProgress = false;
-                showGpsAlert(false);
                 const lat = pos.coords.latitude;
                 const lon = pos.coords.longitude;
+                const acc = Math.round(pos.coords.accuracy || 0);
+                const t = translations[currentLang] || translations.tg;
+
+                if (acc > 250) {
+                    showGpsAlert(true, t.gpsLowAcc(acc));
+                } else {
+                    showGpsAlert(false);
+                }
+
                 const moved = !currentLocation ||
                     Math.abs(currentLocation.lat - lat) > 0.0005 ||
                     Math.abs(currentLocation.lon - lon) > 0.0005 ||
                     !currentLocation.isGps;
 
                 currentLocation = {
-                    name: (translations[currentLang] || translations.tg).myLocation,
-                    country: `${lat.toFixed(4)}, ${lon.toFixed(4)}`,
-                    lat, lon, isGps: true
+                    name: (currentLocation && currentLocation.isGps && currentLocation.resolvedTitle) ? currentLocation.resolvedTitle : t.myLocation,
+                    country: (currentLocation && currentLocation.isGps && currentLocation.resolvedSub) ? currentLocation.resolvedSub : `${lat.toFixed(4)}, ${lon.toFixed(4)}`,
+                    lat, lon, isGps: true, accuracy: acc
                 };
                 persistLastLocation(currentLocation);
                 document.getElementById("cityName").innerText = currentLocation.name;
@@ -1641,13 +1819,25 @@
                 renderSavedPlaces();
                 updateFavButton();
                 if (moved) fetchWeather();
+
+                const rev = await resolvePlaceLabel(lat, lon);
+                if (rev && currentLocation && currentLocation.isGps) {
+                    currentLocation.resolvedTitle = rev.title;
+                    currentLocation.resolvedSub = rev.sub;
+                    currentLocation.name = rev.title;
+                    currentLocation.country = rev.sub;
+                    persistLastLocation(currentLocation);
+                    document.getElementById("cityName").innerText = currentLocation.name;
+                    document.getElementById("countryName").innerText = currentLocation.country;
+                    renderSavedPlaces();
+                }
             },
             () => {
                 gpsCheckInProgress = false;
                 showGpsAlert(true);
                 if (!currentLocation) detectLocationByIp();
             },
-            { enableHighAccuracy: true, timeout: 4500, maximumAge: 0 }
+            { enableHighAccuracy: true, timeout: 6000, maximumAge: 0 }
         );
     }
 
@@ -1712,6 +1902,7 @@
 
     function changeLanguage() {
         currentLang = document.getElementById("langSelect").value;
+        if (!translations[currentLang]) currentLang = "tg";
         try { localStorage.setItem(STORAGE_LANG, currentLang); } catch (e) {}
         const t = translations[currentLang] || translations.tg;
 
@@ -1729,8 +1920,18 @@
         document.getElementById("gpsRetryBtn").innerText = t.gpsBtnText;
 
         if (currentLocation && currentLocation.isGps) {
-            currentLocation.name = t.myLocation;
-            document.getElementById("cityName").innerText = t.myLocation;
+            currentLocation.name = currentLocation.resolvedTitle || t.myLocation;
+            document.getElementById("cityName").innerText = currentLocation.name;
+            resolvePlaceLabel(currentLocation.lat, currentLocation.lon).then(rev => {
+                if (rev && currentLocation && currentLocation.isGps) {
+                    currentLocation.resolvedTitle = rev.title;
+                    currentLocation.resolvedSub = rev.sub;
+                    currentLocation.name = rev.title;
+                    currentLocation.country = rev.sub;
+                    document.getElementById("cityName").innerText = rev.title;
+                    document.getElementById("countryName").innerText = rev.sub;
+                }
+            });
         } else if (!currentLocation) {
             document.getElementById("cityName").innerText = t.detectingLoc;
         }
@@ -1764,12 +1965,12 @@
                 }
             });
 
-            const langCode = currentLang === "ru" ? "ru" : (currentLang === "en" ? "en" : "ru");
+            const langCode = currentLang.split("-")[0] || "ru";
             const requests = [
-                fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(rawQuery)}&count=8&language=${langCode}&format=json`)
+                fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(rawQuery)}&count=8&language=${encodeURIComponent(langCode)}&format=json`)
                     .then(r => r.ok ? r.json() : null)
                     .catch(() => null),
-                fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(rawQuery)}&format=json&addressdetails=1&limit=8&accept-language=${langCode}`)
+                fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(rawQuery)}&format=json&addressdetails=1&limit=8&accept-language=${encodeURIComponent(langCode)}`)
                     .then(r => r.ok ? r.json() : null)
                     .catch(() => null)
             ];
@@ -1860,16 +2061,22 @@
         const t = translations[currentLang] || translations.tg;
         const cur = data.current;
         const tempRounded = Math.round(cur.temperature_2m);
+        const windRounded = Number.isFinite(Number(cur.wind_speed_10m)) ? Math.round(Number(cur.wind_speed_10m)) : null;
+        const cloudRounded = Number.isFinite(Number(cur.cloud_cover)) ? Math.round(Number(cur.cloud_cover)) : null;
 
         document.getElementById("temperature").innerText = `${tempRounded}°C`;
-        document.getElementById("feelsLike").innerText = `${Math.round(cur.apparent_temperature)}°C`;
+        document.getElementById("feelsLike").innerText = windRounded !== null
+            ? `${Math.round(cur.apparent_temperature)}° • ${windRounded}${t.windUnit}`
+            : `${Math.round(cur.apparent_temperature)}°C`;
 
         const humVal = Number.isFinite(Number(cur.relative_humidity_2m)) ? `${Math.round(Number(cur.relative_humidity_2m))}%` : "--%";
         document.getElementById("humidity").innerText = humVal;
 
         const hpa = cur.surface_pressure || cur.pressure_msl || 1013;
         const mmHg = Math.round(hpa * 0.75006);
-        document.getElementById("pressureVal").innerText = `${mmHg} ${t.pressureUnit}`;
+        document.getElementById("pressureVal").innerText = cloudRounded !== null
+            ? `${mmHg} ${t.pressureUnit} • ☁${cloudRounded}%`
+            : `${mmHg} ${t.pressureUnit}`;
 
         document.getElementById("weatherIcon").innerHTML = getWeatherSvg(cur.weather_code, cur.is_day, "main-icon-svg");
         document.getElementById("weatherCondition").innerText = t.codes[cur.weather_code] || t.codes[2];
@@ -1954,14 +2161,14 @@
 
         const errorEl = document.getElementById("errorMsg");
         try {
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentLocation.lat}&longitude=${currentLocation.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,surface_pressure&hourly=temperature_2m,weather_code,is_day,precipitation_probability&forecast_days=7&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto`;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentLocation.lat}&longitude=${currentLocation.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,surface_pressure,wind_speed_10m,cloud_cover&hourly=temperature_2m,weather_code,is_day,precipitation_probability&forecast_days=7&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto`;
             const response = await fetch(url);
             if (!response.ok) throw new Error("Network error");
             const data = await response.json();
 
             if (data && data.current) {
                 lastWeatherData = data;
-                lastUpdatedTime = new Date().toLocaleTimeString();
+                lastUpdatedTime = data.current.time ? data.current.time.slice(11, 16) : new Date().toLocaleTimeString();
                 try {
                     localStorage.setItem(STORAGE_CACHED_WEATHER, JSON.stringify({
                         lat: currentLocation.lat, lon: currentLocation.lon, time: lastUpdatedTime, data
@@ -1973,7 +2180,7 @@
         } catch (err) {
             try {
                 const cached = JSON.parse(localStorage.getItem(STORAGE_CACHED_WEATHER) || "null");
-                if (cached && cached.data && Math.abs(cached.lat - currentLocation.lat) < 0.05 && Math.abs(cached.lon - currentLocation.lon) < 0.05) {
+                if (cached && cached.data && Math.abs(cached.lat - currentLocation.lat) < 0.01 && Math.abs(cached.lon - currentLocation.lon) < 0.01) {
                     lastWeatherData = cached.data;
                     lastUpdatedTime = cached.time || "--:--";
                     renderWeather(cached.data, true);
