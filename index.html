@@ -399,6 +399,16 @@
             gap: 12px;
             width: 100%;
         }
+        .weather-hero-layout.night-side {
+            flex-direction: row-reverse;
+        }
+        .weather-hero-layout.night-side .weather-left-block {
+            align-items: flex-end;
+            text-align: right;
+        }
+        .weather-hero-layout.night-side .weather-row {
+            justify-content: flex-end;
+        }
         .weather-left-block {
             display: flex;
             flex-direction: column;
@@ -455,7 +465,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding-right: 4px;
+            padding: 0 4px;
         }
         .main-icon-svg {
             width: 68px;
@@ -584,12 +594,12 @@
         }
         .forecast-row {
             display: grid;
-            grid-template-columns: 88px 54px 1fr 68px;
+            grid-template-columns: 84px 52px 1fr;
             align-items: center;
             font-size: 12px;
-            padding: 3px 0;
+            padding: 3.5px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            gap: 6px;
+            gap: 8px;
         }
         .forecast-row:last-child {
             border-bottom: none;
@@ -624,19 +634,26 @@
         .range-bar-wrap {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 7px;
             width: 100%;
         }
         .range-edge-temp {
-            font-size: 10.5px;
-            opacity: 0.78;
-            font-weight: 600;
+            font-size: 11.5px;
+            font-weight: 700;
             white-space: nowrap;
+            min-width: 24px;
+        }
+        .range-edge-temp.min-side {
+            opacity: 0.78;
+            text-align: right;
+        }
+        .range-edge-temp.max-side {
+            text-align: left;
         }
         .range-track {
             position: relative;
             flex: 1 1 auto;
-            height: 6px;
+            height: 7px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.14);
             overflow: hidden;
@@ -650,17 +667,6 @@
             background: linear-gradient(90deg, #38bdf8 0%, #34d399 48%, #fb923c 82%, #f43f5e 100%);
             box-shadow: 0 0 8px rgba(251, 146, 60, 0.45);
             transition: left 0.4s ease, width 0.4s ease;
-        }
-        .forecast-temps {
-            text-align: right;
-            font-weight: 700;
-            white-space: nowrap;
-            font-size: 12px;
-        }
-        .temp-min {
-            opacity: 0.7;
-            margin-left: 3px;
-            font-weight: 500;
         }
         .details-grid {
             display: grid;
@@ -1022,7 +1028,7 @@
     </div>
 
     <div class="weather-main">
-        <div class="weather-hero-layout">
+        <div class="weather-hero-layout" id="weatherHeroLayout">
             <div class="weather-left-block">
                 <div class="city-header-row">
                     <div class="city-title" id="cityName">Муайянкунии макон...</div>
@@ -2225,6 +2231,9 @@
         const activeCode = activeIdx !== null ? data.hourly.weather_code[activeIdx] : cur.weather_code;
         const activeIsDay = activeIdx !== null && data.hourly.is_day ? data.hourly.is_day[activeIdx] : cur.is_day;
 
+        const heroLayout = document.getElementById("weatherHeroLayout");
+        heroLayout.classList.toggle("night-side", activeIsDay === 0);
+
         const tempRounded = Math.round(activeTempRaw);
         const windRounded = Number.isFinite(Number(cur.wind_speed_10m)) ? Math.round(Number(cur.wind_speed_10m)) : null;
         const cloudRounded = Number.isFinite(Number(cur.cloud_cover)) ? Math.round(Number(cur.cloud_cover)) : null;
@@ -2374,13 +2383,12 @@
                         <span class="precip-inline">${probD > 0 ? `<span class="precip-prob">${probD}%</span>` : ""}</span>
                     </div>
                     <div class="range-bar-wrap">
-                        <span class="range-edge-temp">${minT}°</span>
+                        <span class="range-edge-temp min-side">${minT}°</span>
                         <div class="range-track">
                             <div class="range-fill" style="left:${leftPct}%;width:${widthPct}%;"></div>
                         </div>
-                        <span class="range-edge-temp">${maxT}°</span>
+                        <span class="range-edge-temp max-side">${maxT}°</span>
                     </div>
-                    <span class="forecast-temps">${maxT}° <span class="temp-min">${minT}°</span></span>
                 `;
                 list.appendChild(row);
             }
