@@ -573,7 +573,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
         .plan-card {
             background: #22252c;
@@ -603,7 +603,7 @@
             font-weight: 700;
         }
         .plan-price {
-            font-size: 16px;
+            font-size: 15.5px;
             font-weight: 800;
             color: #fb923c;
             margin-top: 2px;
@@ -612,6 +612,16 @@
             font-size: 10.5px;
             color: #9ca3af;
             margin-top: 2px;
+        }
+        .foreign-note {
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 11px;
+            padding: 7px 10px;
+            font-size: 11.5px;
+            color: #bae6fd;
+            margin-bottom: 10px;
+            line-height: 1.3;
         }
         .paywall-step-card {
             background: #22252c;
@@ -630,19 +640,39 @@
             color: #d1d5db;
             margin-bottom: 3px;
         }
+        .visa-section-label {
+            font-size: 11px;
+            color: #9ca3af;
+            margin-top: 8px;
+            margin-bottom: 4px;
+        }
         .account-box {
-            margin-top: 6px;
+            margin-top: 5px;
             background: #16181d;
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 10px;
-            padding: 8px 10px;
+            padding: 7px 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 8px;
         }
+        .account-box.visa-box {
+            border-style: dashed;
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+        .account-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+        .account-sublabel {
+            font-size: 11px;
+            font-weight: 700;
+            color: #e5e7eb;
+        }
         .account-number {
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
             letter-spacing: 0.4px;
         }
@@ -655,6 +685,7 @@
             font-size: 11.5px;
             font-weight: 600;
             cursor: pointer;
+            flex-shrink: 0;
         }
         .wa-btn, .tg-btn, .activate-btn {
             width: 100%;
@@ -703,6 +734,17 @@
         }
         .paywall-msg.err { color: #fca5a5; }
         .paywall-msg.ok { color: #86efac; }
+
+        .activating-box {
+            text-align: center;
+            padding: 18px 8px;
+        }
+        .activating-timer {
+            font-size: 28px;
+            font-weight: 800;
+            color: #fb923c;
+            margin: 10px 0;
+        }
     </style>
 </head>
 <body class="theme-mild">
@@ -805,40 +847,70 @@
             <button class="paywall-close" id="pwCloseBtn" onclick="closePaywall()">×</button>
         </div>
 
-        <div class="plans-grid">
-            <div class="plan-card" id="planMonthCard" onclick="selectPlan('month')">
-                <div class="plan-name" id="lblPlanMonth">1 Моҳ</div>
-                <div class="plan-price" id="pricePlanMonth">10 сомонӣ</div>
-                <div class="plan-sub" id="subPlanMonth">30 рӯз дастрасӣ</div>
+        <div id="pwFormContent">
+            <div class="plans-grid">
+                <div class="plan-card" id="planMonthCard" onclick="selectPlan('month')">
+                    <div class="plan-name" id="lblPlanMonth">1 Моҳ</div>
+                    <div class="plan-price" id="pricePlanMonth">10 сомонӣ</div>
+                    <div class="plan-sub" id="subPlanMonth">30 рӯз • Хориҷиён: $2</div>
+                </div>
+                <div class="plan-card selected" id="planYearCard" onclick="selectPlan('year')">
+                    <div class="plan-badge" id="badgePlanYear">-58% САРФА</div>
+                    <div class="plan-name" id="lblPlanYear">1 Сол</div>
+                    <div class="plan-price" id="pricePlanYear">50 сомонӣ</div>
+                    <div class="plan-sub" id="subPlanYear">365 рӯз • Хориҷиён: $7</div>
+                </div>
             </div>
-            <div class="plan-card selected" id="planYearCard" onclick="selectPlan('year')">
-                <div class="plan-badge" id="badgePlanYear">-58% САРФА</div>
-                <div class="plan-name" id="lblPlanYear">1 Сол</div>
-                <div class="plan-price" id="pricePlanYear">50 сомонӣ</div>
-                <div class="plan-sub" id="subPlanYear">365 рӯз (120с ба ҷои 50с)</div>
+
+            <div class="foreign-note" id="foreignNoteBox">
+                🌍 <b>Барои хориҷиён:</b> 1 моҳ = <b>$2</b>, 1 сол = <b>$7</b>. Маблағро ба корти Visa гузаронед ва чекро фиристед.
             </div>
+
+            <div class="paywall-step-card">
+                <div class="paywall-step-title" id="pwStep1Title">1. Маблағро гузаронед:</div>
+                <div class="paywall-meta-line" id="pwBanksLine">Бонкҳо: Душанбе Сити, Алиф, Эсхата</div>
+                <div class="paywall-meta-line" id="pwHolderLine">Ба номи: Sirojiddin Naqimov</div>
+                <div class="account-box">
+                    <span class="account-number" id="pwAccountNum">100000580</span>
+                    <button class="copy-btn" id="pwCopyBtn" onclick="copyTextValue(PAYMENT_INFO.account, this)">Нусха</button>
+                </div>
+
+                <div class="visa-section-label" id="pwVisaNote">Кортҳои Visa (барои хориҷиён / байналмилалӣ):</div>
+
+                <div class="account-box visa-box">
+                    <div class="account-info">
+                        <span class="account-sublabel" id="pwVisaTjsLabel">Visa (сомонӣ / TJS):</span>
+                        <span class="account-number" id="pwVisaTjsNum">4439200020243860</span>
+                    </div>
+                    <button class="copy-btn" id="pwCopyVisaTjsBtn" onclick="copyTextValue(PAYMENT_INFO.visaTjs, this)">Нусха</button>
+                </div>
+
+                <div class="account-box visa-box">
+                    <div class="account-info">
+                        <span class="account-sublabel" id="pwVisaUsdLabel">Visa ($ доллар / USD):</span>
+                        <span class="account-number" id="pwVisaUsdNum">4439200025900944</span>
+                    </div>
+                    <button class="copy-btn" id="pwCopyVisaUsdBtn" onclick="copyTextValue(PAYMENT_INFO.visaUsd, this)">Нусха</button>
+                </div>
+            </div>
+
+            <div class="paywall-step-card">
+                <div class="paywall-step-title" id="pwStep2Title">2. Чекро равон кунед:</div>
+                <button class="wa-btn" id="pwWaBtn" onclick="sendReceipt('whatsapp')">Фиристодан ба WhatsApp</button>
+                <button class="tg-btn" id="pwTgBtn" onclick="sendReceipt('telegram')">Фиристодан ба Telegram</button>
+            </div>
+
+            <label class="code-label" id="pwCodeLabel" for="activationCodeInput">Рамзи фаъолсозиро ворид кунед:</label>
+            <input type="text" class="code-input" id="activationCodeInput" maxlength="20" placeholder="МАСАЛАН: K8M3P9X2">
+            <button class="activate-btn" id="pwActivateBtn" onclick="activateSubscription()">Фаъол кардан</button>
+            <div class="paywall-msg" id="paywallMsg"></div>
         </div>
 
-        <div class="paywall-step-card">
-            <div class="paywall-step-title" id="pwStep1Title">1. Маблағро гузаронед:</div>
-            <div class="paywall-meta-line" id="pwBanksLine">Бонкҳо: Душанбе Сити, Алиф, Эсхата</div>
-            <div class="paywall-meta-line" id="pwHolderLine">Ба номи: Sirojiddin Naqimov</div>
-            <div class="account-box">
-                <span class="account-number" id="pwAccountNum">100000580</span>
-                <button class="copy-btn" id="pwCopyBtn" onclick="copyTextValue(PAYMENT_INFO.account, this)">Нусха</button>
-            </div>
+        <div id="pwActivatingContent" class="activating-box" style="display:none;">
+            <div style="font-size:15px;font-weight:700;" id="activatingHeading">Дар ҳоли фаъолсозии обуна...</div>
+            <div class="activating-timer" id="activatingCountdown">5с</div>
+            <div style="font-size:12px;color:#d1d5db;" id="activatingSub">Лутфан 5 сония интизор шавед...</div>
         </div>
-
-        <div class="paywall-step-card">
-            <div class="paywall-step-title" id="pwStep2Title">2. Чекро равон кунед:</div>
-            <button class="wa-btn" id="pwWaBtn" onclick="sendReceipt('whatsapp')">Фиристодан ба WhatsApp</button>
-            <button class="tg-btn" id="pwTgBtn" onclick="sendReceipt('telegram')">Фиристодан ба Telegram</button>
-        </div>
-
-        <label class="code-label" id="pwCodeLabel" for="activationCodeInput">Рамзи фаъолсозиро ворид кунед:</label>
-        <input type="text" class="code-input" id="activationCodeInput" maxlength="20" placeholder="МАСАЛАН: K8M3P9X2">
-        <button class="activate-btn" id="pwActivateBtn" onclick="activateSubscription()">Фаъол кардан</button>
-        <div class="paywall-msg" id="paywallMsg"></div>
     </div>
 </div>
 
@@ -846,10 +918,11 @@
     const FREE_TRIAL_DAYS = 7;
     const CLOCK_DRIFT_TOLERANCE_MS = 60000;
     const AUTO_REFRESH_MS = 6000; // 6 сония
+    const ACTIVATION_DELAY_SECONDS = 5; // 5 сония барои фаъол шудан пас аз ворид кардани рамз
 
     // 100 рамзи моҳона (30 рӯз) + 100 рамзи солона (365 рӯз)
     const LOCAL_CODES = {
-        // 100 рамзи моҳона (30 рӯз — 10 сомонӣ)
+        // 100 рамзи моҳона (30 рӯз — 10 сомонӣ / $2)
         "K8M3P9X2": 30, "Q4W7L2N8": 30, "Z9B4T6Y1": 30, "H3J8V5R2": 30, "F7D2C9S4": 30,
         "M6N1K8W3": 30, "P2X9L5Q7": 30, "Y8T4B2Z6": 30, "R5V3J9H1": 30, "S2C7D4F8": 30,
         "W9K3N6M2": 30, "Q5L8X1P4": 30, "Z3Y7B9T2": 30, "H6R2V4J8": 30, "F1S9D5C7": 30,
@@ -871,7 +944,7 @@
         "W1K7N4M9": 30, "Q8L2X6P3": 30, "Z5Y9B2T7": 30, "H7V4R1J5": 30, "F2C6D8S3": 30,
         "N3M9K6W8": 30, "X6P1L4Q2": 30, "B8T2Z7Y5": 30, "J2R9H4V6": 30, "C7S3D1F8": 30,
 
-        // 100 рамзи солона (365 рӯз — 50 сомонӣ)
+        // 100 рамзи солона (365 рӯз — 50 сомонӣ / $7)
         "A7G4M2P9": 365, "E3K8R5T1": 365, "U9D2W6Y4": 365, "G5H1N7X3": 365, "B8F4L2Q6": 365,
         "J2S9V5Z8": 365, "C6M3P1R7": 365, "K9T4W8Y2": 365, "D1H7N5X9": 365, "F4G2L6Q3": 365,
         "L8S5V1Z4": 365, "P2M9R6T3": 365, "T7W4Y1B8": 365, "V3H8N6X2": 365, "X9G5L3Q1": 365,
@@ -898,6 +971,8 @@
         banks: "Душанбе Сити, Алиф, Эсхата",
         holder: "Sirojiddin Naqimov",
         account: "100000580",
+        visaTjs: "4439200020243860",
+        visaUsd: "4439200025900944",
         whatsappPhone: "992100000580",
         telegramUsername: "Sirojiddin_Naqimov"
     };
@@ -948,13 +1023,17 @@
             pwTitle: "Интихоби обуна",
             lblPlanMonth: "1 Моҳ",
             pricePlanMonth: "10 сомонӣ",
-            subPlanMonth: "30 рӯз дастрасӣ",
+            subPlanMonth: "30 рӯз • Хориҷиён: $2",
             lblPlanYear: "1 Сол",
             pricePlanYear: "50 сомонӣ",
-            subPlanYear: "365 рӯз (120с ба ҷои 50с)",
+            subPlanYear: "365 рӯз • Хориҷиён: $7",
+            foreignNote: "🌍 <b>Барои хориҷиён:</b> 1 моҳ = <b>$2</b>, 1 сол = <b>$7</b>. Маблағро ба корти Visa гузаронед ва чекро фиристед.",
             pwStep1: "1. Маблағро гузаронед:",
             pwBanks: `Бонкҳо: ${PAYMENT_INFO.banks}`,
             pwHolder: `Ба номи: ${PAYMENT_INFO.holder}`,
+            pwVisaNote: "Кортҳои Visa (барои хориҷиён / байналмилалӣ):",
+            pwVisaTjsLabel: "Visa (сомонӣ / TJS):",
+            pwVisaUsdLabel: "Visa ($ доллар / USD):",
             pwCopy: "Нусха",
             pwCopied: "Нусха шуд!",
             pwStep2: "2. Чекро равон кунед:",
@@ -965,6 +1044,8 @@
             pwEnterCode: "Рамзро ворид кунед.",
             pwInvalidCode: "Рамз нодуруст аст.",
             pwUsedCode: "Ин рамз аллакай истифода шудааст.",
+            pwActivatingTitle: "Дар ҳоли фаъолсозии обуна...",
+            pwActivatingSub: "Лутфан 5 сония интизор шавед...",
             pwActivatedOk: (days) => `Обуна барои ${days} рӯз фаъол шуд!`,
             tipRain: "Имрӯз эҳтимоли борон ҳаст — чатр гиред.",
             tipSnow: "Барф меборад — либоси гарм ва эҳтиёт дар роҳ.",
@@ -1012,13 +1093,17 @@
             pwTitle: "Выбор подписки",
             lblPlanMonth: "1 Месяц",
             pricePlanMonth: "10 сомони",
-            subPlanMonth: "30 дней доступа",
+            subPlanMonth: "30 дней • Иностранцам: $2",
             lblPlanYear: "1 Год",
             pricePlanYear: "50 сомони",
-            subPlanYear: "365 дней (120с вместо 50с)",
+            subPlanYear: "365 дней • Иностранцам: $7",
+            foreignNote: "🌍 <b>Для иностранцев:</b> 1 месяц = <b>$2</b>, 1 год = <b>$7</b>. Переведите на карту Visa и отправьте чек.",
             pwStep1: "1. Переведите сумму:",
             pwBanks: `Банки: ${PAYMENT_INFO.banks}`,
             pwHolder: `Получатель: ${PAYMENT_INFO.holder}`,
+            pwVisaNote: "Карты Visa (для иностранцев / международных переводов):",
+            pwVisaTjsLabel: "Visa (сомони / TJS):",
+            pwVisaUsdLabel: "Visa ($ доллар / USD):",
             pwCopy: "Копировать",
             pwCopied: "Скопировано!",
             pwStep2: "2. Отправьте чек:",
@@ -1029,6 +1114,8 @@
             pwEnterCode: "Введите код.",
             pwInvalidCode: "Неверный код.",
             pwUsedCode: "Код уже использован.",
+            pwActivatingTitle: "Активация подписки...",
+            pwActivatingSub: "Подождите 5 секунд...",
             pwActivatedOk: (days) => `Подписка активирована на ${days} дн.!`,
             tipRain: "Возможен дождь — возьмите зонт.",
             tipSnow: "Ожидается снег — одевайтесь теплее.",
@@ -1076,13 +1163,17 @@
             pwTitle: "Choose Subscription",
             lblPlanMonth: "1 Month",
             pricePlanMonth: "10 TJS",
-            subPlanMonth: "30 days access",
+            subPlanMonth: "30 days • International: $2",
             lblPlanYear: "1 Year",
             pricePlanYear: "50 TJS",
-            subPlanYear: "365 days (save 70 TJS)",
+            subPlanYear: "365 days • International: $7",
+            foreignNote: "🌍 <b>International users:</b> 1 month = <b>$2</b>, 1 year = <b>$7</b>. Transfer via Visa card and send receipt.",
             pwStep1: "1. Transfer payment:",
             pwBanks: `Banks: ${PAYMENT_INFO.banks}`,
             pwHolder: `Recipient: ${PAYMENT_INFO.holder}`,
+            pwVisaNote: "Visa cards (international / foreign users):",
+            pwVisaTjsLabel: "Visa (TJS somoni):",
+            pwVisaUsdLabel: "Visa ($ USD dollar):",
             pwCopy: "Copy",
             pwCopied: "Copied!",
             pwStep2: "2. Send receipt:",
@@ -1093,6 +1184,8 @@
             pwEnterCode: "Enter a code.",
             pwInvalidCode: "Invalid code.",
             pwUsedCode: "Code already used.",
+            pwActivatingTitle: "Activating subscription...",
+            pwActivatingSub: "Please wait 5 seconds...",
             pwActivatedOk: (days) => `Activated for ${days} days!`,
             tipRain: "Rain expected today — bring an umbrella.",
             tipSnow: "Snow expected — dress warmly and drive safely.",
@@ -1130,6 +1223,7 @@
     let lastUpdatedTime = null;
     let searchTimeout;
     let gpsCheckInProgress = false;
+    let activationInterval = null;
 
     function selectPlan(plan) {
         selectedPlan = plan;
@@ -1236,11 +1330,19 @@
         document.getElementById("lblPlanYear").innerText = t.lblPlanYear;
         document.getElementById("pricePlanYear").innerText = t.pricePlanYear;
         document.getElementById("subPlanYear").innerText = t.subPlanYear;
+        document.getElementById("foreignNoteBox").innerHTML = t.foreignNote;
         document.getElementById("pwStep1Title").innerText = t.pwStep1;
         document.getElementById("pwBanksLine").innerText = t.pwBanks;
         document.getElementById("pwHolderLine").innerText = t.pwHolder;
         document.getElementById("pwAccountNum").innerText = PAYMENT_INFO.account;
         document.getElementById("pwCopyBtn").innerText = t.pwCopy;
+        document.getElementById("pwVisaNote").innerText = t.pwVisaNote;
+        document.getElementById("pwVisaTjsLabel").innerText = t.pwVisaTjsLabel;
+        document.getElementById("pwVisaTjsNum").innerText = PAYMENT_INFO.visaTjs;
+        document.getElementById("pwCopyVisaTjsBtn").innerText = t.pwCopy;
+        document.getElementById("pwVisaUsdLabel").innerText = t.pwVisaUsdLabel;
+        document.getElementById("pwVisaUsdNum").innerText = PAYMENT_INFO.visaUsd;
+        document.getElementById("pwCopyVisaUsdBtn").innerText = t.pwCopy;
         document.getElementById("pwStep2Title").innerText = t.pwStep2;
         document.getElementById("pwWaBtn").innerText = t.pwWa;
         document.getElementById("pwTgBtn").innerText = t.pwTg;
@@ -1251,6 +1353,8 @@
 
         const state = getSubscriptionState();
         document.getElementById("pwCloseBtn").style.display = (!forceLock && state.allowed) ? "inline-block" : "none";
+        document.getElementById("pwFormContent").style.display = "block";
+        document.getElementById("pwActivatingContent").style.display = "none";
         document.getElementById("paywallBackdrop").classList.add("open");
     }
 
@@ -1280,7 +1384,7 @@
     }
 
     function sendReceipt(channel) {
-        const planText = selectedPlan === "year" ? "1 сол (50 сомонӣ)" : "1 моҳ (10 сомонӣ)";
+        const planText = selectedPlan === "year" ? "1 сол (50 сомонӣ / $7)" : "1 моҳ (10 сомонӣ / $2)";
         const msg = encodeURIComponent(`Салом! Ман барои обунаи ${planText} маблағ гузаронидам. Лутфан рамз диҳед.`);
         if (channel === "whatsapp") {
             window.open(`https://wa.me/${PAYMENT_INFO.whatsappPhone}?text=${msg}`, "_blank", "noopener,noreferrer");
@@ -1311,23 +1415,44 @@
             return;
         }
 
-        markCodeAsUsed(code);
-        try {
-            localStorage.removeItem(STORAGE_CLOCK_TAMPERED);
-            const now = Date.now();
-            localStorage.setItem(STORAGE_SUB_EXPIRY, String(now + days * 24 * 60 * 60 * 1000));
-            localStorage.setItem(STORAGE_MAX_SEEN_TIME, String(now));
-        } catch (e) {}
+        msgEl.innerText = "";
+        document.getElementById("pwFormContent").style.display = "none";
+        document.getElementById("pwActivatingContent").style.display = "block";
+        document.getElementById("activatingHeading").innerText = t.pwActivatingTitle;
+        document.getElementById("activatingSub").innerText = t.pwActivatingSub;
 
-        document.getElementById("activationCodeInput").value = "";
-        msgEl.className = "paywall-msg ok";
-        msgEl.innerText = t.pwActivatedOk(days);
-        updateSubscriptionUI();
+        let remaining = ACTIVATION_DELAY_SECONDS;
+        document.getElementById("activatingCountdown").innerText = `${remaining}с`;
 
-        setTimeout(() => {
-            closePaywall();
-            fetchWeather();
-        }, 700);
+        if (activationInterval) clearInterval(activationInterval);
+        activationInterval = setInterval(() => {
+            remaining -= 1;
+            document.getElementById("activatingCountdown").innerText = `${Math.max(0, remaining)}с`;
+
+            if (remaining <= 0) {
+                clearInterval(activationInterval);
+                markCodeAsUsed(code);
+                try {
+                    localStorage.removeItem(STORAGE_CLOCK_TAMPERED);
+                    const now = Date.now();
+                    localStorage.setItem(STORAGE_SUB_EXPIRY, String(now + days * 24 * 60 * 60 * 1000));
+                    localStorage.setItem(STORAGE_MAX_SEEN_TIME, String(now));
+                } catch (e) {}
+
+                document.getElementById("activationCodeInput").value = "";
+                document.getElementById("pwFormContent").style.display = "block";
+                document.getElementById("pwActivatingContent").style.display = "none";
+                const okMsg = document.getElementById("paywallMsg");
+                okMsg.className = "paywall-msg ok";
+                okMsg.innerText = t.pwActivatedOk(days);
+                updateSubscriptionUI();
+
+                setTimeout(() => {
+                    closePaywall();
+                    fetchWeather();
+                }, 700);
+            }
+        }, 1000);
     }
 
     function getWeatherSvg(code, isDay = 1, className = "forecast-icon-svg") {
