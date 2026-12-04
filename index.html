@@ -49,7 +49,7 @@
             top: -46px;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(11, 17, 32, 0.88);
+            background: rgba(11, 17, 32, 0.9);
             border: 1px solid rgba(255, 255, 255, 0.25);
             color: #fff;
             padding: 6px 14px;
@@ -73,9 +73,7 @@
             background: rgba(255, 255, 255, 0.14);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            border: none;
-            border-radius: 0;
-            padding: 8px 12px 8px;
+            padding: 8px 12px;
             width: 100%;
             height: 100dvh;
             max-height: 100dvh;
@@ -85,8 +83,6 @@
             gap: 5px;
             overflow-y: auto;
             overscroll-behavior-y: contain;
-            box-shadow: none;
-            transition: transform 0.2s ease;
         }
         .top-bar {
             display: flex;
@@ -96,7 +92,7 @@
             flex-shrink: 0;
         }
         select {
-            background: rgba(0, 0, 0, 0.32);
+            background: rgba(0, 0, 0, 0.35);
             color: #fff;
             border: 1px solid rgba(255, 255, 255, 0.3);
             padding: 5px 10px;
@@ -122,10 +118,6 @@
             border-radius: 10px;
             font-size: 13px;
             cursor: pointer;
-            transition: 0.2s;
-        }
-        .gps-btn:hover {
-            background: rgba(255, 255, 255, 0.35);
         }
         .live-badge {
             display: flex;
@@ -173,8 +165,8 @@
             color: #fca5a5;
         }
         .sub-open-btn {
-            background: rgba(255, 159, 28, 0.28);
-            border: 1px solid rgba(255, 159, 28, 0.7);
+            background: rgba(249, 115, 22, 0.35);
+            border: 1px solid rgba(251, 146, 60, 0.8);
             color: #fff;
             padding: 3px 9px;
             border-radius: 8px;
@@ -182,9 +174,6 @@
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
-        }
-        .sub-open-btn:hover {
-            background: rgba(255, 159, 28, 0.45);
         }
         .gps-alert-box {
             display: none;
@@ -196,12 +185,8 @@
             line-height: 1.25;
             flex-shrink: 0;
         }
-        .gps-alert-actions {
-            display: flex;
-            gap: 6px;
-            margin-top: 4px;
-        }
         .gps-retry-btn {
+            margin-top: 4px;
             background: #00c6ff;
             color: #fff;
             border: none;
@@ -210,9 +195,6 @@
             font-size: 10.5px;
             font-weight: bold;
             cursor: pointer;
-        }
-        .gps-retry-btn:hover {
-            background: #0072ff;
         }
         .search-box {
             position: relative;
@@ -241,10 +223,6 @@
             font-weight: bold;
             font-size: 13.5px;
             cursor: pointer;
-            transition: 0.2s;
-        }
-        .search-btn:hover {
-            background: #0072ff;
         }
         .suggestions {
             position: absolute;
@@ -285,13 +263,10 @@
         .saved-section {
             display: flex;
             flex-direction: column;
-            gap: 1.5px;
+            gap: 2px;
             flex-shrink: 0;
         }
         .saved-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
             font-size: 11.5px;
             font-weight: 600;
             opacity: 0.92;
@@ -311,10 +286,6 @@
             border-radius: 8px;
             font-size: 10.5px;
             cursor: pointer;
-            transition: 0.2s;
-        }
-        .saved-chip:hover {
-            background: rgba(255, 255, 255, 0.3);
         }
         .saved-chip.active {
             background: rgba(0, 198, 255, 0.35);
@@ -324,32 +295,22 @@
         .remove-saved {
             font-size: 11.5px;
             opacity: 0.75;
-            padding: 0 1px;
             cursor: pointer;
-        }
-        .remove-saved:hover {
-            opacity: 1;
-            color: #ff9e9e;
         }
         .empty-saved {
             font-size: 10.5px;
             opacity: 0.82;
-            line-height: 1.2;
         }
         .weather-main {
             text-align: center;
-            padding: 0 0 2px;
-            margin-top: 0;
             flex-shrink: 0;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;
             align-items: center;
         }
         .city-header-row {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
             gap: 7px;
         }
         .city-title {
@@ -362,57 +323,58 @@
             border: 1px solid rgba(255, 255, 255, 0.3);
             color: #ffd54f;
             font-size: 13px;
-            line-height: 1;
             padding: 2px 6px;
             border-radius: 7px;
             cursor: pointer;
-            transition: 0.2s;
-        }
-        .fav-btn:hover {
-            background: rgba(255, 255, 255, 0.28);
-            transform: scale(1.05);
         }
         .country-subtitle {
             font-size: 10.5px;
             opacity: 0.85;
             margin-top: 1px;
-            margin-bottom: 2px;
-            line-height: 1.1;
         }
         .weather-row {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            margin: 0;
+            margin: 1px 0;
         }
         .main-icon-svg {
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
             flex-shrink: 0;
-            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
         }
         .temp {
-            font-size: 38px;
+            font-size: 36px;
             font-weight: bold;
             line-height: 1;
         }
         .condition {
-            font-size: 13px;
-            margin-top: 1px;
+            font-size: 12.5px;
             opacity: 0.96;
-            line-height: 1.1;
+        }
+        .smart-tip {
+            margin-top: 3px;
+            background: rgba(0, 0, 0, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 9px;
+            padding: 3px 9px;
+            font-size: 11px;
+            color: #e0f2fe;
+            max-width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .hourly-section {
             background: rgba(0, 0, 0, 0.22);
             border-radius: 14px;
-            padding: 6px 10px 6px;
+            padding: 6px 10px;
             flex-shrink: 0;
         }
         .hourly-title {
             font-size: 12px;
             font-weight: bold;
-            opacity: 0.95;
             margin-bottom: 4px;
         }
         .hourly-scroll {
@@ -420,23 +382,14 @@
             gap: 6px;
             overflow-x: auto;
             padding-bottom: 1px;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
-        }
-        .hourly-scroll::-webkit-scrollbar {
-            height: 2px;
-        }
-        .hourly-scroll::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 10px;
         }
         .hourly-item {
             flex: 0 0 auto;
-            min-width: 58px;
+            min-width: 56px;
             background: rgba(255, 255, 255, 0.12);
             border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 11px;
-            padding: 5px 5px;
+            padding: 4px 5px;
             text-align: center;
             display: flex;
             flex-direction: column;
@@ -449,15 +402,14 @@
         }
         .hourly-time {
             font-size: 10.5px;
-            opacity: 0.95;
             font-weight: 600;
         }
         .hourly-icon-svg {
-            width: 20px;
-            height: 20px;
+            width: 19px;
+            height: 19px;
         }
         .hourly-temp {
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: bold;
         }
         .hourly-precip {
@@ -467,13 +419,10 @@
             min-height: 10px;
             white-space: nowrap;
         }
-        .hourly-precip.snow-tag {
-            color: #e0f2fe;
-        }
         .forecast-section {
             background: rgba(0, 0, 0, 0.22);
             border-radius: 14px;
-            padding: 7px 10px;
+            padding: 6px 10px;
             flex: 1 1 auto;
             min-height: 0;
             display: flex;
@@ -483,8 +432,7 @@
         .forecast-title {
             font-size: 12px;
             font-weight: bold;
-            opacity: 0.95;
-            margin-bottom: 3px;
+            margin-bottom: 2px;
             flex-shrink: 0;
         }
         .forecast-list {
@@ -492,14 +440,13 @@
             flex-direction: column;
             justify-content: space-between;
             flex: 1 1 auto;
-            gap: 0;
         }
         .forecast-row {
             display: grid;
-            grid-template-columns: 98px 1fr 74px;
+            grid-template-columns: 96px 1fr 72px;
             align-items: center;
-            font-size: 12.5px;
-            padding: 3.5px 0;
+            font-size: 12px;
+            padding: 2.5px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             gap: 4px;
         }
@@ -508,37 +455,25 @@
         }
         .forecast-day {
             font-weight: 600;
-            font-size: 12.5px;
             white-space: nowrap;
-            text-align: left;
         }
         .forecast-center-group {
             display: grid;
-            grid-template-columns: 22px auto;
+            grid-template-columns: 20px auto;
             align-items: center;
             justify-content: center;
             gap: 5px;
-            min-width: 0;
-        }
-        .forecast-icon-slot {
-            width: 22px;
-            height: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
         }
         .forecast-icon-svg {
-            width: 18px;
-            height: 18px;
+            width: 17px;
+            height: 17px;
             display: block;
-            flex-shrink: 0;
         }
         .precip-inline {
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            font-size: 11px;
+            font-size: 10.5px;
             white-space: nowrap;
         }
         .precip-prob {
@@ -555,33 +490,32 @@
         .forecast-temps {
             text-align: right;
             font-weight: 700;
-            font-size: 12.5px;
             white-space: nowrap;
         }
         .temp-min {
             opacity: 0.7;
-            margin-left: 5px;
+            margin-left: 4px;
             font-weight: 500;
         }
         .details-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 7px;
+            gap: 6px;
             flex-shrink: 0;
         }
         .detail-card {
             background: rgba(0, 0, 0, 0.24);
-            padding: 5.5px 6px;
+            padding: 5px 6px;
             border-radius: 11px;
             text-align: center;
         }
         .detail-label {
-            font-size: 10.5px;
+            font-size: 10px;
             opacity: 0.8;
-            margin-bottom: 1.5px;
+            margin-bottom: 1px;
         }
         .detail-value {
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: bold;
         }
         .footer-info {
@@ -590,31 +524,20 @@
             align-items: center;
             font-size: 11px;
             opacity: 0.88;
-            padding: 1px 2px 0;
-            gap: 8px;
+            padding: 0 2px;
             flex-shrink: 0;
-        }
-        .footer-left {
-            text-align: left;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-        .footer-right {
-            text-align: right;
-            margin-left: auto;
-            white-space: nowrap;
         }
         .error-msg {
             color: #ffb4b4;
             font-size: 10.5px;
             text-align: center;
-            line-height: 1.1;
         }
 
+        /* Paywall Modal */
         .paywall-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(4, 8, 18, 0.78);
+            background: rgba(4, 8, 18, 0.82);
             backdrop-filter: blur(8px);
             display: none;
             justify-content: center;
@@ -631,7 +554,7 @@
             background: #181a1f;
             border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 22px;
-            padding: 18px 16px;
+            padding: 16px;
             color: #f3f4f6;
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
             max-height: 92vh;
@@ -641,129 +564,130 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .paywall-title {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
-            color: #fff;
         }
         .paywall-close {
             background: transparent;
             border: none;
             color: #9ca3af;
             font-size: 22px;
-            line-height: 1;
             cursor: pointer;
-            padding: 2px 6px;
         }
-        .paywall-close:hover {
+        .plans-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .plan-card {
+            background: #22252c;
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.18s;
+        }
+        .plan-card.selected {
+            border-color: #f97316;
+            background: rgba(234, 88, 12, 0.16);
+        }
+        .plan-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            background: #ea580c;
             color: #fff;
+            padding: 1.5px 7px;
+            border-radius: 999px;
+            margin-bottom: 4px;
+        }
+        .plan-name {
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .plan-price {
+            font-size: 16px;
+            font-weight: 800;
+            color: #fb923c;
+            margin-top: 2px;
+        }
+        .plan-sub {
+            font-size: 10.5px;
+            color: #9ca3af;
+            margin-top: 2px;
         }
         .paywall-step-card {
             background: #22252c;
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 14px;
-            padding: 12px 13px;
-            margin-bottom: 12px;
+            padding: 11px 12px;
+            margin-bottom: 10px;
         }
         .paywall-step-title {
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
-            color: #fff;
-            margin-bottom: 8px;
-        }
-        .paywall-meta-line {
-            font-size: 12.5px;
-            color: #d1d5db;
-            margin-bottom: 4px;
-        }
-        .visa-section-label {
-            font-size: 11.5px;
-            color: #9ca3af;
-            margin-top: 10px;
             margin-bottom: 6px;
         }
+        .paywall-meta-line {
+            font-size: 12px;
+            color: #d1d5db;
+            margin-bottom: 3px;
+        }
         .account-box {
-            margin-top: 7px;
+            margin-top: 6px;
             background: #16181d;
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 10px;
-            padding: 9px 11px;
+            padding: 8px 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 8px;
         }
-        .account-box.visa-box {
-            border-style: dashed;
-            border-color: rgba(255, 255, 255, 0.22);
-        }
-        .account-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-        .account-sublabel {
-            font-size: 12px;
-            font-weight: 700;
-            color: #e5e7eb;
-        }
         .account-number {
-            font-size: 14.5px;
+            font-size: 14px;
             font-weight: 700;
-            color: #fff;
             letter-spacing: 0.4px;
         }
         .copy-btn {
             background: #323640;
             border: 1px solid rgba(255, 255, 255, 0.15);
             color: #fff;
-            padding: 5px 11px;
+            padding: 4px 10px;
             border-radius: 8px;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
             cursor: pointer;
-            flex-shrink: 0;
         }
-        .copy-btn:hover {
-            background: #3f4451;
+        .wa-btn, .tg-btn, .activate-btn {
+            width: 100%;
+            color: #fff;
+            border: none;
+            border-radius: 11px;
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
         }
         .wa-btn {
-            width: 100%;
             background: #16a34a;
-            color: #fff;
-            border: none;
-            border-radius: 11px;
-            padding: 11px 12px;
-            font-size: 13.5px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-bottom: 8px;
-            transition: 0.2s;
-        }
-        .wa-btn:hover {
-            background: #15803d;
+            margin-bottom: 7px;
         }
         .tg-btn {
-            width: 100%;
             background: #0284c7;
-            color: #fff;
-            border: none;
-            border-radius: 11px;
-            padding: 11px 12px;
-            font-size: 13.5px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s;
         }
-        .tg-btn:hover {
-            background: #0369a1;
+        .activate-btn {
+            background: #ea580c;
         }
         .code-label {
-            font-size: 12.5px;
+            font-size: 12px;
             color: #d1d5db;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
             display: block;
         }
         .code-input {
@@ -772,53 +696,21 @@
             border: 1px solid rgba(255, 255, 255, 0.16);
             color: #fff;
             border-radius: 11px;
-            padding: 10px 12px;
-            font-size: 15px;
+            padding: 9px 12px;
+            font-size: 14.5px;
             letter-spacing: 1px;
-            margin-bottom: 10px;
+            margin-bottom: 9px;
             outline: none;
             text-transform: uppercase;
         }
-        .code-input:focus {
-            border-color: #f97316;
-        }
-        .activate-btn {
-            width: 100%;
-            background: #ea580c;
-            color: #fff;
-            border: none;
-            border-radius: 11px;
-            padding: 11px 14px;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .activate-btn:hover {
-            background: #c2410c;
-        }
         .paywall-msg {
             font-size: 12px;
-            margin-top: 8px;
+            margin-top: 7px;
             min-height: 16px;
             text-align: center;
         }
-        .paywall-msg.err {
-            color: #fca5a5;
-        }
-        .paywall-msg.ok {
-            color: #86efac;
-        }
-        .activating-box {
-            text-align: center;
-            padding: 16px 8px;
-        }
-        .activating-timer {
-            font-size: 26px;
-            font-weight: 800;
-            color: #fb923c;
-            margin: 8px 0;
-        }
+        .paywall-msg.err { color: #fca5a5; }
+        .paywall-msg.ok { color: #86efac; }
     </style>
 </head>
 <body class="theme-mild">
@@ -833,18 +725,12 @@
         <select id="langSelect" onchange="changeLanguage()">
             <option value="tg">🇹🇯 Тоҷикӣ</option>
             <option value="ru">🇷🇺 Русский</option>
-            <option value="uz">🇺🇿 O'zbekcha</option>
-            <option value="fa_af">🇦🇫 دری (افغانستان)</option>
-            <option value="fa_ir">🇮🇷 فارسی (ایران)</option>
             <option value="en">🇬🇧 English</option>
-            <option value="zh">🇨🇳 中文</option>
-            <option value="ky">🇰🇬 Кыргызча</option>
-            <option value="kk">🇰🇿 Қазақша</option>
         </select>
 
         <div class="top-actions">
             <button class="gps-btn" onclick="requestGpsNow(true)" id="gpsBtn" title="GPS">📍</button>
-            <div class="live-badge" onclick="liveCycle()" title="Навсозии дастӣ / фаврӣ">
+            <div class="live-badge" onclick="liveCycle()" title="Навсозӣ">
                 <div class="dot"></div>
                 <span id="liveText">LIVE</span>
             </div>
@@ -853,29 +739,25 @@
 
     <div class="status-strip">
         <span class="status-pill" id="trialStatusText">7 рӯзи ройгон фаъол аст</span>
-        <button class="sub-open-btn" id="subOpenBtn" onclick="openPaywall(false)">365 рӯз • 10 сомонӣ</button>
+        <button class="sub-open-btn" id="subOpenBtn" onclick="openPaywall(false)">10с / моҳ • 50с / сол</button>
     </div>
 
     <div class="gps-alert-box" id="gpsAlertBox">
-        <div id="gpsAlertText">GPS-и телефон хомӯш ё баста аст. Барои муайянкунии дақиқи макон GPS-ро фаъол кунед.</div>
-        <div class="gps-alert-actions">
-            <button class="gps-retry-btn" id="gpsRetryBtn" onclick="requestGpsNow(true)">Фаъол кардани GPS</button>
-        </div>
+        <div id="gpsAlertText">GPS хомӯш ё баста аст. Барои макони дақиқ GPS-ро фаъол кунед.</div>
+        <button class="gps-retry-btn" id="gpsRetryBtn" onclick="requestGpsNow(true)">Санҷиши GPS</button>
     </div>
 
     <div class="search-box">
         <div class="search-input-group">
-            <input type="text" id="cityInput" placeholder="Шаҳр, ноҳия ё деҳаро нависед..." oninput="searchLocations()">
-            <button class="search-btn" onclick="searchLocations()" id="searchBtn">🔍</button>
+            <input type="text" id="cityInput" placeholder="Шаҳр ё ноҳияро нависед..." oninput="searchLocations()">
+            <button class="search-btn" onclick="searchLocations()">🔍</button>
         </div>
         <div class="suggestions" id="suggestionsBox"></div>
         <div class="error-msg" id="errorMsg"></div>
     </div>
 
     <div class="saved-section">
-        <div class="saved-header">
-            <span id="lblSavedTitle">Ҷойҳои сабтшуда</span>
-        </div>
+        <div class="saved-header" id="lblSavedTitle">Ҷойҳои сабтшуда</div>
         <div class="saved-list" id="savedList"></div>
     </div>
 
@@ -890,6 +772,7 @@
             <div class="temp" id="temperature">--°C</div>
         </div>
         <div class="condition" id="weatherCondition">Боргирӣ...</div>
+        <div class="smart-tip" id="smartTip" style="display:none;"></div>
     </div>
 
     <div class="hourly-section">
@@ -912,459 +795,318 @@
             <div class="detail-value" id="humidity">--%</div>
         </div>
         <div class="detail-card">
-            <div class="detail-label" id="lblWind">Шамол</div>
-            <div class="detail-value" id="windSpeed">-- км/с</div>
+            <div class="detail-label" id="lblPressure">Фишор</div>
+            <div class="detail-value" id="pressureVal">-- мм</div>
         </div>
     </div>
 
     <div class="footer-info">
-        <span class="footer-left">Боэътимод Гурух</span>
-        <span class="footer-right" id="lastUpdated">Охирин навсозӣ: --:--:--</span>
+        <span class="footer-left" id="sunTimesText">🌅 --:-- • 🌇 --:--</span>
+        <span class="footer-right" id="lastUpdated">Навсозӣ: --:--:--</span>
     </div>
 </div>
 
+<!-- Paywall Modal (GitHub Pages / Local Codes Only — No Server) -->
 <div class="paywall-backdrop" id="paywallBackdrop">
     <div class="paywall-modal" onclick="event.stopPropagation()">
         <div class="paywall-header">
-            <div class="paywall-title" id="pwTitle">Обунаи солона — 10 сомонӣ</div>
-            <button class="paywall-close" id="pwCloseBtn" onclick="closePaywall()" title="Пӯшидан">×</button>
+            <div class="paywall-title" id="pwTitle">Интихоби обуна</div>
+            <button class="paywall-close" id="pwCloseBtn" onclick="closePaywall()">×</button>
         </div>
 
-        <div id="pwFormContent">
-            <div class="paywall-step-card">
-                <div class="paywall-step-title" id="pwStep1Title">1. Маблағи 10 сомонӣ гузаронед (барои 365 рӯз):</div>
-                <div class="paywall-meta-line" id="pwBanksLine">Бонкҳо: Душанбе Сити, Алиф, Эсхата</div>
-                <div class="paywall-meta-line" id="pwHolderLine">Ба номи: Sirojiddin Naqimov</div>
-
-                <div class="account-box">
-                    <span class="account-number" id="pwAccountNum">100000580</span>
-                    <button class="copy-btn" id="pwCopyBtn" onclick="copyTextValue(PAYMENT_INFO.account, this)">Нусха</button>
-                </div>
-
-                <div class="visa-section-label" id="pwVisaNote">Барои хориҷиён / кортҳои Visa:</div>
-
-                <div class="account-box visa-box">
-                    <div class="account-info">
-                        <span class="account-sublabel" id="pwVisaTjsLabel">Visa (сомонӣ):</span>
-                        <span class="account-number" id="pwVisaTjsNum">4439200020243860</span>
-                    </div>
-                    <button class="copy-btn" id="pwCopyVisaTjsBtn" onclick="copyTextValue(PAYMENT_INFO.visaTjs, this)">Нусха</button>
-                </div>
-
-                <div class="account-box visa-box">
-                    <div class="account-info">
-                        <span class="account-sublabel" id="pwVisaUsdLabel">Visa ($ доллар):</span>
-                        <span class="account-number" id="pwVisaUsdNum">4439200025900944</span>
-                    </div>
-                    <button class="copy-btn" id="pwCopyVisaUsdBtn" onclick="copyTextValue(PAYMENT_INFO.visaUsd, this)">Нусха</button>
-                </div>
+        <div class="plans-grid">
+            <div class="plan-card" id="planMonthCard" onclick="selectPlan('month')">
+                <div class="plan-name" id="lblPlanMonth">1 Моҳ</div>
+                <div class="plan-price" id="pricePlanMonth">10 сомонӣ</div>
+                <div class="plan-sub" id="subPlanMonth">30 рӯз дастрасӣ</div>
             </div>
-
-            <div class="paywall-step-card">
-                <div class="paywall-step-title" id="pwStep2Title">2. Чекро ба мо равон кунед (як тугмаро пахш кунед):</div>
-                <button class="wa-btn" id="pwWaBtn" onclick="sendReceipt('whatsapp')">Фиристодани чек ба WhatsApp</button>
-                <button class="tg-btn" id="pwTgBtn" onclick="sendReceipt('telegram')">Фиристодани чек ба Telegram</button>
+            <div class="plan-card selected" id="planYearCard" onclick="selectPlan('year')">
+                <div class="plan-badge" id="badgePlanYear">-58% САРФА</div>
+                <div class="plan-name" id="lblPlanYear">1 Сол</div>
+                <div class="plan-price" id="pricePlanYear">50 сомонӣ</div>
+                <div class="plan-sub" id="subPlanYear">365 рӯз (120с ба ҷои 50с)</div>
             </div>
-
-            <label class="code-label" id="pwCodeLabel" for="activationCodeInput">Рамзи тасдиқи 365-рӯзаро ворид кунед:</label>
-            <input type="text" class="code-input" id="activationCodeInput" maxlength="16" placeholder="Рамзи фаъолсозӣ">
-
-            <button class="activate-btn" id="pwActivateBtn" onclick="startActivationFlow()">Тасдиқ ва фаъолсозӣ</button>
-            <div class="paywall-msg" id="paywallMsg"></div>
         </div>
 
-        <div id="pwActivatingContent" class="activating-box" style="display:none;">
-            <div style="font-size:15px;font-weight:700;" id="activatingHeading">Дар ҳоли фаъолсозии обунаи 365-рӯза...</div>
-            <div class="activating-timer" id="activatingCountdown">5с</div>
-            <div style="font-size:12px;color:#d1d5db;" id="activatingSub">Лутфан интизор шавед...</div>
+        <div class="paywall-step-card">
+            <div class="paywall-step-title" id="pwStep1Title">1. Маблағро гузаронед:</div>
+            <div class="paywall-meta-line" id="pwBanksLine">Бонкҳо: Душанбе Сити, Алиф, Эсхата</div>
+            <div class="paywall-meta-line" id="pwHolderLine">Ба номи: Sirojiddin Naqimov</div>
+            <div class="account-box">
+                <span class="account-number" id="pwAccountNum">100000580</span>
+                <button class="copy-btn" id="pwCopyBtn" onclick="copyTextValue(PAYMENT_INFO.account, this)">Нусха</button>
+            </div>
         </div>
+
+        <div class="paywall-step-card">
+            <div class="paywall-step-title" id="pwStep2Title">2. Чекро равон кунед:</div>
+            <button class="wa-btn" id="pwWaBtn" onclick="sendReceipt('whatsapp')">Фиристодан ба WhatsApp</button>
+            <button class="tg-btn" id="pwTgBtn" onclick="sendReceipt('telegram')">Фиристодан ба Telegram</button>
+        </div>
+
+        <label class="code-label" id="pwCodeLabel" for="activationCodeInput">Рамзи фаъолсозиро ворид кунед:</label>
+        <input type="text" class="code-input" id="activationCodeInput" maxlength="20" placeholder="МАСАЛАН: YEAR50-2026">
+        <button class="activate-btn" id="pwActivateBtn" onclick="activateSubscription()">Фаъол кардан</button>
+        <div class="paywall-msg" id="paywallMsg"></div>
     </div>
 </div>
 
 <script>
-    const SUB_DAYS = 365;
     const FREE_TRIAL_DAYS = 7;
-    const ACTIVATION_DELAY_SECONDS = 5;
     const CLOCK_DRIFT_TOLERANCE_MS = 60000;
-    const AUTO_REFRESH_MS = 300000; // 5 дақиқа — беҳтар барои трафик ва батарея
+    const AUTO_REFRESH_MS = 300000; // 5 дақиқа
 
-    // Эзоҳ: Барои амнияти воқеӣ, санҷиши рамзҳои пардохт бояд дар сервер анҷом дода шавад.
-    // Дар ин нусха рӯйхати рамзҳои кушод аз коде, ки ба корбар фиристода мешавад, хориҷ карда шуд.
-    const ACTIVATION_VERIFY_ENDPOINT = ""; // Масалан: "https://your-domain.com/api/verify-code"
+    // Танҳо дар дохили барнома (бидуни сервер) — рамзҳои худро дар ин ҷо гузоред
+    const LOCAL_CODES = {
+        "MONTH10": 30,
+        "YEAR50": 365
+    };
 
     const PAYMENT_INFO = {
         banks: "Душанбе Сити, Алиф, Эсхата",
         holder: "Sirojiddin Naqimov",
         account: "100000580",
-        visaTjs: "4439200020243860",
-        visaUsd: "4439200025900944",
         whatsappPhone: "992100000580",
         telegramUsername: "Sirojiddin_Naqimov"
     };
 
-    const STORAGE_LAST_LOC = "weather_app_last_location_v2";
-    const STORAGE_SAVED_PLACES = "weather_app_saved_places_v2";
-    const STORAGE_LANG = "weather_app_lang_v2";
-    const STORAGE_USE_GPS = "weather_app_use_gps_v2";
-    const STORAGE_TRIAL_START = "weather_app_trial_start_v2";
-    const STORAGE_SUB_EXPIRY = "weather_app_sub_expiry_v2";
-    const STORAGE_USED_CODES = "weather_app_used_codes_v2";
-    const STORAGE_MAX_SEEN_TIME = "weather_app_max_seen_time_v2";
-    const STORAGE_CLOCK_TAMPERED = "weather_app_clock_tampered_v2";
-
-    const baseTg = {
-        placeholder: "Шаҳр, ноҳия ё деҳаро нависед...",
-        feels: "Ҳис мешавад",
-        humidity: "Намнокӣ",
-        wind: "Шамол",
-        windUnit: "км/с",
-        hourly: "Пешгӯии 24-соата",
-        now: "Ҳозир",
-        forecast: "Пешгӯии 7-рӯза",
-        today: "Имрӯз",
-        rainUnit: "мм",
-        snowUnit: "см",
-        days: ["Якшанбе", "Душанбе", "Сешанбе", "Чоршанбе", "Панҷшанбе", "Ҷумъа", "Шанбе"],
-        updated: "Охирин навсозӣ",
-        live: "LIVE",
-        ptrPull: "Барои навсозӣ кашед...",
-        ptrRelease: "Сар диҳед — навсозӣ мешавад",
-        ptrRefreshing: "Навсозӣ шуда истодааст...",
-        savedTitle: "Ҷойҳои сабтшуда",
-        emptySaved: "Ҳанӯз ҷое сабт нашудааст. Барои сабт ☆-ро пахш кунед.",
-        saveBtnTitle: "Ин маконро сабт кунед",
-        removeBtnTitle: "Аз рӯйхат нест кунед",
-        myLocation: "Макони шумо (GPS)",
-        gpsPrompt: "GPS-и телефон хомӯш ё баста аст. Барои муайянкунии дақиқи обу ҳаво GPS-ро фаъол кунед!",
-        gpsBtnText: "Санҷиши GPS",
-        notFound: "Макон ёфт нашуд. Номро дигар хел нависед.",
-        weatherError: "Маълумоти обу ҳаворо гирифтан имкон нашуд.",
-        trialLeft: (d) => `7 рӯзи ройгон: ${d} рӯз монд`,
-        vipLeft: (d) => `365 рӯз фаъол (${d} рӯз монд)`,
-        trialExpired: "7 рӯзи ройгон ба охир расид",
-        clockTampered: "Соат ба қафо гардонда шуд — обуна лозим аст",
-        subBtnText: "365 рӯз • 10 сомонӣ",
-        pwTitle: "Обунаи солона — 10 сомонӣ",
-        pwStep1: "1. Маблағи 10 сомонӣ гузаронед (барои 365 рӯз):",
-        pwBanks: `Бонкҳо: ${PAYMENT_INFO.banks}`,
-        pwHolder: `Ба номи: ${PAYMENT_INFO.holder}`,
-        pwVisaNote: "Барои хориҷиён / кортҳои Visa:",
-        pwVisaTjsLabel: "Visa (сомонӣ):",
-        pwVisaUsdLabel: "Visa ($ доллар):",
-        pwCopy: "Нусха",
-        pwCopied: "Нусха шуд!",
-        pwCopyFail: "Нусха нашуд",
-        pwStep2: "2. Чекро ба мо равон кунед (як тугмаро пахш кунед):",
-        pwWa: "Фиристодани чек ба WhatsApp",
-        pwTg: "Фиристодани чек ба Telegram",
-        pwCodeLabel: "Рамзи тасдиқи 365-рӯзаро ворид кунед:",
-        pwCodePlaceholder: "Рамзи тасдиқро ворид кунед",
-        pwActivate: "Тасдиқ ва фаъолсозӣ",
-        pwEnterCode: "Лутфан рамзи тасдиқро ворид кунед.",
-        pwInvalidCode: "Рамз нодуруст аст ё сервери тасдиқ танзим нашудааст.",
-        pwUsedCode: "Ин рамз аллакай истифода шудааст.",
-        pwActivatingTitle: "Дар ҳоли фаъолсозии обунаи 365-рӯза...",
-        pwActivatingSub: "Лутфан чанд сония интизор шавед...",
-        pwActivatedOk: "Обунаи 365-рӯза бомуваффақият фаъол шуд!",
-        codes: {
-            0: "Осмони соф", 1: "Асосан соф", 2: "Қисман абрнок", 3: "Абрнок",
-            45: "Туман", 48: "Туман",
-            51: "Борони майда", 53: "Борони миёна", 55: "Борони зич",
-            61: "Борон", 63: "Борони миёна", 65: "Борони сахт",
-            66: "Борони яхбанд", 67: "Борони яхбанди сахт",
-            71: "Барф", 73: "Барфи миёна", 75: "Барфи сахт", 77: "Барфи реза",
-            80: "Борони кӯтоҳмуддат", 81: "Борони шиддатнок", 82: "Борони сел",
-            85: "Барфи кӯтоҳмуддат", 86: "Барфи шиддатнок",
-            95: "Раъду барқ", 96: "Раъду барқ бо жола", 99: "Раъду барқи сахт бо жола"
-        }
-    };
+    const STORAGE_LAST_LOC = "weather_app_last_location_gh_v1";
+    const STORAGE_SAVED_PLACES = "weather_app_saved_places_gh_v1";
+    const STORAGE_LANG = "weather_app_lang_gh_v1";
+    const STORAGE_USE_GPS = "weather_app_use_gps_gh_v1";
+    const STORAGE_TRIAL_START = "weather_app_trial_start_gh_v1";
+    const STORAGE_SUB_EXPIRY = "weather_app_sub_expiry_gh_v1";
+    const STORAGE_USED_CODES = "weather_app_used_codes_gh_v1";
+    const STORAGE_MAX_SEEN_TIME = "weather_app_max_seen_time_gh_v1";
+    const STORAGE_CLOCK_TAMPERED = "weather_app_clock_tampered_gh_v1";
+    const STORAGE_CACHED_WEATHER = "weather_app_cached_data_gh_v1";
 
     const translations = {
-        tg: baseTg,
+        tg: {
+            placeholder: "Шаҳр ё ноҳияро нависед...",
+            feels: "Ҳис мешавад",
+            humidity: "Намнокӣ",
+            pressure: "Фишор",
+            pressureUnit: "мм",
+            hourly: "Пешгӯии 24-соата",
+            now: "Ҳозир",
+            forecast: "Пешгӯии 7-рӯза",
+            today: "Имрӯз",
+            rainUnit: "мм",
+            snowUnit: "см",
+            days: ["Якшанбе", "Душанбе", "Сешанбе", "Чоршанбе", "Панҷшанбе", "Ҷумъа", "Шанбе"],
+            updated: "Навсозӣ",
+            offlineTag: "Офлайн",
+            live: "LIVE",
+            ptrPull: "Барои навсозӣ кашед...",
+            ptrRelease: "Сар диҳед — навсозӣ",
+            ptrRefreshing: "Навсозӣ...",
+            savedTitle: "Ҷойҳои сабтшуда",
+            emptySaved: "Ҳанӯз ҷое сабт нашудааст. ☆-ро пахш кунед.",
+            myLocation: "Макони шумо (GPS)",
+            gpsPrompt: "GPS хомӯш ё баста аст. Барои макони дақиқ GPS-ро фаъол кунед.",
+            gpsBtnText: "Санҷиши GPS",
+            notFound: "Макон ёфт нашуд.",
+            weatherError: "Интернет нест — маълумоти охирин нишон дода мешавад.",
+            trialLeft: (d) => `7 рӯзи ройгон: ${d} рӯз монд`,
+            vipLeft: (d) => `Обуна фаъол (${d} рӯз монд)`,
+            trialExpired: "7 рӯзи ройгон тамом шуд",
+            clockTampered: "Соат ба қафо гардонда шуд",
+            subBtnText: "10с / моҳ • 50с / сол",
+            pwTitle: "Интихоби обуна",
+            lblPlanMonth: "1 Моҳ",
+            pricePlanMonth: "10 сомонӣ",
+            subPlanMonth: "30 рӯз дастрасӣ",
+            lblPlanYear: "1 Сол",
+            pricePlanYear: "50 сомонӣ",
+            subPlanYear: "365 рӯз (120с ба ҷои 50с)",
+            pwStep1: "1. Маблағро гузаронед:",
+            pwBanks: `Бонкҳо: ${PAYMENT_INFO.banks}`,
+            pwHolder: `Ба номи: ${PAYMENT_INFO.holder}`,
+            pwCopy: "Нусха",
+            pwCopied: "Нусха шуд!",
+            pwStep2: "2. Чекро равон кунед:",
+            pwWa: "Фиристодан ба WhatsApp",
+            pwTg: "Фиристодан ба Telegram",
+            pwCodeLabel: "Рамзи фаъолсозиро ворид кунед:",
+            pwActivate: "Фаъол кардан",
+            pwEnterCode: "Рамзро ворид кунед.",
+            pwInvalidCode: "Рамз нодуруст аст.",
+            pwUsedCode: "Ин рамз аллакай истифода шудааст.",
+            pwActivatedOk: (days) => `Обуна барои ${days} рӯз фаъол шуд!`,
+            tipRain: "Имрӯз эҳтимоли борон ҳаст — чатр гиред.",
+            tipSnow: "Барф меборад — либоси гарм ва эҳтиёт дар роҳ.",
+            tipCold: "Ҳаво сард аст — гарм пӯшед.",
+            tipHot: "Ҳаво хеле гарм аст — об бисёр нӯшед.",
+            tipMild: "Ҳаво мусоид ва форам аст.",
+            codes: {
+                0: "Осмони соф", 1: "Асосан соф", 2: "Қисман абрнок", 3: "Абрнок",
+                45: "Туман", 48: "Туман", 51: "Борони майда", 53: "Борони миёна", 55: "Борони зич",
+                61: "Борон", 63: "Борони миёна", 65: "Борони сахт", 71: "Барф", 73: "Барфи миёна",
+                75: "Барфи сахт", 80: "Борони кӯтоҳмуддат", 85: "Барфи кӯтоҳмуддат", 95: "Раъду барқ"
+            }
+        },
         ru: {
-            ...baseTg,
-            placeholder: "Введите город, район или село...",
+            placeholder: "Введите город или район...",
             feels: "Ощущается",
             humidity: "Влажность",
-            wind: "Ветер",
-            windUnit: "км/ч",
+            pressure: "Давление",
+            pressureUnit: "мм",
             hourly: "Прогноз на 24 часа",
             now: "Сейчас",
             forecast: "Прогноз на 7 дней",
             today: "Сегодня",
+            rainUnit: "мм",
+            snowUnit: "см",
             days: ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"],
             updated: "Обновлено",
-            ptrPull: "Потяните вниз для обновления...",
+            offlineTag: "Офлайн",
+            live: "LIVE",
+            ptrPull: "Потяните для обновления...",
             ptrRelease: "Отпустите для обновления",
             ptrRefreshing: "Обновление...",
             savedTitle: "Сохранённые места",
-            emptySaved: "Пока нет сохранённых мест. Нажмите ☆, чтобы сохранить.",
-            saveBtnTitle: "Сохранить место",
-            removeBtnTitle: "Удалить из списка",
+            emptySaved: "Нет сохранённых мест. Нажмите ☆.",
             myLocation: "Ваше местоположение (GPS)",
-            gpsPrompt: "GPS выключен или запрещён. Включите GPS для точного определения погоды!",
+            gpsPrompt: "GPS выключен. Включите GPS для точной погоды.",
             gpsBtnText: "Проверить GPS",
-            notFound: "Местоположение не найдено.",
-            weatherError: "Не удалось получить данные о погоде.",
-            trialLeft: (d) => `Бесплатно 7 дней: осталось ${d} дн.`,
-            vipLeft: (d) => `365 дней активно (${d} дн.)`,
+            notFound: "Место не найдено.",
+            weatherError: "Нет сети — показаны сохранённые данные.",
+            trialLeft: (d) => `7 дней бесплатно: осталось ${d} дн.`,
+            vipLeft: (d) => `Подписка активна (${d} дн.)`,
             trialExpired: "7 дней бесплатно закончились",
-            clockTampered: "Время отмотано назад — нужна подписка",
-            subBtnText: "365 дней • 10 сомони",
-            pwTitle: "Годовая подписка — 10 сомони",
-            pwStep1: "1. Переведите 10 сомони (на 365 дней):",
+            clockTampered: "Время отмотано назад",
+            subBtnText: "10с / мес • 50с / год",
+            pwTitle: "Выбор подписки",
+            lblPlanMonth: "1 Месяц",
+            pricePlanMonth: "10 сомони",
+            subPlanMonth: "30 дней доступа",
+            lblPlanYear: "1 Год",
+            pricePlanYear: "50 сомони",
+            subPlanYear: "365 дней (120с вместо 50с)",
+            pwStep1: "1. Переведите сумму:",
             pwBanks: `Банки: ${PAYMENT_INFO.banks}`,
             pwHolder: `Получатель: ${PAYMENT_INFO.holder}`,
-            pwVisaNote: "Для иностранцев / карты Visa:",
-            pwVisaTjsLabel: "Visa (сомони):",
-            pwVisaUsdLabel: "Visa ($ доллар):",
             pwCopy: "Копировать",
             pwCopied: "Скопировано!",
-            pwCopyFail: "Не удалось скопировать",
-            pwStep2: "2. Отправьте чек нам:",
-            pwWa: "Отправить чек в WhatsApp",
-            pwTg: "Отправить чек в Telegram",
+            pwStep2: "2. Отправьте чек:",
+            pwWa: "Отправить в WhatsApp",
+            pwTg: "Отправить в Telegram",
             pwCodeLabel: "Введите код активации:",
-            pwCodePlaceholder: "Введите код подтверждения",
-            pwActivate: "Подтвердить и активировать",
-            pwEnterCode: "Пожалуйста, введите код.",
-            pwInvalidCode: "Неверный код или сервер проверки не настроен.",
-            pwUsedCode: "Этот код уже использован.",
-            pwActivatingTitle: "Активация подписки на 365 дней...",
-            pwActivatingSub: "Подождите несколько секунд...",
-            pwActivatedOk: "Подписка на 365 дней успешно активирована!",
+            pwActivate: "Активировать",
+            pwEnterCode: "Введите код.",
+            pwInvalidCode: "Неверный код.",
+            pwUsedCode: "Код уже использован.",
+            pwActivatedOk: (days) => `Подписка активирована на ${days} дн.!`,
+            tipRain: "Возможен дождь — возьмите зонт.",
+            tipSnow: "Ожидается снег — одевайтесь теплее.",
+            tipCold: "Прохладно — одевайтесь теплее.",
+            tipHot: "Жарко — пейте больше воды.",
+            tipMild: "Комфортная погода.",
             codes: {
                 0: "Ясно", 1: "Малооблачно", 2: "Переменная облачность", 3: "Пасмурно",
-                45: "Туман", 48: "Туман",
-                51: "Морось", 53: "Умеренная морось", 55: "Сильная морось",
-                61: "Дождь", 63: "Умеренный дождь", 65: "Сильный дождь",
-                66: "Ледяной дождь", 67: "Сильный ледяной дождь",
-                71: "Снег", 73: "Умеренный снег", 75: "Сильный снег", 77: "Снежная крупа",
-                80: "Ливень", 81: "Сильный ливень", 82: "Очень сильный ливень",
-                85: "Снегопад", 86: "Сильный снегопад",
-                95: "Гроза", 96: "Гроза с градом", 99: "Сильная гроза с градом"
+                45: "Туман", 48: "Туман", 51: "Морось", 53: "Морось", 55: "Сильная морось",
+                61: "Дождь", 63: "Дождь", 65: "Сильный дождь", 71: "Снег", 73: "Снег",
+                75: "Сильный снег", 80: "Ливень", 85: "Снегопад", 95: "Гроза"
             }
         },
         en: {
-            ...baseTg,
-            placeholder: "Enter city, district, or village...",
+            placeholder: "Enter city or district...",
             feels: "Feels like",
             humidity: "Humidity",
-            wind: "Wind",
-            windUnit: "km/h",
+            pressure: "Pressure",
+            pressureUnit: "mmHg",
             hourly: "24-Hour Forecast",
             now: "Now",
             forecast: "7-Day Forecast",
             today: "Today",
+            rainUnit: "mm",
+            snowUnit: "cm",
             days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
             updated: "Updated",
+            offlineTag: "Offline",
+            live: "LIVE",
             ptrPull: "Pull down to refresh...",
             ptrRelease: "Release to refresh",
             ptrRefreshing: "Refreshing...",
             savedTitle: "Saved Places",
-            emptySaved: "No saved places yet. Tap ☆ to save.",
-            saveBtnTitle: "Save location",
-            removeBtnTitle: "Remove from saved",
+            emptySaved: "No saved places yet. Tap ☆.",
             myLocation: "Your Location (GPS)",
-            gpsPrompt: "GPS is off or blocked. Enable GPS for accurate location weather!",
+            gpsPrompt: "GPS is off. Enable GPS for accurate location.",
             gpsBtnText: "Check GPS",
             notFound: "Location not found.",
-            weatherError: "Unable to fetch weather data.",
-            trialLeft: (d) => `Free 7-day trial: ${d}d left`,
-            vipLeft: (d) => `365 days active (${d}d left)`,
-            trialExpired: "7-day free trial ended",
-            clockTampered: "Clock rolled back — subscription required",
-            subBtnText: "365 days • 10 TJS",
-            pwTitle: "Annual Subscription — 10 TJS",
-            pwStep1: "1. Transfer 10 somoni (for 365 days):",
+            weatherError: "Offline — showing cached weather.",
+            trialLeft: (d) => `7-day trial: ${d}d left`,
+            vipLeft: (d) => `Subscription active (${d}d left)`,
+            trialExpired: "7-day trial ended",
+            clockTampered: "Clock rolled back",
+            subBtnText: "10 TJS / mo • 50 TJS / yr",
+            pwTitle: "Choose Subscription",
+            lblPlanMonth: "1 Month",
+            pricePlanMonth: "10 TJS",
+            subPlanMonth: "30 days access",
+            lblPlanYear: "1 Year",
+            pricePlanYear: "50 TJS",
+            subPlanYear: "365 days (save 70 TJS)",
+            pwStep1: "1. Transfer payment:",
             pwBanks: `Banks: ${PAYMENT_INFO.banks}`,
             pwHolder: `Recipient: ${PAYMENT_INFO.holder}`,
-            pwVisaNote: "For international / Visa cards:",
-            pwVisaTjsLabel: "Visa (TJS somoni):",
-            pwVisaUsdLabel: "Visa ($ USD):",
             pwCopy: "Copy",
             pwCopied: "Copied!",
-            pwCopyFail: "Copy failed",
-            pwStep2: "2. Send receipt to us:",
-            pwWa: "Send Receipt to WhatsApp",
-            pwTg: "Send Receipt to Telegram",
+            pwStep2: "2. Send receipt:",
+            pwWa: "Send to WhatsApp",
+            pwTg: "Send to Telegram",
             pwCodeLabel: "Enter activation code:",
-            pwCodePlaceholder: "Enter verification code",
-            pwActivate: "Confirm & Activate",
-            pwEnterCode: "Please enter an activation code.",
-            pwInvalidCode: "Invalid code or verification server not configured.",
-            pwUsedCode: "This code has already been used.",
-            pwActivatingTitle: "Activating 365-day subscription...",
-            pwActivatingSub: "Please wait a few seconds...",
-            pwActivatedOk: "365-day subscription activated!",
+            pwActivate: "Activate",
+            pwEnterCode: "Enter a code.",
+            pwInvalidCode: "Invalid code.",
+            pwUsedCode: "Code already used.",
+            pwActivatedOk: (days) => `Activated for ${days} days!`,
+            tipRain: "Rain expected today — bring an umbrella.",
+            tipSnow: "Snow expected — dress warmly and drive safely.",
+            tipCold: "Chilly weather — wear warm layers.",
+            tipHot: "Hot weather — stay hydrated.",
+            tipMild: "Pleasant weather conditions.",
             codes: {
                 0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
-                45: "Fog", 48: "Fog", 51: "Drizzle", 61: "Rain", 63: "Heavy rain",
-                71: "Snow", 73: "Heavy snow", 80: "Rain showers", 85: "Snow showers", 95: "Thunderstorm"
+                45: "Fog", 48: "Fog", 51: "Drizzle", 53: "Drizzle", 55: "Dense drizzle",
+                61: "Rain", 63: "Rain", 65: "Heavy rain", 71: "Snow", 73: "Snow",
+                75: "Heavy snow", 80: "Rain showers", 85: "Snow showers", 95: "Thunderstorm"
             }
-        },
-        uz: {
-            ...baseTg,
-            placeholder: "Shahar, tuman yoki qishloqni kiriting...",
-            feels: "Seziladi",
-            humidity: "Namlik",
-            wind: "Shamol",
-            hourly: "24 soatlik prognoz",
-            now: "Hozir",
-            forecast: "7 kunlik prognoz",
-            today: "Bugun",
-            days: ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"],
-            updated: "Yangilandi",
-            savedTitle: "Saqlangan joylar",
-            emptySaved: "Hali joy saqlanmagan. Saqlash uchun ☆ bosing.",
-            myLocation: "Joylashuvingiz (GPS)",
-            notFound: "Joy topilmadi.",
-            weatherError: "Ob-havo ma'lumotini olib bo'lmadi.",
-            trialLeft: (d) => `7 kunlik bepul: ${d} kun qoldi`,
-            vipLeft: (d) => `365 kun faol (${d} kun qoldi)`
-        },
-        fa_ir: {
-            ...baseTg,
-            placeholder: "شهر، شهرستان یا روستا را وارد کنید...",
-            feels: "احساس می‌شود",
-            humidity: "رطوبت",
-            wind: "باد",
-            hourly: "پیش‌بینی ۲۴ ساعته",
-            now: "اکنون",
-            forecast: "پیش‌بینی ۷ روزه",
-            today: "امروز",
-            days: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"],
-            updated: "آخرین به‌روزرسانی",
-            savedTitle: "مکان‌های ذخیره شده",
-            emptySaved: "هنوز مکانی ذخیره نشده است. برای ذخیره ☆ را بزنید.",
-            myLocation: "موقعیت شما (GPS)",
-            notFound: "مکان پیدا نشد.",
-            weatherError: "دریافت اطلاعات آب‌وهوا ممکن نشد.",
-            trialLeft: (d) => `۷ روز رایگان: ${d} روز باقی مانده`,
-            vipLeft: (d) => `۳۶۵ روز فعال (${d} روز باقی مانده)`
-        },
-        fa_af: {
-            ...baseTg,
-            placeholder: "شهر، ولسوالی یا قریه را بنویسید...",
-            feels: "احساس می‌شود",
-            humidity: "رطوبت",
-            wind: "باد",
-            hourly: "پیش‌بینی ۲۴ ساعته",
-            now: "اکنون",
-            forecast: "پیش‌بینی ۷ روزه",
-            today: "امروز",
-            days: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"],
-            updated: "آخرین به‌روزرسانی",
-            savedTitle: "جاهای ذخیره شده",
-            emptySaved: "هنوز جایی ذخیره نشده است. برای ذخیره ☆ را بزنید.",
-            myLocation: "موقعیت شما (GPS)",
-            notFound: "مکان پیدا نشد.",
-            weatherError: "دریافت معلومات هوا ممکن نشد.",
-            trialLeft: (d) => `۷ روز رایگان: ${d} روز باقی است`,
-            vipLeft: (d) => `۳۶۵ روز فعال (${d} روز باقی است)`
-        },
-        ky: {
-            ...baseTg,
-            placeholder: "Шаарды, районду же айылды жазыңыз...",
-            feels: "Сезилет",
-            humidity: "Нымдуулук",
-            wind: "Шамал",
-            hourly: "24 сааттык божомол",
-            now: "Азыр",
-            forecast: "7 күндүк божомол",
-            today: "Бүгүн",
-            days: ["Жекшемби", "Дүйшөмбү", "Шейшемби", "Шаршемби", "Бейшемби", "Жума", "Ишемби"],
-            updated: "Жаңыртылды",
-            savedTitle: "Сакталган жерлер",
-            myLocation: "Сиздин жайгашкан жериңиз (GPS)",
-            notFound: "Жер табылган жок.",
-            weatherError: "Аба ырайы маалыматын алуу мүмкүн болгон жок.",
-            trialLeft: (d) => `7 күн бекер: ${d} күн калды`,
-            vipLeft: (d) => `365 күн активдүү (${d} күн калды)`
-        },
-        kk: {
-            ...baseTg,
-            placeholder: "Қала, аудан немесе ауылды жазыңыз...",
-            feels: "Сезіледі",
-            humidity: "Ылғалдылық",
-            wind: "Жел",
-            hourly: "24 сағаттық болжам",
-            now: "Қазір",
-            forecast: "7 күндік болжам",
-            today: "Бүгін",
-            days: ["Жексенбі", "Дүйсенбі", "Сейсенбі", "Сәрсенбі", "Бейсенбі", "Жұма", "Сенбі"],
-            updated: "Жаңартылды",
-            savedTitle: "Сақталған жерлер",
-            myLocation: "Сіздің орналасқан жеріңіз (GPS)",
-            notFound: "Орын табылмады.",
-            weatherError: "Ауа райы деректерін алу мүмкін болмады.",
-            trialLeft: (d) => `7 күн тегін: ${d} күн қалды`,
-            vipLeft: (d) => `365 күн белсенді (${d} күн қалды)`
-        },
-        zh: {
-            ...baseTg,
-            placeholder: "输入城市、区县或村庄...",
-            feels: "体感温度",
-            humidity: "湿度",
-            wind: "风速",
-            hourly: "24小时预报",
-            now: "现在",
-            forecast: "7天预报",
-            today: "今天",
-            days: ["周日", "周一", "周二", "周三", "周四", "周五", "周六"],
-            updated: "更新时间",
-            savedTitle: "已保存地点",
-            emptySaved: "暂无已保存地点，点击 ☆ 保存。",
-            myLocation: "当前位置 (GPS)",
-            notFound: "未找到该地点。",
-            weatherError: "无法获取天气数据。",
-            trialLeft: (d) => `7天免费试用：剩余 ${d} 天`,
-            vipLeft: (d) => `365天已生效（剩余 ${d} 天）`
         }
     };
 
     const localPlaces = [
-        { name: "Душанбе", sub: "Тоҷикистон", lat: 38.5598, lon: 68.7870, keys: ["душанбе", "dushanbe", "دوشنبه"] },
-        { name: "Хуҷанд", sub: "Суғд, Тоҷикистон", lat: 40.2826, lon: 69.6222, keys: ["хуҷанд", "худжанд", "khujand", "xo'jand", "خجند"] },
-        { name: "Бохтар (Қӯрғонтеппа)", sub: "Хатлон, Тоҷикистон", lat: 37.8364, lon: 68.7803, keys: ["бохтар", "қӯрғонтеппа", "кургантюбе", "bokhtar", "qurgonteppa", "باختر"] },
-        { name: "Кӯлоб", sub: "Хатлон, Тоҷикистон", lat: 37.9146, lon: 69.7845, keys: ["кӯлоб", "куляб", "kulob", "kulyab", "کولاب"] },
-        { name: "Хоруғ", sub: "ВМКБ, Тоҷикистон", lat: 37.4897, lon: 71.5530, keys: ["хоруғ", "хорог", "khorugh", "khorog", "خاروغ"] },
-        { name: "Панҷакент", sub: "Суғд, Тоҷикистон", lat: 39.4952, lon: 67.6093, keys: ["панҷакент", "пенджикент", "panjakent", "panjikent", "پنجکنت"] },
-        { name: "Истаравшан", sub: "Суғд, Тоҷикистон", lat: 39.9142, lon: 69.0033, keys: ["истаравшан", "уратюбе", "istaravshan", "استروشن"] },
-        { name: "Турсунзода", sub: "НТҶ, Тоҷикистон", lat: 38.5127, lon: 68.2316, keys: ["турсунзода", "турсунзаде", "tursunzoda", "tursunzade"] },
-        { name: "Ҳисор", sub: "НТҶ, Тоҷикистон", lat: 38.5250, lon: 68.5512, keys: ["ҳисор", "гиссар", "hisor", "gissar", "حصار"] },
-        { name: "Ваҳдат", sub: "НТҶ, Тоҷикистон", lat: 38.5563, lon: 69.0135, keys: ["ваҳдат", "вахдат", "vahdat", "وحدت"] }
+        { name: "Душанбе", sub: "Тоҷикистон", lat: 38.5598, lon: 68.7870, keys: ["душанбе", "dushanbe"] },
+        { name: "Хуҷанд", sub: "Суғд, Тоҷикистон", lat: 40.2826, lon: 69.6222, keys: ["хуҷанд", "худжанд", "khujand"] },
+        { name: "Бохтар", sub: "Хатлон, Тоҷикистон", lat: 37.8364, lon: 68.7803, keys: ["бохтар", "қӯрғонтеппа", "bokhtar"] },
+        { name: "Кӯлоб", sub: "Хатлон, Тоҷикистон", lat: 37.9146, lon: 69.7845, keys: ["кӯлоб", "куляб", "kulob"] },
+        { name: "Хоруғ", sub: "ВМКБ, Тоҷикистон", lat: 37.4897, lon: 71.5530, keys: ["хоруғ", "хорог", "khorugh"] },
+        { name: "Панҷакент", sub: "Суғд, Тоҷикистон", lat: 39.4952, lon: 67.6093, keys: ["панҷакент", "пенджикент", "panjakent"] },
+        { name: "Истаравшан", sub: "Суғд, Тоҷикистон", lat: 39.9142, lon: 69.0033, keys: ["истаравшан", "уратюбе", "istaravshan"] },
+        { name: "Турсунзода", sub: "НТҶ, Тоҷикистон", lat: 38.5127, lon: 68.2316, keys: ["турсунзода", "турсунзаде", "tursunzoda"] },
+        { name: "Ҳисор", sub: "НТҶ, Тоҷикистон", lat: 38.5250, lon: 68.5512, keys: ["ҳисор", "гиссар", "hisor"] },
+        { name: "Ваҳдат", sub: "НТҶ, Тоҷикистон", lat: 38.5563, lon: 69.0135, keys: ["ваҳдат", "вахдат", "vahdat"] }
     ];
 
-    function normalizeToRussian(str) {
-        const map = {
-            'ғ': 'г', 'Ғ': 'Г', 'ӣ': 'и', 'Ӣ': 'И', 'қ': 'к', 'Қ': 'К',
-            'ӯ': 'у', 'Ӯ': 'У', 'ҳ': 'х', 'Ҳ': 'Х', 'ҷ': 'дж', 'Ҷ': 'Дж',
-            'ў': 'у', 'Ў': 'У', 'ә': 'а', 'Ә': 'А', 'ң': 'н', 'Ң': 'Н',
-            'ө': 'о', 'Ө': 'О', 'ұ': 'у', 'Ұ': 'У', 'ү': 'у', 'Ү': 'У',
-            'і': 'и', 'І': 'И', 'ъ': '', 'Ъ': ''
-        };
-        return str.split('').map(ch => map[ch] !== undefined ? map[ch] : ch).join('');
-    }
+    let currentLang = localStorage.getItem(STORAGE_LANG) || "tg";
+    let preferGps = localStorage.getItem(STORAGE_USE_GPS) !== "false";
+    let selectedPlan = "year";
+    let currentLocation = { name: "Душанбе", country: "Тоҷикистон", lat: 38.5598, lon: 68.7870, isGps: false };
+    let savedPlaces = [];
+    let lastWeatherData = null;
+    let lastUpdatedTime = null;
+    let searchTimeout;
+    let gpsCheckInProgress = false;
 
-    function cyrillicToLatin(str) {
-        const map = {
-            'а':'a','б':'b','в':'v','г':'g','ғ':'gh','д':'d','е':'e','ё':'yo','ж':'zh','з':'z',
-            'и':'i','ӣ':'i','й':'y','к':'k','қ':'q','л':'l','м':'m','н':'n','ң':'ng','о':'o',
-            'ө':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ӯ':'u','ў':'o','ү':'u','ұ':'u',
-            'ф':'f','х':'kh','ҳ':'h','ц':'ts','ч':'ch','ҷ':'j','ш':'sh','щ':'shch','ъ':'',
-            'ы':'y','ь':'','э':'e','ю':'yu','я':'ya','ә':'a','і':'i'
-        };
-        return str.toLowerCase().split('').map(ch => map[ch] !== undefined ? map[ch] : ch).join('');
+    function selectPlan(plan) {
+        selectedPlan = plan;
+        document.getElementById("planMonthCard").classList.toggle("selected", plan === "month");
+        document.getElementById("planYearCard").classList.toggle("selected", plan === "year");
     }
 
     function getUsedCodes() {
-        try {
-            const raw = localStorage.getItem(STORAGE_USED_CODES);
-            return raw ? JSON.parse(raw) : [];
-        } catch (e) {
-            return [];
-        }
+        try { return JSON.parse(localStorage.getItem(STORAGE_USED_CODES) || "[]"); } catch (e) { return []; }
     }
 
     function markCodeAsUsed(code) {
@@ -1381,23 +1123,13 @@
         return localStorage.getItem(STORAGE_CLOCK_TAMPERED) === "1";
     }
 
-    function markClockTampered() {
-        try { localStorage.setItem(STORAGE_CLOCK_TAMPERED, "1"); } catch (e) {}
-    }
-
-    function clearClockTampered() {
-        try { localStorage.removeItem(STORAGE_CLOCK_TAMPERED); } catch (e) {}
-    }
-
     function syncClockGuard() {
         const now = Date.now();
         const maxSeen = Number(localStorage.getItem(STORAGE_MAX_SEEN_TIME) || 0);
-
         if (maxSeen > 0 && now < maxSeen - CLOCK_DRIFT_TOLERANCE_MS) {
-            markClockTampered();
+            try { localStorage.setItem(STORAGE_CLOCK_TAMPERED, "1"); } catch (e) {}
             return;
         }
-
         if (now > maxSeen) {
             try { localStorage.setItem(STORAGE_MAX_SEEN_TIME, String(now)); } catch (e) {}
         }
@@ -1422,29 +1154,25 @@
             const daysLeft = Math.max(1, Math.ceil((subExpiry - now) / (1000 * 60 * 60 * 24)));
             return { status: "vip", daysLeft, allowed: true };
         }
-
         if (isClockTampered()) {
             return { status: "tampered", daysLeft: 0, allowed: false };
         }
-
         const trialStart = ensureTrialStart();
         const trialExpiry = trialStart + FREE_TRIAL_DAYS * 24 * 60 * 60 * 1000;
         if (trialExpiry > now) {
             const daysLeft = Math.max(1, Math.ceil((trialExpiry - now) / (1000 * 60 * 60 * 24)));
             return { status: "trial", daysLeft, allowed: true };
         }
-
         return { status: "expired", daysLeft: 0, allowed: false };
     }
 
     function updateSubscriptionUI() {
-        const t = translations[currentLang] || baseTg;
+        const t = translations[currentLang] || translations.tg;
         const state = getSubscriptionState();
         const badge = document.getElementById("trialStatusText");
-        const btn = document.getElementById("subOpenBtn");
         const closeBtn = document.getElementById("pwCloseBtn");
 
-        btn.innerText = t.subBtnText;
+        document.getElementById("subOpenBtn").innerText = t.subBtnText;
 
         if (state.status === "vip") {
             badge.className = "status-pill vip";
@@ -1467,285 +1195,139 @@
         }
     }
 
-    let activationInterval = null;
-
     function openPaywall(forceLock = false) {
-        const t = translations[currentLang] || baseTg;
+        const t = translations[currentLang] || translations.tg;
         document.getElementById("pwTitle").innerText = t.pwTitle;
+        document.getElementById("lblPlanMonth").innerText = t.lblPlanMonth;
+        document.getElementById("pricePlanMonth").innerText = t.pricePlanMonth;
+        document.getElementById("subPlanMonth").innerText = t.subPlanMonth;
+        document.getElementById("lblPlanYear").innerText = t.lblPlanYear;
+        document.getElementById("pricePlanYear").innerText = t.pricePlanYear;
+        document.getElementById("subPlanYear").innerText = t.subPlanYear;
         document.getElementById("pwStep1Title").innerText = t.pwStep1;
         document.getElementById("pwBanksLine").innerText = t.pwBanks;
         document.getElementById("pwHolderLine").innerText = t.pwHolder;
         document.getElementById("pwAccountNum").innerText = PAYMENT_INFO.account;
         document.getElementById("pwCopyBtn").innerText = t.pwCopy;
-        document.getElementById("pwVisaNote").innerText = t.pwVisaNote;
-        document.getElementById("pwVisaTjsLabel").innerText = t.pwVisaTjsLabel;
-        document.getElementById("pwVisaTjsNum").innerText = PAYMENT_INFO.visaTjs;
-        document.getElementById("pwCopyVisaTjsBtn").innerText = t.pwCopy;
-        document.getElementById("pwVisaUsdLabel").innerText = t.pwVisaUsdLabel;
-        document.getElementById("pwVisaUsdNum").innerText = PAYMENT_INFO.visaUsd;
-        document.getElementById("pwCopyVisaUsdBtn").innerText = t.pwCopy;
         document.getElementById("pwStep2Title").innerText = t.pwStep2;
         document.getElementById("pwWaBtn").innerText = t.pwWa;
         document.getElementById("pwTgBtn").innerText = t.pwTg;
         document.getElementById("pwCodeLabel").innerText = t.pwCodeLabel;
-        document.getElementById("activationCodeInput").placeholder = t.pwCodePlaceholder;
         document.getElementById("pwActivateBtn").innerText = t.pwActivate;
         document.getElementById("paywallMsg").innerText = "";
         document.getElementById("paywallMsg").className = "paywall-msg";
 
         const state = getSubscriptionState();
         document.getElementById("pwCloseBtn").style.display = (!forceLock && state.allowed) ? "inline-block" : "none";
-
-        document.getElementById("pwFormContent").style.display = "block";
-        document.getElementById("pwActivatingContent").style.display = "none";
         document.getElementById("paywallBackdrop").classList.add("open");
     }
 
     function closePaywall() {
-        const state = getSubscriptionState();
-        if (!state.allowed) return;
+        if (!getSubscriptionState().allowed) return;
         document.getElementById("paywallBackdrop").classList.remove("open");
     }
 
-    async function copyTextValue(textValue, btnEl) {
-        const t = translations[currentLang] || baseTg;
-        let copied = false;
-
-        if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
-            try {
-                await navigator.clipboard.writeText(textValue);
-                copied = true;
-            } catch (e) {
-                copied = false;
-            }
+    async function copyTextValue(val, btnEl) {
+        const t = translations[currentLang] || translations.tg;
+        let ok = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            try { await navigator.clipboard.writeText(val); ok = true; } catch (e) {}
         }
-
-        if (!copied) {
-            try {
-                const ta = document.createElement("textarea");
-                ta.value = textValue;
-                ta.style.position = "fixed";
-                ta.style.opacity = "0";
-                document.body.appendChild(ta);
-                ta.focus();
-                ta.select();
-                copied = document.execCommand("copy");
-                document.body.removeChild(ta);
-            } catch (e) {
-                copied = false;
-            }
+        if (!ok) {
+            const ta = document.createElement("textarea");
+            ta.value = val;
+            document.body.appendChild(ta);
+            ta.select();
+            ok = document.execCommand("copy");
+            document.body.removeChild(ta);
         }
-
         if (btnEl) {
-            const orig = t.pwCopy;
-            btnEl.innerText = copied ? t.pwCopied : t.pwCopyFail;
-            setTimeout(() => { btnEl.innerText = orig; }, 1600);
+            btnEl.innerText = ok ? t.pwCopied : t.pwCopy;
+            setTimeout(() => { btnEl.innerText = t.pwCopy; }, 1500);
         }
     }
 
     function sendReceipt(channel) {
-        const text = encodeURIComponent(
-            "Салом! Ман 10 сомонӣ барои обунаи 365-рӯзаи обу ҳаво гузаронидам.\nЛутфан рамзи тасдиқро фиристед."
-        );
+        const planText = selectedPlan === "year" ? "1 сол (50 сомонӣ)" : "1 моҳ (10 сомонӣ)";
+        const msg = encodeURIComponent(`Салом! Ман барои обунаи ${planText} маблағ гузаронидам. Лутфан рамз диҳед.`);
         if (channel === "whatsapp") {
-            const phone = PAYMENT_INFO.whatsappPhone.replace(/\D/g, "");
-            window.open(`https://wa.me/${phone}?text=${text}`, "_blank", "noopener,noreferrer");
+            window.open(`https://wa.me/${PAYMENT_INFO.whatsappPhone}?text=${msg}`, "_blank", "noopener,noreferrer");
         } else {
-            const user = PAYMENT_INFO.telegramUsername.replace(/^@/, "");
-            window.open(`https://t.me/${user}?text=${text}`, "_blank", "noopener,noreferrer");
+            window.open(`https://t.me/${PAYMENT_INFO.telegramUsername}?text=${msg}`, "_blank", "noopener,noreferrer");
         }
     }
 
-    async function verifyCodeRemote(code) {
-        if (!ACTIVATION_VERIFY_ENDPOINT) {
-            return { valid: false, reason: "invalid" };
-        }
-        try {
-            const res = await fetch(ACTIVATION_VERIFY_ENDPOINT, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ code })
-            });
-            if (!res.ok) return { valid: false, reason: "invalid" };
-            const data = await res.json();
-            return data && data.valid ? { valid: true } : { valid: false, reason: data && data.used ? "used" : "invalid" };
-        } catch (e) {
-            return { valid: false, reason: "invalid" };
-        }
-    }
-
-    async function startActivationFlow() {
-        const t = translations[currentLang] || baseTg;
+    function activateSubscription() {
+        const t = translations[currentLang] || translations.tg;
         const msgEl = document.getElementById("paywallMsg");
-        const entered = document.getElementById("activationCodeInput").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+        const code = document.getElementById("activationCodeInput").value.trim().toUpperCase();
 
-        if (!entered) {
+        if (!code) {
             msgEl.className = "paywall-msg err";
             msgEl.innerText = t.pwEnterCode;
             return;
         }
-
-        if (getUsedCodes().includes(entered)) {
+        if (getUsedCodes().includes(code)) {
             msgEl.className = "paywall-msg err";
             msgEl.innerText = t.pwUsedCode;
             return;
         }
-
-        const check = await verifyCodeRemote(entered);
-        if (!check.valid) {
+        const days = LOCAL_CODES[code];
+        if (!days) {
             msgEl.className = "paywall-msg err";
-            msgEl.innerText = check.reason === "used" ? t.pwUsedCode : t.pwInvalidCode;
+            msgEl.innerText = t.pwInvalidCode;
             return;
         }
 
-        msgEl.innerText = "";
-        document.getElementById("pwFormContent").style.display = "none";
-        document.getElementById("pwActivatingContent").style.display = "block";
-        document.getElementById("activatingHeading").innerText = t.pwActivatingTitle;
-        document.getElementById("activatingSub").innerText = t.pwActivatingSub;
+        markCodeAsUsed(code);
+        try {
+            localStorage.removeItem(STORAGE_CLOCK_TAMPERED);
+            const now = Date.now();
+            localStorage.setItem(STORAGE_SUB_EXPIRY, String(now + days * 24 * 60 * 60 * 1000));
+            localStorage.setItem(STORAGE_MAX_SEEN_TIME, String(now));
+        } catch (e) {}
 
-        let remaining = ACTIVATION_DELAY_SECONDS;
-        document.getElementById("activatingCountdown").innerText = `${remaining}с`;
+        document.getElementById("activationCodeInput").value = "";
+        msgEl.className = "paywall-msg ok";
+        msgEl.innerText = t.pwActivatedOk(days);
+        updateSubscriptionUI();
 
-        if (activationInterval) clearInterval(activationInterval);
-        activationInterval = setInterval(() => {
-            remaining -= 1;
-            document.getElementById("activatingCountdown").innerText = `${Math.max(0, remaining)}с`;
-
-            if (remaining <= 0) {
-                clearInterval(activationInterval);
-                markCodeAsUsed(entered);
-                clearClockTampered();
-                const now = Date.now();
-                const expiryTs = now + SUB_DAYS * 24 * 60 * 60 * 1000;
-                try {
-                    localStorage.setItem(STORAGE_SUB_EXPIRY, String(expiryTs));
-                    localStorage.setItem(STORAGE_MAX_SEEN_TIME, String(now));
-                } catch (e) {}
-
-                updateSubscriptionUI();
-                document.getElementById("pwFormContent").style.display = "block";
-                document.getElementById("pwActivatingContent").style.display = "none";
-                document.getElementById("activationCodeInput").value = "";
-                const okMsg = document.getElementById("paywallMsg");
-                okMsg.className = "paywall-msg ok";
-                okMsg.innerText = t.pwActivatedOk;
-
-                setTimeout(() => {
-                    closePaywall();
-                    fetchWeather();
-                }, 900);
-            }
-        }, 1000);
+        setTimeout(() => {
+            closePaywall();
+            fetchWeather();
+        }, 700);
     }
 
     function getWeatherSvg(code, isDay = 1, className = "forecast-icon-svg") {
-        const sun = `
-            <circle cx="32" cy="32" r="13" fill="#FBBF24"/>
-            <g stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round">
-                <line x1="32" y1="6" x2="32" y2="13"/>
-                <line x1="32" y1="51" x2="32" y2="58"/>
-                <line x1="6" y1="32" x2="13" y2="32"/>
-                <line x1="51" y1="32" x2="58" y2="32"/>
-                <line x1="13.6" y1="13.6" x2="18.6" y2="18.6"/>
-                <line x1="45.4" y1="45.4" x2="50.4" y2="50.4"/>
-                <line x1="50.4" y1="13.6" x2="45.4" y2="18.6"/>
-                <line x1="18.6" y1="45.4" x2="13.6" y2="50.4"/>
-            </g>
-        `;
-        const moon = `
-            <path d="M41 44A17 17 0 0 1 25 14a16 16 0 1 0 16 30Z" fill="#FDE68A" stroke="#FBBF24" stroke-width="2"/>
-        `;
-        const cloud = `
-            <path d="M20 46h26a11 11 0 0 0 1.4-21.9A15 15 0 0 0 18.6 21 9.5 9.5 0 0 0 20 46Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="2"/>
-        `;
-        const partlyCloudy = isDay
-            ? `
-                <circle cx="23" cy="22" r="9.5" fill="#FBBF24"/>
-                <path d="M21 47h26a10 10 0 0 0 1.2-19.9A13.5 13.5 0 0 0 22 25a8.5 8.5 0 0 0-1 22Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
-            `
-            : `
-                <path d="M27 25a9 9 0 0 1-9-9 8.5 8.5 0 0 0-4 7.2 8.5 8.5 0 0 0 13 1.8Z" fill="#FDE68A"/>
-                <path d="M21 47h26a10 10 0 0 0 1.2-19.9A13.5 13.5 0 0 0 22 25a8.5 8.5 0 0 0-1 22Z" fill="#CBD5E1" stroke="#94A3B8" stroke-width="2"/>
-            `;
-        const fog = `
-            <path d="M21 31h25a9 9 0 0 0 1-17.9A13 13 0 0 0 22 14a8 8 0 0 0-1 17Z" fill="#CBD5E1" opacity="0.9"/>
-            <line x1="12" y1="38" x2="52" y2="38" stroke="#E2E8F0" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="16" y1="45" x2="48" y2="45" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="20" y1="52" x2="44" y2="52" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
-        `;
-        const rain = `
-            <path d="M20 36h26a10 10 0 0 0 1.2-19.9A13.5 13.5 0 0 0 21 16a8.5 8.5 0 0 0-1 20Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="2"/>
-            <g stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round">
-                <line x1="23" y1="42" x2="20" y2="52"/>
-                <line x1="33" y1="42" x2="30" y2="52"/>
-                <line x1="43" y1="42" x2="40" y2="52"/>
-            </g>
-        `;
-        const snow = `
-            <path d="M20 35h26a10 10 0 0 0 1.2-19.9A13.5 13.5 0 0 0 21 15a8.5 8.5 0 0 0-1 20Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
-            <g fill="#E0F2FE">
-                <circle cx="22" cy="43" r="3"/>
-                <circle cx="32" cy="48" r="3.2"/>
-                <circle cx="42" cy="43" r="3"/>
-                <circle cx="27" cy="53" r="2.6"/>
-                <circle cx="37" cy="53" r="2.6"/>
-            </g>
-        `;
-        const storm = `
-            <path d="M20 35h26a10 10 0 0 0 1.2-19.9A13.5 13.5 0 0 0 21 15a8.5 8.5 0 0 0-1 20Z" fill="#94A3B8" stroke="#64748B" stroke-width="2"/>
-            <polygon points="33,34 25,46 31,46 28,57 39,43 33,43" fill="#FACC15"/>
-        `;
+        const sun = `<circle cx="32" cy="32" r="13" fill="#FBBF24"/><g stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="13"/><line x1="32" y1="51" x2="32" y2="58"/><line x1="6" y1="32" x2="13" y2="32"/><line x1="51" y1="32" x2="58" y2="32"/></g>`;
+        const moon = `<path d="M41 44A17 17 0 0 1 25 14a16 16 0 1 0 16 30Z" fill="#FDE68A"/>`;
+        const cloud = `<path d="M20 46h26a11 11 0 0 0 1.4-21.9A15 15 0 0 0 18.6 21 9.5 9.5 0 0 0 20 46Z" fill="#E2E8F0"/>`;
+        const partly = `<circle cx="23" cy="22" r="9.5" fill="#FBBF24"/><path d="M21 47h26a10 10 0 0 0 1.2-19.9A13.5 13.5 0 0 0 22 25a8.5 8.5 0 0 0-1 22Z" fill="#F1F5F9"/>`;
+        const rain = `<path d="M20 36h26a10 10 0 0 0 1.2-19.9A13.5 13.5 0 0 0 21 16a8.5 8.5 0 0 0-1 20Z" fill="#E2E8F0"/><g stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round"><line x1="23" y1="42" x2="20" y2="52"/><line x1="33" y1="42" x2="30" y2="52"/><line x1="43" y1="42" x2="40" y2="52"/></g>`;
+        const snow = `<path d="M20 35h26a10 10 0 0 0 1.2-19.9A13.5 13.5 0 0 0 21 15a8.5 8.5 0 0 0-1 20Z" fill="#F1F5F9"/><g fill="#E0F2FE"><circle cx="23" cy="44" r="3"/><circle cx="32" cy="50" r="3.2"/><circle cx="41" cy="44" r="3"/></g>`;
+        const storm = `<path d="M20 35h26a10 10 0 0 0 1.2-19.9A13.5 13.5 0 0 0 21 15a8.5 8.5 0 0 0-1 20Z" fill="#94A3B8"/><polygon points="33,34 25,46 31,46 28,57 39,43 33,43" fill="#FACC15"/>`;
 
-        let inner = partlyCloudy;
+        let inner = partly;
         if (code === 0) inner = isDay ? sun : moon;
-        else if (code === 1 || code === 2) inner = partlyCloudy;
-        else if (code === 3) inner = cloud;
-        else if (code >= 45 && code <= 48) inner = fog;
-        else if ((code >= 71 && code <= 77) || code === 85 || code === 86) inner = snow;
-        else if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) inner = rain;
+        else if (code === 3 || (code >= 45 && code <= 48)) inner = cloud;
+        else if ((code >= 71 && code <= 77) || code === 85) inner = snow;
+        else if ((code >= 51 && code <= 67) || code === 80) inner = rain;
         else if (code >= 95) inner = storm;
 
-        return `<svg class="${className}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+        return `<svg class="${className}" viewBox="0 0 64 64" fill="none">${inner}</svg>`;
     }
 
     function updateDynamicBackground(temp, isDay) {
-        document.body.className = '';
-        if (isDay === 0) {
-            document.body.classList.add('theme-night');
-        } else if (temp <= 5) {
-            document.body.classList.add('theme-cold');
-        } else if (temp <= 22) {
-            document.body.classList.add('theme-mild');
-        } else if (temp <= 32) {
-            document.body.classList.add('theme-warm');
-        } else {
-            document.body.classList.add('theme-hot');
-        }
+        document.body.className = "";
+        if (isDay === 0) document.body.classList.add("theme-night");
+        else if (temp <= 5) document.body.classList.add("theme-cold");
+        else if (temp <= 22) document.body.classList.add("theme-mild");
+        else if (temp <= 32) document.body.classList.add("theme-warm");
+        else document.body.classList.add("theme-hot");
     }
 
-    let currentLang = localStorage.getItem(STORAGE_LANG) || 'tg';
-    let preferGps = localStorage.getItem(STORAGE_USE_GPS) !== 'false';
-    let currentLocation = {
-        name: 'Душанбе',
-        country: 'Тоҷикистон',
-        lat: 38.5598,
-        lon: 68.7870,
-        isGps: false
-    };
-    let savedPlaces = [];
-    let lastWeatherData = null;
-    let lastUpdatedTime = null;
-    let searchTimeout;
-    let gpsCheckInProgress = false;
-
     function loadSavedPlaces() {
-        try {
-            const raw = localStorage.getItem(STORAGE_SAVED_PLACES);
-            savedPlaces = raw ? JSON.parse(raw) : [];
-        } catch (e) {
-            savedPlaces = [];
-        }
+        try { savedPlaces = JSON.parse(localStorage.getItem(STORAGE_SAVED_PLACES) || "[]"); } catch (e) { savedPlaces = []; }
     }
 
     function persistSavedPlaces() {
@@ -1762,7 +1344,7 @@
     }
 
     function showGpsAlert(show) {
-        document.getElementById('gpsAlertBox').style.display = show ? 'block' : 'none';
+        document.getElementById("gpsAlertBox").style.display = show ? "block" : "none";
     }
 
     function checkGpsAndUpdateLocation(forceMode = false) {
@@ -1776,30 +1358,19 @@
                 showGpsAlert(false);
                 const lat = pos.coords.latitude;
                 const lon = pos.coords.longitude;
-                const acc = pos.coords.accuracy ? `±${Math.round(pos.coords.accuracy)}м` : '';
-                const subText = acc ? `${lat.toFixed(4)}, ${lon.toFixed(4)} (${acc})` : `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
-
-                const movedSignificantly =
-                    Math.abs(currentLocation.lat - lat) > 0.0005 ||
-                    Math.abs(currentLocation.lon - lon) > 0.0005 ||
-                    !currentLocation.isGps;
+                const moved = Math.abs(currentLocation.lat - lat) > 0.0005 || Math.abs(currentLocation.lon - lon) > 0.0005 || !currentLocation.isGps;
 
                 currentLocation = {
-                    name: (translations[currentLang] || baseTg).myLocation,
-                    country: subText,
-                    lat,
-                    lon,
-                    isGps: true
+                    name: (translations[currentLang] || translations.tg).myLocation,
+                    country: `${lat.toFixed(4)}, ${lon.toFixed(4)}`,
+                    lat, lon, isGps: true
                 };
                 persistLastLocation(currentLocation);
-                document.getElementById('cityName').innerText = currentLocation.name;
-                document.getElementById('countryName').innerText = currentLocation.country;
+                document.getElementById("cityName").innerText = currentLocation.name;
+                document.getElementById("countryName").innerText = currentLocation.country;
                 renderSavedPlaces();
                 updateFavButton();
-
-                if (movedSignificantly) {
-                    fetchWeather();
-                }
+                if (moved) fetchWeather();
             },
             () => {
                 gpsCheckInProgress = false;
@@ -1821,30 +1392,18 @@
     }
 
     function isSamePlace(a, b) {
-        if (!a || !b) return false;
-        return Number(a.lat).toFixed(3) === Number(b.lat).toFixed(3) &&
-               Number(a.lon).toFixed(3) === Number(b.lon).toFixed(3);
+        return a && b && Number(a.lat).toFixed(3) === Number(b.lat).toFixed(3) && Number(a.lon).toFixed(3) === Number(b.lon).toFixed(3);
     }
 
     function updateFavButton() {
-        const t = translations[currentLang] || baseTg;
-        const btn = document.getElementById('favBtn');
         const exists = savedPlaces.some(p => isSamePlace(p, currentLocation));
-        btn.innerText = exists ? "★" : "☆";
-        btn.title = t.saveBtnTitle;
+        document.getElementById("favBtn").innerText = exists ? "★" : "☆";
     }
 
     function toggleSavedPlace() {
         const idx = savedPlaces.findIndex(p => isSamePlace(p, currentLocation));
         if (idx >= 0) savedPlaces.splice(idx, 1);
-        else {
-            savedPlaces.unshift({
-                name: currentLocation.name,
-                country: currentLocation.country,
-                lat: currentLocation.lat,
-                lon: currentLocation.lon
-            });
-        }
+        else savedPlaces.unshift({ name: currentLocation.name, country: currentLocation.country, lat: currentLocation.lat, lon: currentLocation.lon });
         persistSavedPlaces();
         renderSavedPlaces();
         updateFavButton();
@@ -1859,311 +1418,254 @@
     }
 
     function renderSavedPlaces() {
-        const t = translations[currentLang] || baseTg;
-        const container = document.getElementById('savedList');
-        container.innerHTML = '';
-
+        const t = translations[currentLang] || translations.tg;
+        const container = document.getElementById("savedList");
+        container.innerHTML = "";
         if (!savedPlaces.length) {
-            const empty = document.createElement('div');
-            empty.className = 'empty-saved';
-            empty.innerText = t.emptySaved;
-            container.appendChild(empty);
+            container.innerHTML = `<div class="empty-saved">${t.emptySaved}</div>`;
             return;
         }
-
         savedPlaces.forEach((place, index) => {
-            const chip = document.createElement('div');
-            chip.className = 'saved-chip' + (isSamePlace(place, currentLocation) ? ' active' : '');
+            const chip = document.createElement("div");
+            chip.className = "saved-chip" + (isSamePlace(place, currentLocation) ? " active" : "");
             chip.onclick = () => {
                 setPreferGps(false);
                 showGpsAlert(false);
                 selectLocation(place.name, place.country, place.lat, place.lon, true, false);
             };
-
-            const label = document.createElement('span');
-            label.innerText = `★ ${place.name}`;
-
-            const del = document.createElement('span');
-            del.className = 'remove-saved';
-            del.innerText = '×';
-            del.title = t.removeBtnTitle;
-            del.onclick = (e) => removeSavedPlace(index, e);
-
-            chip.appendChild(label);
-            chip.appendChild(del);
+            chip.innerHTML = `<span>★ ${place.name}</span><span class="remove-saved" onclick="removeSavedPlace(${index}, event)">×</span>`;
             container.appendChild(chip);
         });
     }
 
     function changeLanguage() {
-        currentLang = document.getElementById('langSelect').value;
+        currentLang = document.getElementById("langSelect").value;
         try { localStorage.setItem(STORAGE_LANG, currentLang); } catch (e) {}
+        const t = translations[currentLang] || translations.tg;
 
-        const t = translations[currentLang] || baseTg;
-        const container = document.getElementById('appContainer');
-        container.dir = (currentLang === 'fa_af' || currentLang === 'fa_ir') ? 'rtl' : 'ltr';
-
-        document.getElementById('cityInput').placeholder = t.placeholder;
-        document.getElementById('lblFeels').innerText = t.feels;
-        document.getElementById('lblHumidity').innerText = t.humidity;
-        document.getElementById('lblWind').innerText = t.wind;
-        document.getElementById('lblHourly').innerText = t.hourly;
-        document.getElementById('lblForecast').innerText = t.forecast;
-        document.getElementById('lblSavedTitle').innerText = t.savedTitle;
-        document.getElementById('liveText').innerText = t.live;
-        document.getElementById('ptrText').innerText = t.ptrPull;
-        document.getElementById('gpsAlertText').innerText = t.gpsPrompt;
-        document.getElementById('gpsRetryBtn').innerText = t.gpsBtnText;
-        document.getElementById('errorMsg').innerText = '';
+        document.getElementById("cityInput").placeholder = t.placeholder;
+        document.getElementById("lblFeels").innerText = t.feels;
+        document.getElementById("lblHumidity").innerText = t.humidity;
+        document.getElementById("lblPressure").innerText = t.pressure;
+        document.getElementById("lblHourly").innerText = t.hourly;
+        document.getElementById("lblForecast").innerText = t.forecast;
+        document.getElementById("lblSavedTitle").innerText = t.savedTitle;
+        document.getElementById("liveText").innerText = t.live;
+        document.getElementById("ptrText").innerText = t.ptrPull;
+        document.getElementById("gpsAlertText").innerText = t.gpsPrompt;
+        document.getElementById("gpsRetryBtn").innerText = t.gpsBtnText;
 
         if (currentLocation.isGps) {
             currentLocation.name = t.myLocation;
-            document.getElementById('cityName').innerText = t.myLocation;
+            document.getElementById("cityName").innerText = t.myLocation;
         }
 
         updateSubscriptionUI();
         renderSavedPlaces();
-        updateFavButton();
-
-        if (lastWeatherData) {
-            renderWeather(lastWeatherData);
-        }
-    }
-
-    function updateConditionText(code) {
-        const codes = (translations[currentLang] || baseTg).codes;
-        const text = codes[code] || codes[Math.floor(code / 10) * 10] || codes[2] || baseTg.codes[2];
-        document.getElementById('weatherCondition').innerText = text;
+        if (lastWeatherData) renderWeather(lastWeatherData);
     }
 
     function searchLocations() {
         clearTimeout(searchTimeout);
-        const rawQuery = document.getElementById('cityInput').value.trim();
-        const box = document.getElementById('suggestionsBox');
-        const errorEl = document.getElementById('errorMsg');
-        errorEl.innerText = '';
+        const rawQuery = document.getElementById("cityInput").value.trim();
+        const box = document.getElementById("suggestionsBox");
+        const errorEl = document.getElementById("errorMsg");
+        errorEl.innerText = "";
 
         if (rawQuery.length < 2) {
-            box.style.display = 'none';
+            box.style.display = "none";
             return;
         }
 
         searchTimeout = setTimeout(async () => {
             const qLower = rawQuery.toLowerCase();
-            const qRu = normalizeToRussian(rawQuery);
-            const qLat = cyrillicToLatin(rawQuery);
-
             const resultsMap = new Map();
 
             localPlaces.forEach(item => {
-                const match = item.keys.some(k =>
-                    k.includes(qLower) || k.includes(qRu.toLowerCase()) || k.includes(qLat)
-                );
-                if (match) {
-                    const key = `${item.lat.toFixed(3)}_${item.lon.toFixed(3)}`;
-                    resultsMap.set(key, {
-                        name: item.name,
-                        subtitle: item.sub,
-                        lat: item.lat,
-                        lon: item.lon,
-                        tag: "🇹🇯"
+                if (item.keys.some(k => k.includes(qLower))) {
+                    resultsMap.set(`${item.lat.toFixed(3)}_${item.lon.toFixed(3)}`, {
+                        name: item.name, subtitle: item.sub, lat: item.lat, lon: item.lon, tag: "🇹🇯"
                     });
                 }
             });
 
-            const candidateQueries = [rawQuery, qRu, qLat]
-                .map(s => s.trim())
-                .filter((q, idx, arr) => q.length >= 2 && arr.indexOf(q) === idx);
-
-            for (const q of candidateQueries) {
-                try {
-                    const resp = await fetch(
-                        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=ru&format=json`
-                    );
-                    if (!resp.ok) continue;
+            try {
+                const resp = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(rawQuery)}&count=6&language=ru&format=json`);
+                if (resp.ok) {
                     const data = await resp.json();
-                    if (data && data.results && data.results.length) {
+                    if (data && data.results) {
                         data.results.forEach(place => {
                             const key = `${place.latitude.toFixed(3)}_${place.longitude.toFixed(3)}`;
                             if (!resultsMap.has(key)) {
-                                const subtitle = [place.admin1, place.country].filter(Boolean).join(', ');
                                 resultsMap.set(key, {
                                     name: place.name,
-                                    subtitle,
+                                    subtitle: [place.admin1, place.country].filter(Boolean).join(", "),
                                     lat: place.latitude,
                                     lon: place.longitude,
                                     tag: place.country_code || ""
                                 });
                             }
                         });
-                        if (resultsMap.size >= 3) break;
                     }
-                } catch (e) {}
-            }
+                }
+            } catch (e) {}
 
-            box.innerHTML = '';
+            box.innerHTML = "";
             if (resultsMap.size > 0) {
                 resultsMap.forEach(place => {
-                    const div = document.createElement('div');
-                    div.className = 'suggestion-item';
-                    div.innerHTML = `
-                        <span>${place.name}${place.subtitle ? ' — <small style="opacity:0.75">' + place.subtitle + '</small>' : ''}</span>
-                        ${place.tag ? `<span class="suggestion-tag">${place.tag}</span>` : ''}
-                    `;
+                    const div = document.createElement("div");
+                    div.className = "suggestion-item";
+                    div.innerHTML = `<span>${place.name}${place.subtitle ? " — <small style='opacity:0.75'>" + place.subtitle + "</small>" : ""}</span>${place.tag ? `<span class="suggestion-tag">${place.tag}</span>` : ""}`;
                     div.onclick = () => {
                         setPreferGps(false);
                         showGpsAlert(false);
                         selectLocation(place.name, place.subtitle, place.lat, place.lon, true, false);
-                        box.style.display = 'none';
-                        document.getElementById('cityInput').value = '';
+                        box.style.display = "none";
+                        document.getElementById("cityInput").value = "";
                     };
                     box.appendChild(div);
                 });
-                box.style.display = 'block';
+                box.style.display = "block";
             } else {
-                box.style.display = 'none';
-                errorEl.innerText = (translations[currentLang] || baseTg).notFound;
+                box.style.display = "none";
+                errorEl.innerText = (translations[currentLang] || translations.tg).notFound;
             }
-        }, 300);
+        }, 280);
     }
 
     function selectLocation(name, country, lat, lon, shouldSave = true, isGps = false) {
         currentLocation = { name, country, lat, lon, isGps };
         if (shouldSave) persistLastLocation(currentLocation);
-        document.getElementById('cityName').innerText = name;
-        document.getElementById('countryName').innerText = country;
-        document.getElementById('errorMsg').innerText = '';
+        document.getElementById("cityName").innerText = name;
+        document.getElementById("countryName").innerText = country;
+        document.getElementById("errorMsg").innerText = "";
         renderSavedPlaces();
         updateFavButton();
         fetchWeather();
     }
 
-    function renderWeather(data) {
-        const t = translations[currentLang] || baseTg;
+    function renderWeather(data, isOffline = false) {
+        const t = translations[currentLang] || translations.tg;
         const cur = data.current;
+        const tempRounded = Math.round(cur.temperature_2m);
 
-        document.getElementById('temperature').innerText = `${Math.round(cur.temperature_2m)}°C`;
-        document.getElementById('feelsLike').innerText = `${Math.round(cur.apparent_temperature)}°C`;
-        document.getElementById('humidity').innerText = `${cur.relative_humidity_2m}%`;
-        document.getElementById('windSpeed').innerText = `${cur.wind_speed_10m} ${t.windUnit}`;
-        document.getElementById('weatherIcon').innerHTML = getWeatherSvg(cur.weather_code, cur.is_day, "main-icon-svg");
-        updateConditionText(cur.weather_code);
+        document.getElementById("temperature").innerText = `${tempRounded}°C`;
+        document.getElementById("feelsLike").innerText = `${Math.round(cur.apparent_temperature)}°C`;
+        document.getElementById("humidity").innerText = `${cur.relative_humidity_2m}%`;
+
+        const hpa = cur.surface_pressure || cur.pressure_msl || 1013;
+        const mmHg = Math.round(hpa * 0.75006);
+        document.getElementById("pressureVal").innerText = `${mmHg} ${t.pressureUnit}`;
+
+        document.getElementById("weatherIcon").innerHTML = getWeatherSvg(cur.weather_code, cur.is_day, "main-icon-svg");
+        document.getElementById("weatherCondition").innerText = t.codes[cur.weather_code] || t.codes[2];
         updateDynamicBackground(cur.temperature_2m, cur.is_day);
 
-        if (data.hourly && data.hourly.time) {
-            const hourlyList = document.getElementById('hourlyList');
-            const prevScrollLeft = hourlyList.scrollLeft;
-            hourlyList.innerHTML = '';
+        // Маслиҳати кӯтоҳ
+        const tipEl = document.getElementById("smartTip");
+        let tipText = t.tipMild;
+        if ((cur.weather_code >= 71 && cur.weather_code <= 77) || cur.weather_code === 85) tipText = t.tipSnow;
+        else if ((cur.weather_code >= 51 && cur.weather_code <= 67) || cur.weather_code === 80) tipText = t.tipRain;
+        else if (tempRounded <= 4) tipText = t.tipCold;
+        else if (tempRounded >= 32) tipText = t.tipHot;
+        tipEl.innerText = `💡 ${tipText}`;
+        tipEl.style.display = "block";
 
+        // 24-соата
+        if (data.hourly && data.hourly.time) {
+            const hourlyList = document.getElementById("hourlyList");
+            hourlyList.innerHTML = "";
             let startIdx = 0;
             if (cur.time) {
-                const curHourPrefix = cur.time.slice(0, 13);
-                const foundIdx = data.hourly.time.findIndex(timeStr => timeStr.startsWith(curHourPrefix));
+                const foundIdx = data.hourly.time.findIndex(ts => ts.startsWith(cur.time.slice(0, 13)));
                 if (foundIdx >= 0) startIdx = foundIdx;
             }
-
             const endIdx = Math.min(startIdx + 24, data.hourly.time.length);
             for (let i = startIdx; i < endIdx; i++) {
-                const isNow = (i === startIdx);
-                const timePart = data.hourly.time[i].slice(11, 16);
-                const label = isNow ? t.now : timePart;
-                const isDayHour = data.hourly.is_day ? data.hourly.is_day[i] : 1;
-                const codeH = data.hourly.weather_code[i];
-                const iconSvg = getWeatherSvg(codeH, isDayHour, "hourly-icon-svg");
-                const tempH = Math.round(data.hourly.temperature_2m[i]);
-                const probH = data.hourly.precipitation_probability ? (data.hourly.precipitation_probability[i] ?? 0) : 0;
-                const snowH = data.hourly.snowfall ? (data.hourly.snowfall[i] ?? 0) : 0;
-                const rainH = data.hourly.rain ? (data.hourly.rain[i] ?? 0) : 0;
-
-                let precipLabel = '';
-                let precipClass = 'hourly-precip';
-                if (snowH > 0.05) {
-                    precipLabel = `❄️ ${snowH.toFixed(1)}${t.snowUnit}`;
-                    precipClass += ' snow-tag';
-                } else if (rainH > 0.05 || probH >= 20) {
-                    precipLabel = probH >= 20 ? `${probH}%` : `${rainH.toFixed(1)}${t.rainUnit}`;
-                }
-
-                const card = document.createElement('div');
-                card.className = 'hourly-item' + (isNow ? ' now' : '');
+                const isNow = i === startIdx;
+                const label = isNow ? t.now : data.hourly.time[i].slice(11, 16);
+                const prob = data.hourly.precipitation_probability ? (data.hourly.precipitation_probability[i] ?? 0) : 0;
+                const card = document.createElement("div");
+                card.className = "hourly-item" + (isNow ? " now" : "");
                 card.innerHTML = `
                     <span class="hourly-time">${label}</span>
-                    ${iconSvg}
-                    <span class="hourly-temp">${tempH}°</span>
-                    <span class="${precipClass}">${precipLabel}</span>
+                    ${getWeatherSvg(data.hourly.weather_code[i], data.hourly.is_day ? data.hourly.is_day[i] : 1, "hourly-icon-svg")}
+                    <span class="hourly-temp">${Math.round(data.hourly.temperature_2m[i])}°</span>
+                    <span class="hourly-precip">${prob >= 20 ? prob + "%" : ""}</span>
                 `;
                 hourlyList.appendChild(card);
             }
-            hourlyList.scrollLeft = prevScrollLeft;
         }
 
+        // 7-рӯза
         if (data.daily) {
-            const list = document.getElementById('forecastList');
-            list.innerHTML = '';
+            const list = document.getElementById("forecastList");
+            list.innerHTML = "";
             const totalDays = Math.min(7, data.daily.time.length);
             for (let i = 0; i < totalDays; i++) {
-                const dateObj = new Date(data.daily.time[i] + "T00:00:00");
-                const dayLabel = i === 0 ? t.today : t.days[dateObj.getDay()];
-                const codeD = data.daily.weather_code[i];
-                const dayFlag = (i === 0 && typeof cur.is_day === 'number') ? cur.is_day : 1;
-                const iconSvg = getWeatherSvg(codeD, dayFlag, "forecast-icon-svg");
-                const maxT = Math.round(data.daily.temperature_2m_max[i]);
-                const minT = Math.round(data.daily.temperature_2m_min[i]);
-
+                const dObj = new Date(data.daily.time[i] + "T00:00:00");
+                const dayLabel = i === 0 ? t.today : t.days[dObj.getDay()];
                 const probD = data.daily.precipitation_probability_max ? (data.daily.precipitation_probability_max[i] ?? 0) : 0;
-                const snowD = data.daily.snowfall_sum ? (data.daily.snowfall_sum[i] ?? 0) : 0;
-                const rainD = data.daily.rain_sum ? (data.daily.rain_sum[i] ?? 0) : 0;
-                const precipSumD = data.daily.precipitation_sum ? (data.daily.precipitation_sum[i] ?? 0) : 0;
-
-                const parts = [];
-                if (probD > 0) parts.push(`<span class="precip-prob">${probD}%</span>`);
-                if (snowD >= 0.1) parts.push(`<span class="precip-snow-amt">❄️ ${snowD.toFixed(1)}${t.snowUnit}</span>`);
-                else if (rainD >= 0.1) parts.push(`<span class="precip-rain-amt">💧 ${rainD.toFixed(1)}${t.rainUnit}</span>`);
-                else if (precipSumD >= 0.1) parts.push(`<span class="precip-rain-amt">💧 ${precipSumD.toFixed(1)}${t.rainUnit}</span>`);
-
-                const row = document.createElement('div');
-                row.className = 'forecast-row';
+                const row = document.createElement("div");
+                row.className = "forecast-row";
                 row.innerHTML = `
                     <span class="forecast-day">${dayLabel}</span>
                     <div class="forecast-center-group">
-                        <span class="forecast-icon-slot">${iconSvg}</span>
-                        <span class="precip-inline">${parts.join('')}</span>
+                        ${getWeatherSvg(data.daily.weather_code[i], 1, "forecast-icon-svg")}
+                        <span class="precip-inline">${probD > 0 ? `<span class="precip-prob">${probD}%</span>` : ""}</span>
                     </div>
-                    <span class="forecast-temps">${maxT}° <span class="temp-min">${minT}°</span></span>
+                    <span class="forecast-temps">${Math.round(data.daily.temperature_2m_max[i])}° <span class="temp-min">${Math.round(data.daily.temperature_2m_min[i])}°</span></span>
                 `;
                 list.appendChild(row);
+            }
+
+            if (data.daily.sunrise && data.daily.sunset && data.daily.sunrise[0] && data.daily.sunset[0]) {
+                const sr = data.daily.sunrise[0].slice(11, 16);
+                const ss = data.daily.sunset[0].slice(11, 16);
+                document.getElementById("sunTimesText").innerText = `🌅 ${sr} • 🌇 ${ss}`;
             }
         }
 
         if (lastUpdatedTime) {
-            document.getElementById('lastUpdated').innerText = `${t.updated}: ${lastUpdatedTime}`;
+            document.getElementById("lastUpdated").innerText = `${isOffline ? t.offlineTag + ": " : t.updated + ": "}${lastUpdatedTime}`;
         }
     }
 
     async function fetchWeather() {
         updateSubscriptionUI();
-        const subState = getSubscriptionState();
-        if (!subState.allowed) {
+        if (!getSubscriptionState().allowed) {
             openPaywall(true);
             return;
         }
 
-        const errorEl = document.getElementById('errorMsg');
+        const errorEl = document.getElementById("errorMsg");
         try {
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentLocation.lat}&longitude=${currentLocation.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,is_day,precipitation_probability,rain,snowfall&forecast_days=7&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,rain_sum,snowfall_sum&timezone=auto`;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentLocation.lat}&longitude=${currentLocation.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,surface_pressure&hourly=temperature_2m,weather_code,is_day,precipitation_probability&forecast_days=7&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto`;
             const response = await fetch(url);
-            if (!response.ok) throw new Error("Weather response error");
+            if (!response.ok) throw new Error("Network error");
             const data = await response.json();
 
             if (data && data.current) {
                 lastWeatherData = data;
                 lastUpdatedTime = new Date().toLocaleTimeString();
-                renderWeather(data);
-                errorEl.innerText = '';
+                try {
+                    localStorage.setItem(STORAGE_CACHED_WEATHER, JSON.stringify({
+                        lat: currentLocation.lat, lon: currentLocation.lon, time: lastUpdatedTime, data
+                    }));
+                } catch (e) {}
+                renderWeather(data, false);
+                errorEl.innerText = "";
             }
-        } catch (error) {
-            console.error("Хатогӣ ҳангоми гирифтани обу ҳаво:", error);
-            errorEl.innerText = (translations[currentLang] || baseTg).weatherError;
+        } catch (err) {
+            try {
+                const cached = JSON.parse(localStorage.getItem(STORAGE_CACHED_WEATHER) || "null");
+                if (cached && cached.data) {
+                    lastWeatherData = cached.data;
+                    lastUpdatedTime = cached.time || "--:--";
+                    renderWeather(cached.data, true);
+                    errorEl.innerText = (translations[currentLang] || translations.tg).weatherError;
+                }
+            } catch (e) {}
         }
     }
 
@@ -2172,22 +1674,10 @@
         const indicator = document.getElementById("ptrIndicator");
         const ptrIcon = document.getElementById("ptrIcon");
         const ptrText = document.getElementById("ptrText");
-
-        let startY = 0;
-        let pullDistance = 0;
-        let isPulling = false;
-        let isRefreshing = false;
-        const THRESHOLD = 68;
-
-        function resetVisual() {
-            container.style.transform = "";
-            indicator.style.top = "-46px";
-            indicator.classList.remove("visible");
-        }
+        let startY = 0, pullDistance = 0, isPulling = false, isRefreshing = false;
 
         container.addEventListener("touchstart", (e) => {
-            if (isRefreshing) return;
-            if (document.getElementById("paywallBackdrop").classList.contains("open")) return;
+            if (isRefreshing || document.getElementById("paywallBackdrop").classList.contains("open")) return;
             if (e.target && e.target.closest(".hourly-scroll")) return;
             if (container.scrollTop <= 0 && e.touches.length === 1) {
                 startY = e.touches[0].clientY;
@@ -2198,51 +1688,32 @@
 
         container.addEventListener("touchmove", (e) => {
             if (!isPulling || isRefreshing) return;
-            const currentY = e.touches[0].clientY;
-            const diff = currentY - startY;
-
+            const diff = e.touches[0].clientY - startY;
             if (diff > 0 && container.scrollTop <= 0) {
-                pullDistance = Math.min(diff * 0.55, 110);
+                pullDistance = Math.min(diff * 0.55, 100);
                 container.style.transform = `translateY(${pullDistance}px)`;
-
-                const t = translations[currentLang] || baseTg;
-                const badgeTop = Math.min(pullDistance - 34, 14);
-                indicator.style.top = `${badgeTop}px`;
+                indicator.style.top = `${Math.min(pullDistance - 34, 14)}px`;
                 indicator.classList.add("visible");
-
-                if (pullDistance >= THRESHOLD) {
-                    ptrIcon.innerText = "↑";
-                    ptrText.innerText = t.ptrRelease;
-                } else {
-                    ptrIcon.innerText = "↓";
-                    ptrText.innerText = t.ptrPull;
-                }
-            } else if (diff < 0) {
-                isPulling = false;
-                resetVisual();
+                const t = translations[currentLang] || translations.tg;
+                ptrIcon.innerText = pullDistance >= 68 ? "↑" : "↓";
+                ptrText.innerText = pullDistance >= 68 ? t.ptrRelease : t.ptrPull;
             }
         }, { passive: true });
 
         async function finishTouch() {
             if (!isPulling || isRefreshing) return;
             isPulling = false;
-
-            if (pullDistance >= THRESHOLD) {
+            if (pullDistance >= 68) {
                 isRefreshing = true;
-                const t = translations[currentLang] || baseTg;
-                container.style.transform = "translateY(36px)";
-                indicator.style.top = "14px";
-                indicator.classList.add("visible");
+                const t = translations[currentLang] || translations.tg;
                 ptrIcon.innerText = "↻";
                 ptrText.innerText = t.ptrRefreshing;
-
                 await liveCycle();
-
                 isRefreshing = false;
-                resetVisual();
-            } else {
-                resetVisual();
             }
+            container.style.transform = "";
+            indicator.style.top = "-46px";
+            indicator.classList.remove("visible");
             pullDistance = 0;
         }
 
@@ -2252,30 +1723,22 @@
 
     document.addEventListener("click", (e) => {
         const searchBox = document.querySelector(".search-box");
-        const suggestionsBox = document.getElementById("suggestionsBox");
         if (searchBox && !searchBox.contains(e.target)) {
-            suggestionsBox.style.display = "none";
+            document.getElementById("suggestionsBox").style.display = "none";
         }
     });
 
     window.onload = () => {
         ensureTrialStart();
-        document.getElementById('langSelect').value = currentLang;
+        document.getElementById("langSelect").value = currentLang;
         loadSavedPlaces();
-
         try {
-            const savedLast = localStorage.getItem(STORAGE_LAST_LOC);
-            if (savedLast) {
-                const parsed = JSON.parse(savedLast);
-                if (parsed && typeof parsed.lat === 'number' && typeof parsed.lon === 'number') {
-                    currentLocation = parsed;
-                }
-            }
+            const savedLast = JSON.parse(localStorage.getItem(STORAGE_LAST_LOC) || "null");
+            if (savedLast && typeof savedLast.lat === "number") currentLocation = savedLast;
         } catch (e) {}
 
-        document.getElementById('cityName').innerText = currentLocation.name;
-        document.getElementById('countryName').innerText = currentLocation.country || '';
-
+        document.getElementById("cityName").innerText = currentLocation.name;
+        document.getElementById("countryName").innerText = currentLocation.country || "";
         changeLanguage();
         fetchWeather();
         checkGpsAndUpdateLocation(preferGps);
@@ -2288,21 +1751,11 @@
         }, AUTO_REFRESH_MS);
     };
 
-    document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) {
-            checkGpsAndUpdateLocation(preferGps);
-            fetchWeather();
-        }
-    });
-</script>
-<script>
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch((err) => {
-        console.error("SW error:", err);
-      });
-    });
-  }
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+    }
 </script>
 </body>
 </html>
