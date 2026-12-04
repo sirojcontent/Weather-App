@@ -1282,13 +1282,13 @@
             x: (i * 19) % 220,
             y: (i * 13) % 105,
             len: 7 + (i % 5),
-            speed: 3.4 + (i % 3) * 0.9
+            speed: 2.8 + (i % 3) * 0.7
         }));
         sceneState.flakes = Array.from({ length: 20 }, (_, i) => ({
             x: (i * 23) % 220,
             y: (i * 11) % 105,
             r: 1.4 + (i % 3) * 0.65,
-            speed: 0.7 + (i % 3) * 0.35,
+            speed: 0.6 + (i % 3) * 0.3,
             phase: i * 0.7
         }));
     }
@@ -1313,7 +1313,8 @@
         const ctx = canvas.getContext("2d");
         const w = canvas.width;
         const h = canvas.height;
-        const t = sceneState.tick;
+        // Қадами оҳистатар барои роҳ рафтани ором
+        const t = sceneState.tick * 0.55;
 
         const code = sceneState.code;
         const temp = sceneState.temp;
@@ -1327,7 +1328,7 @@
 
         ctx.clearRect(0, 0, w, h);
 
-        // Осмон вобаста ба ҳаво
+        // Осмон
         const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.72);
         if (isRaining) {
             skyGrad.addColorStop(0, "#1e293b");
@@ -1345,7 +1346,7 @@
         ctx.fillStyle = skyGrad;
         ctx.fillRect(0, 0, w, h * 0.74);
 
-        // Офтоб ё моҳ дар сурати соф будан
+        // Офтоб ё моҳ
         if (!isRaining && !isSnowing) {
             if (isDay === 1 && (code === 0 || code === 1 || code === 2)) {
                 ctx.fillStyle = "rgba(251, 191, 36, 0.9)";
@@ -1360,7 +1361,7 @@
             }
         }
 
-        // Абри воқеӣ ва тиратар вақти борон/абрнокӣ
+        // Абри воқеӣ
         if (isCloudy) {
             ctx.fillStyle = isRaining ? "#475569" : "#cbd5e1";
             ctx.beginPath();
@@ -1379,7 +1380,7 @@
             }
         }
 
-        // Роҳи пиёдагард бо ҳаракати уфуқӣ барои эҳсоси роҳ рафтан аз чап ба рост
+        // Роҳи пиёдагард бо ҳаракати оҳиста аз чап ба рост
         const roadTop = h * 0.72;
         ctx.fillStyle = isSnowing ? "#cbd5e1" : "#1e293b";
         ctx.fillRect(0, roadTop, w, h - roadTop);
@@ -1387,68 +1388,67 @@
         ctx.strokeStyle = isSnowing ? "rgba(255,255,255,0.75)" : "rgba(255,255,255,0.35)";
         ctx.lineWidth = 1.6;
         ctx.setLineDash([12, 10]);
-        ctx.lineDashOffset = -(t * 1.4);
+        ctx.lineDashOffset = -(t * 1.1);
         ctx.beginPath();
         ctx.moveTo(0, roadTop + 14);
         ctx.lineTo(w, roadTop + 14);
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // Муайян кардани либос вобаста ба фасл, ҳарорат ва бориш
+        // Либоси бача вобаста ба фасл, ҳарорат ва бориш
         let outfit = "autumn";
         if (isSnowing || season === "winter" || temp <= 3) outfit = "winter";
         else if (isSunnyClear || season === "summer" || temp >= 24) outfit = "summer";
         else if (season === "spring" || (temp > 12 && temp < 24 && !isRaining)) outfit = "spring";
 
-        let coatColor = "#d97706";
-        let pantsColor = "#1f2937";
-        let hasHeavyCoat = true;
+        let jacketColor = "#b45309";
+        let pantsColor = "#1e293b";
+        let hasHeavyJacket = true;
         let hasScarf = false;
 
         if (outfit === "winter") {
-            coatColor = "#0284c7";
+            jacketColor = "#0369a1";
             pantsColor = "#0f172a";
-            hasHeavyCoat = true;
+            hasHeavyJacket = true;
             hasScarf = true;
         } else if (outfit === "summer") {
-            coatColor = "#ec4899";
-            pantsColor = "#2563eb";
-            hasHeavyCoat = false;
+            jacketColor = "#0ea5e9";
+            pantsColor = "#1d4ed8";
+            hasHeavyJacket = false;
             hasScarf = false;
         } else if (outfit === "spring") {
-            coatColor = "#10b981";
+            jacketColor = "#059669";
             pantsColor = "#1e3a8a";
-            hasHeavyCoat = true;
+            hasHeavyJacket = true;
             hasScarf = false;
         } else {
-            coatColor = "#ea580c";
+            jacketColor = "#c2410c";
             pantsColor = "#334155";
-            hasHeavyCoat = true;
+            hasHeavyJacket = true;
             hasScarf = true;
         }
 
-        // Духтари роҳраванда аз тарафи чап ба тарафи рост (рӯ ба рост)
+        // Бачаи роҳраванда оҳиста аз чап ба рост
         const baseX = 96;
-        const bobY = Math.sin(t * 0.14) * 2.2;
-        const legSwing = Math.sin(t * 0.14) * 0.34;
+        const bobY = Math.sin(t * 0.14) * 1.5;
+        const legSwing = Math.sin(t * 0.14) * 0.25;
         const footY = roadTop + 10;
 
-        // Соя дар замин
+        // Соя дар роҳ
         ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
         ctx.beginPath();
-        ctx.ellipse(baseX, footY + 3, 18, 3.5, 0, 0, Math.PI * 2);
+        ctx.ellipse(baseX, footY + 3, 19, 3.5, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Пойҳои ҳаракаткунанда
+        // Пойҳои ҳаракаткунанда (оҳиста)
         const hipY = footY - 26 + bobY;
         const legLen = 24;
 
-        // Пойи қафо (чап)
         ctx.save();
-        ctx.translate(baseX - 2, hipY);
+        ctx.translate(baseX - 2.5, hipY);
         ctx.rotate(-legSwing);
         ctx.strokeStyle = pantsColor;
-        ctx.lineWidth = 5.5;
+        ctx.lineWidth = 6;
         ctx.lineCap = "round";
         ctx.beginPath();
         ctx.moveTo(0, 0);
@@ -1456,12 +1456,11 @@
         ctx.stroke();
         ctx.restore();
 
-        // Пойи пеш (рост)
         ctx.save();
-        ctx.translate(baseX + 3, hipY);
+        ctx.translate(baseX + 3.5, hipY);
         ctx.rotate(legSwing);
         ctx.strokeStyle = pantsColor;
-        ctx.lineWidth = 5.5;
+        ctx.lineWidth = 6;
         ctx.lineCap = "round";
         ctx.beginPath();
         ctx.moveTo(0, 0);
@@ -1469,93 +1468,91 @@
         ctx.stroke();
         ctx.restore();
 
-        // Бадан / либос
-        const torsoTop = hipY - (hasHeavyCoat ? 24 : 20);
-        ctx.fillStyle = coatColor;
+        // Куртка / футболкаи бача
+        const torsoTop = hipY - (hasHeavyJacket ? 25 : 21);
+        ctx.fillStyle = jacketColor;
         ctx.beginPath();
-        ctx.roundRect(baseX - 8, torsoTop, 17, hipY - torsoTop + 2, 5);
+        ctx.roundRect(baseX - 9, torsoTop, 19, hipY - torsoTop + 2, 5);
         ctx.fill();
 
         if (hasScarf) {
-            ctx.fillStyle = "#f8fafc";
-            ctx.fillRect(baseX - 7, torsoTop - 1, 15, 4);
+            ctx.fillStyle = "#e2e8f0";
+            ctx.fillRect(baseX - 8, torsoTop - 1, 17, 4);
         }
 
-        // Сар ва мӯй (ба самти рост нигаронида шудааст)
+        // Сар ва мӯйи кӯтоҳи бача (рӯ ба рост)
         const headY = torsoTop - 10;
         ctx.fillStyle = "#fcd34d";
         ctx.beginPath();
         ctx.arc(baseX + 1, headY, 8.2, 0, Math.PI * 2);
         ctx.fill();
 
-        // Мӯйи духтар
-        ctx.fillStyle = "#451a03";
+        // Мӯйи кӯтоҳи бача
+        ctx.fillStyle = "#292524";
         ctx.beginPath();
-        ctx.arc(baseX - 1, headY - 1, 8.2, Math.PI * 0.65, Math.PI * 1.95);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(baseX - 8.5, headY + 1, 3.6, 0, Math.PI * 2);
+        ctx.arc(baseX + 0.5, headY - 1.5, 8.3, Math.PI * 0.95, Math.PI * 2.05);
+        ctx.closePath();
         ctx.fill();
 
         // Чашм ба самти рост
         ctx.fillStyle = "#0f172a";
         ctx.beginPath();
-        ctx.arc(baseX + 5.2, headY + 0.3, 1.2, 0, Math.PI * 2);
+        ctx.arc(baseX + 5.3, headY + 0.3, 1.25, 0, Math.PI * 2);
         ctx.fill();
 
-        // Зонтик: агар борон занад болои сар кушода мешавад, агар абрнок бошад дар даст нигоҳ медорад
+        // Зонтик: вақти борон болои сар кушода, вақти абрнок дар даст
         if (isRaining) {
             const umbTopY = headY - 22;
             ctx.strokeStyle = "#f1f5f9";
             ctx.lineWidth = 2.2;
             ctx.beginPath();
-            ctx.moveTo(baseX + 7, torsoTop + 4);
-            ctx.lineTo(baseX + 7, umbTopY);
+            ctx.moveTo(baseX + 8, torsoTop + 5);
+            ctx.lineTo(baseX + 8, umbTopY);
             ctx.stroke();
 
-            ctx.fillStyle = "#38bdf8";
+            ctx.fillStyle = "#0284c7";
             ctx.beginPath();
-            ctx.arc(baseX + 7, umbTopY + 3, 21, Math.PI, 0);
+            ctx.arc(baseX + 8, umbTopY + 3, 22, Math.PI, 0);
             ctx.closePath();
             ctx.fill();
 
-            ctx.strokeStyle = "#e0f2fe";
+            ctx.strokeStyle = "#bae6fd";
             ctx.lineWidth = 1.2;
             ctx.stroke();
         } else if (isCloudy) {
-            const handX = baseX + 11;
+            const handX = baseX + 12;
             const handY = torsoTop + 12;
             ctx.strokeStyle = "#f1f5f9";
             ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.moveTo(baseX + 5, torsoTop + 5);
+            ctx.moveTo(baseX + 6, torsoTop + 5);
             ctx.lineTo(handX, handY);
             ctx.lineTo(handX + 4, handY - 13);
             ctx.stroke();
 
-            ctx.fillStyle = "#f472b6";
+            ctx.fillStyle = "#38bdf8";
             ctx.beginPath();
             ctx.arc(handX + 4, handY - 12, 11, Math.PI, 0);
             ctx.closePath();
             ctx.fill();
         } else {
-            // Дасти озод ҳангоми роҳ рафтан
+            // Дасти озод ҳангоми роҳ рафтани ором
             ctx.strokeStyle = "#fcd34d";
-            ctx.lineWidth = 3.5;
+            ctx.lineWidth = 3.6;
             ctx.lineCap = "round";
             ctx.beginPath();
             ctx.moveTo(baseX + 1, torsoTop + 5);
-            ctx.lineTo(baseX + 8 - legSwing * 10, torsoTop + 15);
+            ctx.lineTo(baseX + 7 - legSwing * 8, torsoTop + 15);
             ctx.stroke();
         }
 
-        // Бориши воқеии борон (бе абраки лухтакӣ)
+        // Бориши воқеии борон
         if (isRaining) {
             ctx.strokeStyle = "rgba(186, 230, 253, 0.85)";
             ctx.lineWidth = 1.4;
             sceneState.drops.forEach((d) => {
                 d.y += d.speed;
-                d.x -= 0.7;
+                d.x -= 0.55;
                 if (d.y > roadTop + 6) {
                     d.y = -8;
                     d.x = Math.random() * w;
@@ -1563,7 +1560,7 @@
                 if (d.x < 0) d.x += w;
                 ctx.beginPath();
                 ctx.moveTo(d.x, d.y);
-                ctx.lineTo(d.x - 1.6, d.y + d.len);
+                ctx.lineTo(d.x - 1.4, d.y + d.len);
                 ctx.stroke();
             });
         }
@@ -1573,7 +1570,7 @@
             ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
             sceneState.flakes.forEach((f) => {
                 f.y += f.speed;
-                const swayX = f.x + Math.sin(t * 0.05 + f.phase) * 3.5;
+                const swayX = f.x + Math.sin(t * 0.06 + f.phase) * 3;
                 if (f.y > roadTop + 6) {
                     f.y = -6;
                     f.x = Math.random() * w;
