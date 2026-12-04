@@ -335,7 +335,7 @@
             gap: 8px;
         }
         .city-title {
-            font-size: 21px;
+            font-size: 20px;
             font-weight: 800;
             line-height: 1.15;
         }
@@ -476,12 +476,12 @@
         }
         .forecast-row {
             display: grid;
-            grid-template-columns: 96px 1fr 72px;
+            grid-template-columns: 100px 1fr 74px;
             align-items: center;
             font-size: 12px;
             padding: 2.5px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            gap: 4px;
+            gap: 6px;
         }
         .forecast-row:last-child {
             border-bottom: none;
@@ -489,24 +489,28 @@
         .forecast-day {
             font-weight: 600;
             white-space: nowrap;
+            text-align: left;
         }
+        /* Гурӯҳи мутавозини иконка ва эҳтимоли бориш дар маркази сатр */
         .forecast-center-group {
-            display: grid;
-            grid-template-columns: 20px auto;
+            display: flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
+            gap: 6px;
+            width: 100%;
         }
         .forecast-icon-svg {
-            width: 17px;
-            height: 17px;
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
             display: block;
         }
         .precip-inline {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            font-size: 10.5px;
+            justify-content: flex-start;
+            min-width: 34px;
+            font-size: 11px;
             white-space: nowrap;
         }
         .precip-prob {
@@ -1721,9 +1725,10 @@
     }
 
     async function resolvePlaceLabel(lat, lon) {
+        const t = translations[currentLang] || translations.tg;
         const key = `${lat.toFixed(3)}_${lon.toFixed(3)}_${currentLang}`;
-        if (lastReverseKey === key && currentLocation && currentLocation.resolvedTitle) {
-            return { title: currentLocation.resolvedTitle, sub: currentLocation.resolvedSub };
+        if (lastReverseKey === key && currentLocation && currentLocation.resolvedSub) {
+            return { title: t.myLocation, sub: currentLocation.resolvedSub };
         }
         lastReverseKey = key;
         const langCode = currentLang.split("-")[0] || "en";
@@ -1732,15 +1737,17 @@
             if (resp.ok) {
                 const info = await resp.json();
                 const addr = info.address || {};
-                const localSpot = addr.road || addr.street || addr.village || addr.hamlet || addr.suburb || addr.neighbourhood || addr.town || addr.city || addr.county;
-                const regionPart = [addr.city || addr.town || addr.county, addr.state, addr.country].filter((v, i, a) => v && v !== localSpot && a.indexOf(v) === i).join(", ");
+                const regionPart = [addr.city || addr.town || addr.county, addr.state, addr.country].filter((v, i, a) => v && a.indexOf(v) === i).join(", ");
                 return {
-                    title: localSpot || info.name || `${lat.toFixed(4)}, ${lon.toFixed(4)}`,
+                    title: t.myLocation,
                     sub: `${regionPart ? regionPart + " • " : ""}${lat.toFixed(4)}, ${lon.toFixed(4)}`
                 };
             }
         } catch (e) {}
-        return null;
+        return {
+            title: t.myLocation,
+            sub: `${lat.toFixed(4)}, ${lon.toFixed(4)}`
+        };
     }
 
     async function detectLocationByIp() {
@@ -1808,7 +1815,7 @@
                     !currentLocation.isGps;
 
                 currentLocation = {
-                    name: (currentLocation && currentLocation.isGps && currentLocation.resolvedTitle) ? currentLocation.resolvedTitle : t.myLocation,
+                    name: t.myLocation,
                     country: (currentLocation && currentLocation.isGps && currentLocation.resolvedSub) ? currentLocation.resolvedSub : `${lat.toFixed(4)}, ${lon.toFixed(4)}`,
                     lat, lon, isGps: true, accuracy: acc
                 };
@@ -1821,9 +1828,9 @@
 
                 const rev = await resolvePlaceLabel(lat, lon);
                 if (rev && currentLocation && currentLocation.isGps) {
-                    currentLocation.resolvedTitle = rev.title;
+                    currentLocation.resolvedTitle = t.myLocation;
                     currentLocation.resolvedSub = rev.sub;
-                    currentLocation.name = rev.title;
+                    currentLocation.name = t.myLocation;
                     currentLocation.country = rev.sub;
                     persistLastLocation(currentLocation);
                     document.getElementById("cityName").innerText = currentLocation.name;
@@ -1919,15 +1926,15 @@
         document.getElementById("gpsRetryBtn").innerText = t.gpsBtnText;
 
         if (currentLocation && currentLocation.isGps) {
-            currentLocation.name = currentLocation.resolvedTitle || t.myLocation;
+            currentLocation.name = t.myLocation;
             document.getElementById("cityName").innerText = currentLocation.name;
             resolvePlaceLabel(currentLocation.lat, currentLocation.lon).then(rev => {
                 if (rev && currentLocation && currentLocation.isGps) {
-                    currentLocation.resolvedTitle = rev.title;
+                    currentLocation.resolvedTitle = t.myLocation;
                     currentLocation.resolvedSub = rev.sub;
-                    currentLocation.name = rev.title;
+                    currentLocation.name = t.myLocation;
                     currentLocation.country = rev.sub;
-                    document.getElementById("cityName").innerText = rev.title;
+                    document.getElementById("cityName").innerText = t.myLocation;
                     document.getElementById("countryName").innerText = rev.sub;
                 }
             });
@@ -2046,9 +2053,11 @@
     }
 
     function selectLocation(name, country, lat, lon, shouldSave = true, isGps = false) {
-        currentLocation = { name, country, lat, lon, isGps };
+        const t = translations[currentLang] || translations.tg;
+        const displayName = isGps ? t.myLocation : name;
+        currentLocation = { name: displayName, country, lat, lon, isGps };
         if (shouldSave) persistLastLocation(currentLocation);
-        document.getElementById("cityName").innerText = name;
+        document.getElementById("cityName").innerText = displayName;
         document.getElementById("countryName").innerText = country;
         document.getElementById("errorMsg").innerText = "";
         renderSavedPlaces();
@@ -2260,7 +2269,8 @@
         } catch (e) {}
 
         if (currentLocation) {
-            document.getElementById("cityName").innerText = currentLocation.name;
+            const t = translations[currentLang] || translations.tg;
+            document.getElementById("cityName").innerText = currentLocation.isGps ? t.myLocation : currentLocation.name;
             document.getElementById("countryName").innerText = currentLocation.country || "";
         }
         changeLanguage();
