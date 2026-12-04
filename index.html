@@ -315,10 +315,10 @@
         }
         .weather-split-row {
             display: grid;
-            grid-template-columns: 1.18fr 0.82fr;
+            grid-template-columns: 1.2fr 0.8fr;
             align-items: center;
             gap: 8px;
-            min-height: 118px;
+            min-height: 116px;
         }
         .weather-left-col {
             display: flex;
@@ -377,16 +377,25 @@
 
         .weather-right-col {
             position: relative;
-            height: 120px;
+            height: 116px;
             border-radius: 13px;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            overflow: hidden;
-            background: rgba(10, 18, 34, 0.42);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
         }
-        .scene-canvas {
+        .featured-weather-icon {
+            width: 82px;
+            height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .featured-weather-icon svg {
             width: 100%;
             height: 100%;
-            display: block;
         }
 
         .smart-tip {
@@ -845,16 +854,16 @@
                     <div class="city-title" id="cityName">Макони шумо (GPS)</div>
                     <button class="fav-btn" id="favBtn" onclick="toggleSavedPlace()" title="Сабт кардан">☆</button>
                 </div>
-                <div class="country-subtitle" id="countryName">38.5587, 68.4686</div>
+                <div class="country-subtitle" id="countryName">38.5586, 68.4802</div>
                 <div class="weather-row">
                     <div id="weatherIcon"></div>
-                    <div class="temp" id="temperature">6°C</div>
+                    <div class="temp" id="temperature">5°C</div>
                 </div>
                 <div class="condition" id="weatherCondition">Қисман абрнок</div>
             </div>
 
             <div class="weather-right-col">
-                <canvas id="roadSceneCanvas" class="scene-canvas" width="220" height="140"></canvas>
+                <div class="featured-weather-icon" id="rightWeatherIcon"></div>
             </div>
         </div>
         <div class="smart-tip" id="smartTip" style="display:none;"></div>
@@ -1260,330 +1269,13 @@
     let currentLang = localStorage.getItem(STORAGE_LANG) || "tg";
     let preferGps = localStorage.getItem(STORAGE_USE_GPS) !== "false";
     let selectedPlan = "year";
-    let currentLocation = { name: "Макони шумо (GPS)", country: "38.5587, 68.4686", lat: 38.5587, lon: 68.4686, isGps: true };
+    let currentLocation = { name: "Макони шумо (GPS)", country: "38.5586, 68.4802", lat: 38.5586, lon: 68.4802, isGps: true };
     let savedPlaces = [];
     let lastWeatherData = null;
     let lastUpdatedTime = null;
     let searchTimeout;
     let gpsCheckInProgress = false;
     let activationInterval = null;
-
-    let sceneState = {
-        code: 2,
-        temp: 6,
-        isDay: 1,
-        tick: 0,
-        drops: [],
-        flakes: []
-    };
-
-    function initParticles() {
-        sceneState.drops = Array.from({ length: 28 }, (_, i) => ({
-            x: (i * 19) % 220,
-            y: (i * 13) % 105,
-            len: 7 + (i % 5),
-            speed: 2.8 + (i % 3) * 0.7
-        }));
-        sceneState.flakes = Array.from({ length: 20 }, (_, i) => ({
-            x: (i * 23) % 220,
-            y: (i * 11) % 105,
-            r: 1.4 + (i % 3) * 0.65,
-            speed: 0.6 + (i % 3) * 0.3,
-            phase: i * 0.7
-        }));
-    }
-
-    function getSeasonName() {
-        const month = new Date().getMonth() + 1;
-        if (month >= 3 && month <= 5) return "spring";
-        if (month >= 6 && month <= 8) return "summer";
-        if (month >= 9 && month <= 11) return "autumn";
-        return "winter";
-    }
-
-    function setSceneWeather(code, temp, isDay) {
-        sceneState.code = code;
-        sceneState.temp = temp;
-        sceneState.isDay = isDay;
-    }
-
-    function drawRoadScene() {
-        const canvas = document.getElementById("roadSceneCanvas");
-        if (!canvas) return;
-        const ctx = canvas.getContext("2d");
-        const w = canvas.width;
-        const h = canvas.height;
-        // Қадами оҳистатар барои роҳ рафтани ором
-        const t = sceneState.tick * 0.55;
-
-        const code = sceneState.code;
-        const temp = sceneState.temp;
-        const isDay = sceneState.isDay;
-        const season = getSeasonName();
-
-        const isRaining = (code >= 51 && code <= 67) || code === 80 || code >= 95;
-        const isSnowing = (code >= 71 && code <= 77) || code === 85;
-        const isCloudy = isRaining || isSnowing || code === 2 || code === 3 || (code >= 45 && code <= 48);
-        const isSunnyClear = !isRaining && !isSnowing && (code === 0 || code === 1) && isDay === 1 && temp >= 18;
-
-        ctx.clearRect(0, 0, w, h);
-
-        // Осмон
-        const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.72);
-        if (isRaining) {
-            skyGrad.addColorStop(0, "#1e293b");
-            skyGrad.addColorStop(1, "#334155");
-        } else if (isSnowing) {
-            skyGrad.addColorStop(0, "#334155");
-            skyGrad.addColorStop(1, "#64748b");
-        } else if (isDay === 0) {
-            skyGrad.addColorStop(0, "#090d16");
-            skyGrad.addColorStop(1, "#1e293b");
-        } else {
-            skyGrad.addColorStop(0, "#2563eb");
-            skyGrad.addColorStop(1, "#7dd3fc");
-        }
-        ctx.fillStyle = skyGrad;
-        ctx.fillRect(0, 0, w, h * 0.74);
-
-        // Офтоб ё моҳ
-        if (!isRaining && !isSnowing) {
-            if (isDay === 1 && (code === 0 || code === 1 || code === 2)) {
-                ctx.fillStyle = "rgba(251, 191, 36, 0.9)";
-                ctx.beginPath();
-                ctx.arc(182, 24, 11, 0, Math.PI * 2);
-                ctx.fill();
-            } else if (isDay === 0) {
-                ctx.fillStyle = "rgba(253, 230, 138, 0.85)";
-                ctx.beginPath();
-                ctx.arc(182, 23, 9, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-
-        // Абри воқеӣ
-        if (isCloudy) {
-            ctx.fillStyle = isRaining ? "#475569" : "#cbd5e1";
-            ctx.beginPath();
-            ctx.arc(152, 22, 13, 0, Math.PI * 2);
-            ctx.arc(166, 18, 16, 0, Math.PI * 2);
-            ctx.arc(183, 22, 12, 0, Math.PI * 2);
-            ctx.fill();
-
-            if (isRaining) {
-                ctx.fillStyle = "#334155";
-                ctx.beginPath();
-                ctx.arc(46, 19, 14, 0, Math.PI * 2);
-                ctx.arc(62, 15, 17, 0, Math.PI * 2);
-                ctx.arc(79, 20, 13, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-
-        // Роҳи пиёдагард бо ҳаракати оҳиста аз чап ба рост
-        const roadTop = h * 0.72;
-        ctx.fillStyle = isSnowing ? "#cbd5e1" : "#1e293b";
-        ctx.fillRect(0, roadTop, w, h - roadTop);
-
-        ctx.strokeStyle = isSnowing ? "rgba(255,255,255,0.75)" : "rgba(255,255,255,0.35)";
-        ctx.lineWidth = 1.6;
-        ctx.setLineDash([12, 10]);
-        ctx.lineDashOffset = -(t * 1.1);
-        ctx.beginPath();
-        ctx.moveTo(0, roadTop + 14);
-        ctx.lineTo(w, roadTop + 14);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // Либоси бача вобаста ба фасл, ҳарорат ва бориш
-        let outfit = "autumn";
-        if (isSnowing || season === "winter" || temp <= 3) outfit = "winter";
-        else if (isSunnyClear || season === "summer" || temp >= 24) outfit = "summer";
-        else if (season === "spring" || (temp > 12 && temp < 24 && !isRaining)) outfit = "spring";
-
-        let jacketColor = "#b45309";
-        let pantsColor = "#1e293b";
-        let hasHeavyJacket = true;
-        let hasScarf = false;
-
-        if (outfit === "winter") {
-            jacketColor = "#0369a1";
-            pantsColor = "#0f172a";
-            hasHeavyJacket = true;
-            hasScarf = true;
-        } else if (outfit === "summer") {
-            jacketColor = "#0ea5e9";
-            pantsColor = "#1d4ed8";
-            hasHeavyJacket = false;
-            hasScarf = false;
-        } else if (outfit === "spring") {
-            jacketColor = "#059669";
-            pantsColor = "#1e3a8a";
-            hasHeavyJacket = true;
-            hasScarf = false;
-        } else {
-            jacketColor = "#c2410c";
-            pantsColor = "#334155";
-            hasHeavyJacket = true;
-            hasScarf = true;
-        }
-
-        // Бачаи роҳраванда оҳиста аз чап ба рост
-        const baseX = 96;
-        const bobY = Math.sin(t * 0.14) * 1.5;
-        const legSwing = Math.sin(t * 0.14) * 0.25;
-        const footY = roadTop + 10;
-
-        // Соя дар роҳ
-        ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
-        ctx.beginPath();
-        ctx.ellipse(baseX, footY + 3, 19, 3.5, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Пойҳои ҳаракаткунанда (оҳиста)
-        const hipY = footY - 26 + bobY;
-        const legLen = 24;
-
-        ctx.save();
-        ctx.translate(baseX - 2.5, hipY);
-        ctx.rotate(-legSwing);
-        ctx.strokeStyle = pantsColor;
-        ctx.lineWidth = 6;
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(0, legLen);
-        ctx.stroke();
-        ctx.restore();
-
-        ctx.save();
-        ctx.translate(baseX + 3.5, hipY);
-        ctx.rotate(legSwing);
-        ctx.strokeStyle = pantsColor;
-        ctx.lineWidth = 6;
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(0, legLen);
-        ctx.stroke();
-        ctx.restore();
-
-        // Куртка / футболкаи бача
-        const torsoTop = hipY - (hasHeavyJacket ? 25 : 21);
-        ctx.fillStyle = jacketColor;
-        ctx.beginPath();
-        ctx.roundRect(baseX - 9, torsoTop, 19, hipY - torsoTop + 2, 5);
-        ctx.fill();
-
-        if (hasScarf) {
-            ctx.fillStyle = "#e2e8f0";
-            ctx.fillRect(baseX - 8, torsoTop - 1, 17, 4);
-        }
-
-        // Сар ва мӯйи кӯтоҳи бача (рӯ ба рост)
-        const headY = torsoTop - 10;
-        ctx.fillStyle = "#fcd34d";
-        ctx.beginPath();
-        ctx.arc(baseX + 1, headY, 8.2, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Мӯйи кӯтоҳи бача
-        ctx.fillStyle = "#292524";
-        ctx.beginPath();
-        ctx.arc(baseX + 0.5, headY - 1.5, 8.3, Math.PI * 0.95, Math.PI * 2.05);
-        ctx.closePath();
-        ctx.fill();
-
-        // Чашм ба самти рост
-        ctx.fillStyle = "#0f172a";
-        ctx.beginPath();
-        ctx.arc(baseX + 5.3, headY + 0.3, 1.25, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Зонтик: вақти борон болои сар кушода, вақти абрнок дар даст
-        if (isRaining) {
-            const umbTopY = headY - 22;
-            ctx.strokeStyle = "#f1f5f9";
-            ctx.lineWidth = 2.2;
-            ctx.beginPath();
-            ctx.moveTo(baseX + 8, torsoTop + 5);
-            ctx.lineTo(baseX + 8, umbTopY);
-            ctx.stroke();
-
-            ctx.fillStyle = "#0284c7";
-            ctx.beginPath();
-            ctx.arc(baseX + 8, umbTopY + 3, 22, Math.PI, 0);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.strokeStyle = "#bae6fd";
-            ctx.lineWidth = 1.2;
-            ctx.stroke();
-        } else if (isCloudy) {
-            const handX = baseX + 12;
-            const handY = torsoTop + 12;
-            ctx.strokeStyle = "#f1f5f9";
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(baseX + 6, torsoTop + 5);
-            ctx.lineTo(handX, handY);
-            ctx.lineTo(handX + 4, handY - 13);
-            ctx.stroke();
-
-            ctx.fillStyle = "#38bdf8";
-            ctx.beginPath();
-            ctx.arc(handX + 4, handY - 12, 11, Math.PI, 0);
-            ctx.closePath();
-            ctx.fill();
-        } else {
-            // Дасти озод ҳангоми роҳ рафтани ором
-            ctx.strokeStyle = "#fcd34d";
-            ctx.lineWidth = 3.6;
-            ctx.lineCap = "round";
-            ctx.beginPath();
-            ctx.moveTo(baseX + 1, torsoTop + 5);
-            ctx.lineTo(baseX + 7 - legSwing * 8, torsoTop + 15);
-            ctx.stroke();
-        }
-
-        // Бориши воқеии борон
-        if (isRaining) {
-            ctx.strokeStyle = "rgba(186, 230, 253, 0.85)";
-            ctx.lineWidth = 1.4;
-            sceneState.drops.forEach((d) => {
-                d.y += d.speed;
-                d.x -= 0.55;
-                if (d.y > roadTop + 6) {
-                    d.y = -8;
-                    d.x = Math.random() * w;
-                }
-                if (d.x < 0) d.x += w;
-                ctx.beginPath();
-                ctx.moveTo(d.x, d.y);
-                ctx.lineTo(d.x - 1.4, d.y + d.len);
-                ctx.stroke();
-            });
-        }
-
-        // Бориши барф
-        if (isSnowing) {
-            ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
-            sceneState.flakes.forEach((f) => {
-                f.y += f.speed;
-                const swayX = f.x + Math.sin(t * 0.06 + f.phase) * 3;
-                if (f.y > roadTop + 6) {
-                    f.y = -6;
-                    f.x = Math.random() * w;
-                }
-                ctx.beginPath();
-                ctx.arc(swayX, f.y, f.r, 0, Math.PI * 2);
-                ctx.fill();
-            });
-        }
-
-        sceneState.tick += 1;
-        requestAnimationFrame(drawRoadScene);
-    }
 
     function selectPlan(plan) {
         selectedPlan = plan;
@@ -1833,6 +1525,13 @@
         return `<svg class="${className}" viewBox="0 0 64 64" fill="none">${inner}</svg>`;
     }
 
+    function updateRightWeatherIcon(code, isDay = 1) {
+        const rightBox = document.getElementById("rightWeatherIcon");
+        if (rightBox) {
+            rightBox.innerHTML = getWeatherSvg(code, isDay, "featured-weather-icon-svg");
+        }
+    }
+
     function updateDynamicBackground(temp, isDay) {
         document.body.className = "";
         if (isDay === 0) document.body.classList.add("theme-night");
@@ -2077,9 +1776,9 @@
         document.getElementById("pressureVal").innerText = `${mmHg} ${t.pressureUnit}`;
 
         document.getElementById("weatherIcon").innerHTML = getWeatherSvg(cur.weather_code, cur.is_day, "main-icon-svg");
+        updateRightWeatherIcon(cur.weather_code, cur.is_day);
         document.getElementById("weatherCondition").innerText = t.codes[cur.weather_code] || t.codes[2];
         updateDynamicBackground(cur.temperature_2m, cur.is_day);
-        setSceneWeather(cur.weather_code, tempRounded, cur.is_day);
 
         const tipEl = document.getElementById("smartTip");
         let tipText = t.tipMild;
@@ -2248,9 +1947,6 @@
     });
 
     window.onload = () => {
-        initParticles();
-        requestAnimationFrame(drawRoadScene);
-
         ensureTrialStart();
         document.getElementById("langSelect").value = currentLang;
         loadSavedPlaces();
@@ -2262,7 +1958,7 @@
         document.getElementById("cityName").innerText = currentLocation.name;
         document.getElementById("countryName").innerText = currentLocation.country || "";
         document.getElementById("weatherIcon").innerHTML = getWeatherSvg(2, 1, "main-icon-svg");
-        setSceneWeather(2, 6, 1);
+        updateRightWeatherIcon(2, 1);
         changeLanguage();
         fetchWeather();
         checkGpsAndUpdateLocation(preferGps);
