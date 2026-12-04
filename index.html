@@ -377,6 +377,7 @@
             color: #fef08a;
             border-radius: 9px;
             padding: 3.5px 9px;
+            margin-bottom: 5px;
             font-size: 10.5px;
             font-weight: 600;
             flex-shrink: 0;
@@ -959,7 +960,7 @@
         </select>
 
         <div class="top-actions">
-            <button class="icon-action-btn" onclick="shareWeather()" id="shareBtn" title="Мубодила">📤</button>
+            <button class="icon-action-btn" onclick="shareAppLink()" id="shareBtn" title="Мубодилаи ссылка">📤</button>
             <button class="icon-action-btn" onclick="requestGpsNow(true)" id="gpsBtn" title="GPS">📍</button>
             <div class="live-badge" onclick="liveCycle()" title="Навсозӣ">
                 <div class="dot"></div>
@@ -992,8 +993,6 @@
         <div class="saved-list" id="savedList"></div>
     </div>
 
-    <div class="alert-banner" id="weatherAlertBanner"></div>
-
     <div class="weather-main">
         <div class="weather-hero-layout">
             <div class="weather-left-block">
@@ -1014,6 +1013,7 @@
     </div>
 
     <div class="hourly-section">
+        <div class="alert-banner" id="weatherAlertBanner"></div>
         <div class="hourly-header">
             <div class="hourly-title" id="lblHourly">Пешгӯии 24-соата</div>
             <div class="hourly-selected-info" id="hourlySelectedInfo" onclick="resetSelectedHour()"></div>
@@ -1277,7 +1277,7 @@
             alertTempDrop: (diff) => `⚡ Тағйири ҳарорат дар соатҳои наздик: ${diff > 0 ? "+" : ""}${diff}°`,
             alertPrecip: (p) => `🌧 Эҳтимоли баланди бориш дар соатҳои наздик: ${p}%`,
             hourHint: "Барои дидани соат пахш кунед",
-            shareCopied: "Маълумоти ҳаво нусха шуд!",
+            linkCopied: "Ссылкаи барнома нусха шуд!",
             codes: DEFAULT_CODES_TG
         },
         ru: {
@@ -1326,7 +1326,7 @@
             alertTempDrop: (diff) => `⚡ Изменение температуры в ближайшие часы: ${diff > 0 ? "+" : ""}${diff}°`,
             alertPrecip: (p) => `🌧 Высокая вероятность осадков в ближайшие часы: ${p}%`,
             hourHint: "Нажмите на час для деталей",
-            shareCopied: "Сводка погоды скопирована!",
+            linkCopied: "Ссылка на приложение скопирована!",
             codes: {
                 0: "Ясно", 1: "Малооблачно", 2: "Переменная облачность", 3: "Пасмурно",
                 45: "Туман", 48: "Туман", 51: "Морось", 53: "Морось", 55: "Сильная морось",
@@ -1380,7 +1380,7 @@
             alertTempDrop: (diff) => `⚡ Temp shift in upcoming hours: ${diff > 0 ? "+" : ""}${diff}°`,
             alertPrecip: (p) => `🌧 High precipitation chance soon: ${p}%`,
             hourHint: "Tap an hour to inspect",
-            shareCopied: "Weather summary copied!",
+            linkCopied: "App link copied!",
             codes: {
                 0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
                 45: "Fog", 48: "Fog", 51: "Drizzle", 53: "Drizzle", 55: "Dense drizzle",
@@ -1750,23 +1750,23 @@
         }, 1000);
     }
 
-    async function shareWeather() {
+    async function shareAppLink() {
         const t = translations[currentLang] || translations.tg;
-        const place = document.getElementById("cityName").innerText || "";
-        const temp = document.getElementById("temperature").innerText || "";
-        const cond = document.getElementById("weatherCondition").innerText || "";
-        const text = `${place}: ${temp} (${cond}) — ${t.brandGroup}`;
+        const appUrl = window.location.href;
 
         if (navigator.share) {
             try {
-                await navigator.share({ title: document.title, text });
+                await navigator.share({
+                    title: document.title,
+                    url: appUrl
+                });
                 return;
             } catch (e) {}
         }
-        await copyTextValue(text, null);
+        await copyTextValue(appUrl, null);
         const errEl = document.getElementById("errorMsg");
         errEl.style.color = "#86efac";
-        errEl.innerText = t.shareCopied;
+        errEl.innerText = t.linkCopied;
         setTimeout(() => {
             errEl.style.color = "#ffb4b4";
             errEl.innerText = "";
@@ -2236,7 +2236,7 @@
         updateDynamicBackground(activeTempRaw, activeIsDay);
         updateWeatherEffects(activeCode, activeIsDay);
 
-        // Ҳушдори тағйири тез дар 6 соати оянда
+        // Ҳушдори тағйири тез дар болои пешгӯии 24-соата
         const alertBanner = document.getElementById("weatherAlertBanner");
         let alertMsg = "";
         if (data.hourly && data.hourly.temperature_2m) {
@@ -2271,7 +2271,6 @@
         tipEl.innerText = `💡 ${tipText}`;
         tipEl.style.display = "block";
 
-        // Паёми муфид барои ронандагон
         const roadTipEl = document.getElementById("roadTip");
         const isPrecipNow = (activeCode >= 51 && activeCode <= 85);
         if (tempRounded <= 1 && isPrecipNow) {
