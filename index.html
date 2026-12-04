@@ -232,7 +232,7 @@
             background: #162440;
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 11px;
-            max-height: 170px;
+            max-height: 190px;
             overflow-y: auto;
             z-index: 100;
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
@@ -246,6 +246,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
         }
         .suggestion-item:last-child {
             border-bottom: none;
@@ -255,10 +256,11 @@
         }
         .suggestion-tag {
             font-size: 10px;
-            opacity: 0.75;
+            opacity: 0.8;
             background: rgba(255, 255, 255, 0.12);
             padding: 2px 5px;
             border-radius: 5px;
+            flex-shrink: 0;
         }
         .saved-section {
             display: flex;
@@ -821,7 +823,7 @@
 
     <div class="search-box">
         <div class="search-input-group">
-            <input type="text" id="cityInput" placeholder="Шаҳр ё ноҳияро нависед..." oninput="searchLocations()">
+            <input type="text" id="cityInput" placeholder="Давлат, шаҳр, ноҳия, деҳа ё кӯча..." oninput="searchLocations()">
             <button class="search-btn" onclick="searchLocations()">🔍</button>
         </div>
         <div class="suggestions" id="suggestionsBox"></div>
@@ -1017,20 +1019,20 @@
         telegramUsername: "Sirojiddin_Naqimov"
     };
 
-    const STORAGE_LAST_LOC = "weather_app_last_location_gh_v1";
-    const STORAGE_SAVED_PLACES = "weather_app_saved_places_gh_v1";
-    const STORAGE_LANG = "weather_app_lang_gh_v1";
-    const STORAGE_USE_GPS = "weather_app_use_gps_gh_v1";
-    const STORAGE_TRIAL_START = "weather_app_trial_start_gh_v1";
-    const STORAGE_SUB_EXPIRY = "weather_app_sub_expiry_gh_v1";
-    const STORAGE_USED_CODES = "weather_app_used_codes_gh_v1";
-    const STORAGE_MAX_SEEN_TIME = "weather_app_max_seen_time_gh_v1";
-    const STORAGE_CLOCK_TAMPERED = "weather_app_clock_tampered_gh_v1";
-    const STORAGE_CACHED_WEATHER = "weather_app_cached_data_gh_v1";
+    const STORAGE_LAST_LOC = "weather_app_last_location_gh_v2";
+    const STORAGE_SAVED_PLACES = "weather_app_saved_places_gh_v2";
+    const STORAGE_LANG = "weather_app_lang_gh_v2";
+    const STORAGE_USE_GPS = "weather_app_use_gps_gh_v2";
+    const STORAGE_TRIAL_START = "weather_app_trial_start_gh_v2";
+    const STORAGE_SUB_EXPIRY = "weather_app_sub_expiry_gh_v2";
+    const STORAGE_USED_CODES = "weather_app_used_codes_gh_v2";
+    const STORAGE_MAX_SEEN_TIME = "weather_app_max_seen_time_gh_v2";
+    const STORAGE_CLOCK_TAMPERED = "weather_app_clock_tampered_gh_v2";
+    const STORAGE_CACHED_WEATHER = "weather_app_cached_data_gh_v2";
 
     const translations = {
         tg: {
-            placeholder: "Шаҳр ё ноҳияро нависед...",
+            placeholder: "Давлат, шаҳр, ноҳия, деҳа ё кӯча...",
             feels: "Ҳис мешавад",
             humidity: "Намнокӣ",
             pressure: "Фишор",
@@ -1051,7 +1053,7 @@
             emptySaved: "Ҳанӯз ҷое сабт нашудааст. ☆-ро пахш кунед.",
             myLocation: "Макони шумо (GPS)",
             detectingLoc: "Муайянкунии макон...",
-            selectOrEnableLoc: "GPS-ро фаъол кунед ё шаҳрро ҷустуҷӯ намоед",
+            selectOrEnableLoc: "GPS-ро фаъол кунед ё маконро ҷустуҷӯ намоед",
             gpsPrompt: "GPS хомӯш ё баста аст. Барои макони дақиқ GPS-ро фаъол кунед.",
             gpsBtnText: "Санҷиши GPS",
             notFound: "Макон ёфт нашуд.",
@@ -1100,7 +1102,7 @@
             }
         },
         ru: {
-            placeholder: "Введите город или район...",
+            placeholder: "Страна, город, район, село или улица...",
             feels: "Ощущается",
             humidity: "Влажность",
             pressure: "Давление",
@@ -1121,7 +1123,7 @@
             emptySaved: "Нет сохранённых мест. Нажмите ☆.",
             myLocation: "Ваше местоположение (GPS)",
             detectingLoc: "Определение местоположения...",
-            selectOrEnableLoc: "Включите GPS или найдите город",
+            selectOrEnableLoc: "Включите GPS или найдите место",
             gpsPrompt: "GPS выключен. Включите GPS для точной погоды.",
             gpsBtnText: "Проверить GPS",
             notFound: "Место не найдено.",
@@ -1170,7 +1172,7 @@
             }
         },
         en: {
-            placeholder: "Enter city or district...",
+            placeholder: "Country, city, district, village or street...",
             feels: "Feels like",
             humidity: "Humidity",
             pressure: "Pressure",
@@ -1191,7 +1193,7 @@
             emptySaved: "No saved places yet. Tap ☆.",
             myLocation: "Your Location (GPS)",
             detectingLoc: "Detecting location...",
-            selectOrEnableLoc: "Enable GPS or search a city",
+            selectOrEnableLoc: "Enable GPS or search a place",
             gpsPrompt: "GPS is off. Enable GPS for accurate location.",
             gpsBtnText: "Check GPS",
             notFound: "Location not found.",
@@ -1249,9 +1251,37 @@
         { name: "Хоруғ", sub: "ВМКБ, Тоҷикистон", lat: 37.4897, lon: 71.5530, keys: ["хоруғ", "хорог", "khorugh"] },
         { name: "Панҷакент", sub: "Суғд, Тоҷикистон", lat: 39.4952, lon: 67.6093, keys: ["панҷакент", "пенджикент", "panjakent"] },
         { name: "Истаравшан", sub: "Суғд, Тоҷикистон", lat: 39.9142, lon: 69.0033, keys: ["истаравшан", "уратюбе", "istaravshan"] },
+        { name: "Конибодом", sub: "Суғд, Тоҷикистон", lat: 40.2894, lon: 70.4258, keys: ["конибодом", "канибадам", "konibodom"] },
+        { name: "Исфара", sub: "Суғд, Тоҷикистон", lat: 40.1264, lon: 70.6253, keys: ["исфара", "isfara"] },
+        { name: "Бӯстон", sub: "Суғд, Тоҷикистон", lat: 40.2708, lon: 69.6442, keys: ["бӯстон", "чкаловск", "buston"] },
+        { name: "Гулистон", sub: "Суғд, Тоҷикистон", lat: 40.2747, lon: 69.7850, keys: ["гулистон", "қайроққум", "guliston"] },
+        { name: "Айнӣ", sub: "Суғд, Тоҷикистон", lat: 39.3931, lon: 68.5364, keys: ["айнӣ", "айни", "aini"] },
+        { name: "Кӯҳистони Мастчоҳ", sub: "Суғд, Тоҷикистон", lat: 39.5667, lon: 69.6000, keys: ["мастчоҳ", "мастчах", "mastchoh"] },
         { name: "Турсунзода", sub: "НТҶ, Тоҷикистон", lat: 38.5127, lon: 68.2316, keys: ["турсунзода", "турсунзаде", "tursunzoda"] },
         { name: "Ҳисор", sub: "НТҶ, Тоҷикистон", lat: 38.5250, lon: 68.5512, keys: ["ҳисор", "гиссар", "hisor"] },
-        { name: "Ваҳдат", sub: "НТҶ, Тоҷикистон", lat: 38.5563, lon: 69.0135, keys: ["ваҳдат", "вахдат", "vahdat"] }
+        { name: "Ваҳдат", sub: "НТҶ, Тоҷикистон", lat: 38.5563, lon: 69.0135, keys: ["ваҳдат", "вахдат", "vahdat"] },
+        { name: "Рӯдакӣ", sub: "НТҶ, Тоҷикистон", lat: 38.4453, lon: 68.7847, keys: ["рӯдакӣ", "рудаки", "ленин", "rudaki"] },
+        { name: "Файзобод", sub: "НТҶ, Тоҷикистон", lat: 38.5444, lon: 69.3250, keys: ["файзобод", "файзабад", "fayzobod"] },
+        { name: "Роғун", sub: "НТҶ, Тоҷикистон", lat: 38.6939, lon: 69.8322, keys: ["роғун", "рогун", "rogun"] },
+        { name: "Нуробод", sub: "НТҶ, Тоҷикистон", lat: 38.9439, lon: 70.0369, keys: ["нуробод", "комсомолабад", "nurobod"] },
+        { name: "Рашт", sub: "НТҶ, Тоҷикистон", lat: 39.0286, lon: 70.3711, keys: ["рашт", "ғарм", "гарм", "rasht"] },
+        { name: "Лахш", sub: "НТҶ, Тоҷикистон", lat: 39.2167, lon: 71.4000, keys: ["лахш", "ҷиргатол", "джиргаталь", "lakhs"] },
+        { name: "Тоҷикобод", sub: "НТҶ, Тоҷикистон", lat: 39.0706, lon: 70.8581, keys: ["тоҷикобод", "таджикабад", "tojikobod"] },
+        { name: "Шаҳринав", sub: "НТҶ, Тоҷикистон", lat: 38.5681, lon: 68.3347, keys: ["шаҳринав", "шахринав", "shahrinav"] },
+        { name: "Варзоб", sub: "НТҶ, Тоҷикистон", lat: 38.7700, lon: 68.8200, keys: ["варзоб", "varzob"] },
+        { name: "Ёвон", sub: "Хатлон, Тоҷикистон", lat: 38.3167, lon: 69.0333, keys: ["ёвон", "яван", "yovon"] },
+        { name: "Данғара", sub: "Хатлон, Тоҷикистон", lat: 38.0953, lon: 69.3397, keys: ["данғара", "дангара", "danghara"] },
+        { name: "Восеъ", sub: "Хатлон, Тоҷикистон", lat: 37.8069, lon: 69.6444, keys: ["восеъ", "восе", "vose"] },
+        { name: "Ҳамадонӣ", sub: "Хатлон, Тоҷикистон", lat: 37.6500, lon: 69.6900, keys: ["ҳамадонӣ", "хамадони", "московский", "hamadoni"] },
+        { name: "Фархор", sub: "Хатлон, Тоҷикистон", lat: 37.4744, lon: 69.4036, keys: ["фархор", "пархар", "farkhor"] },
+        { name: "Панҷ", sub: "Хатлон, Тоҷикистон", lat: 37.2364, lon: 69.1003, keys: ["панҷ", "пяндж", "panj"] },
+        { name: "Қубодиён", sub: "Хатлон, Тоҷикистон", lat: 37.3500, lon: 68.1667, keys: ["қубодиён", "кубадиян", "qubodiyon"] },
+        { name: "Шаҳритус", sub: "Хатлон, Тоҷикистон", lat: 37.2633, lon: 68.1364, keys: ["шаҳритус", "шаартуз", "shahritus"] },
+        { name: "Норак", sub: "Хатлон, Тоҷикистон", lat: 38.3892, lon: 69.3228, keys: ["норак", "нурек", "norak"] },
+        { name: "Мурғоб", sub: "ВМКБ, Тоҷикистон", lat: 38.1703, lon: 73.9667, keys: ["мурғоб", "мургаб", "murghob"] },
+        { name: "Ишкошим", sub: "ВМКБ, Тоҷикистон", lat: 36.7244, lon: 71.6033, keys: ["ишкошим", "ишкашим", "ishkoshim"] },
+        { name: "Рӯшон", sub: "ВМКБ, Тоҷикистон", lat: 37.9450, lon: 71.5500, keys: ["рӯшон", "рушан", "rushon"] },
+        { name: "Ванҷ", sub: "ВМКБ, Тоҷикистон", lat: 38.3733, lon: 71.4417, keys: ["ванҷ", "вандж", "vanj"] }
     ];
 
     let currentLang = localStorage.getItem(STORAGE_LANG) || "tg";
@@ -1727,33 +1757,70 @@
             const resultsMap = new Map();
 
             localPlaces.forEach(item => {
-                if (item.keys.some(k => k.includes(qLower))) {
+                if (item.keys.some(k => k.includes(qLower)) || item.name.toLowerCase().includes(qLower) || item.sub.toLowerCase().includes(qLower)) {
                     resultsMap.set(`${item.lat.toFixed(3)}_${item.lon.toFixed(3)}`, {
                         name: item.name, subtitle: item.sub, lat: item.lat, lon: item.lon, tag: "🇹🇯"
                     });
                 }
             });
 
-            try {
-                const resp = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(rawQuery)}&count=6&language=ru&format=json`);
-                if (resp.ok) {
-                    const data = await resp.json();
-                    if (data && data.results) {
-                        data.results.forEach(place => {
-                            const key = `${place.latitude.toFixed(3)}_${place.longitude.toFixed(3)}`;
-                            if (!resultsMap.has(key)) {
-                                resultsMap.set(key, {
-                                    name: place.name,
-                                    subtitle: [place.admin1, place.country].filter(Boolean).join(", "),
-                                    lat: place.latitude,
-                                    lon: place.longitude,
-                                    tag: place.country_code || ""
-                                });
-                            }
+            const langCode = currentLang === "ru" ? "ru" : (currentLang === "en" ? "en" : "ru");
+            const requests = [
+                fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(rawQuery)}&count=8&language=${langCode}&format=json`)
+                    .then(r => r.ok ? r.json() : null)
+                    .catch(() => null),
+                fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(rawQuery)}&format=json&addressdetails=1&limit=8&accept-language=${langCode}`)
+                    .then(r => r.ok ? r.json() : null)
+                    .catch(() => null)
+            ];
+
+            const [omData, osmData] = await Promise.all(requests);
+
+            if (omData && omData.results) {
+                omData.results.forEach(place => {
+                    const key = `${Number(place.latitude).toFixed(3)}_${Number(place.longitude).toFixed(3)}`;
+                    if (!resultsMap.has(key)) {
+                        resultsMap.set(key, {
+                            name: place.name,
+                            subtitle: [place.admin2, place.admin1, place.country].filter(Boolean).join(", "),
+                            lat: Number(place.latitude),
+                            lon: Number(place.longitude),
+                            tag: place.country_code || ""
                         });
                     }
-                }
-            } catch (e) {}
+                });
+            }
+
+            if (Array.isArray(osmData)) {
+                osmData.forEach(item => {
+                    const lat = Number(item.lat);
+                    const lon = Number(item.lon);
+                    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+                    const key = `${lat.toFixed(3)}_${lon.toFixed(3)}`;
+                    const addr = item.address || {};
+                    const shortName = item.name ||
+                        addr.road || addr.street || addr.village || addr.hamlet ||
+                        addr.town || addr.city || addr.county || addr.state || addr.country ||
+                        (item.display_name || "").split(",")[0];
+                    const subParts = [
+                        addr.village || addr.hamlet || addr.suburb || addr.neighbourhood,
+                        addr.city || addr.town || addr.county,
+                        addr.state,
+                        addr.country
+                    ].filter((v, idx, arr) => v && v !== shortName && arr.indexOf(v) === idx);
+                    const tagCode = (addr.country_code || "").toUpperCase();
+
+                    if (!resultsMap.has(key)) {
+                        resultsMap.set(key, {
+                            name: shortName,
+                            subtitle: subParts.join(", ") || item.display_name || "",
+                            lat,
+                            lon,
+                            tag: tagCode
+                        });
+                    }
+                });
+            }
 
             box.innerHTML = "";
             if (resultsMap.size > 0) {
