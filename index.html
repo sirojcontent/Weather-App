@@ -584,10 +584,10 @@
         }
         .forecast-row {
             display: grid;
-            grid-template-columns: 100px 1fr 74px;
+            grid-template-columns: 88px 54px 1fr 68px;
             align-items: center;
             font-size: 12px;
-            padding: 2.5px 0;
+            padding: 3px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             gap: 6px;
         }
@@ -602,36 +602,64 @@
         .forecast-center-group {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 6px;
-            width: 100%;
+            justify-content: flex-start;
+            gap: 4px;
         }
         .forecast-icon-svg {
-            width: 18px;
-            height: 18px;
+            width: 17px;
+            height: 17px;
             flex-shrink: 0;
             display: block;
         }
         .precip-inline {
             display: inline-flex;
             align-items: center;
-            justify-content: flex-start;
-            min-width: 34px;
-            font-size: 11px;
+            font-size: 10.5px;
             white-space: nowrap;
         }
         .precip-prob {
             color: #7dd3fc;
             font-weight: 700;
         }
+        .range-bar-wrap {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            width: 100%;
+        }
+        .range-edge-temp {
+            font-size: 10.5px;
+            opacity: 0.78;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .range-track {
+            position: relative;
+            flex: 1 1 auto;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            overflow: hidden;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+        }
+        .range-fill {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #38bdf8 0%, #34d399 48%, #fb923c 82%, #f43f5e 100%);
+            box-shadow: 0 0 8px rgba(251, 146, 60, 0.45);
+            transition: left 0.4s ease, width 0.4s ease;
+        }
         .forecast-temps {
             text-align: right;
             font-weight: 700;
             white-space: nowrap;
+            font-size: 12px;
         }
         .temp-min {
             opacity: 0.7;
-            margin-left: 4px;
+            margin-left: 3px;
             font-weight: 500;
         }
         .details-grid {
@@ -2236,7 +2264,6 @@
         updateDynamicBackground(activeTempRaw, activeIsDay);
         updateWeatherEffects(activeCode, activeIsDay);
 
-        // Ҳушдори тағйири тез дар болои пешгӯии 24-соата
         const alertBanner = document.getElementById("weatherAlertBanner");
         let alertMsg = "";
         if (data.hourly && data.hourly.temperature_2m) {
@@ -2317,10 +2344,27 @@
             const list = document.getElementById("forecastList");
             list.innerHTML = "";
             const totalDays = Math.min(7, data.daily.time.length);
+
+            let weekMin = Infinity;
+            let weekMax = -Infinity;
+            for (let i = 0; i < totalDays; i++) {
+                const lo = Number(data.daily.temperature_2m_min[i]);
+                const hi = Number(data.daily.temperature_2m_max[i]);
+                if (Number.isFinite(lo) && lo < weekMin) weekMin = lo;
+                if (Number.isFinite(hi) && hi > weekMax) weekMax = hi;
+            }
+            const span = Math.max(1, weekMax - weekMin);
+
             for (let i = 0; i < totalDays; i++) {
                 const dObj = new Date(data.daily.time[i] + "T00:00:00");
                 const dayLabel = i === 0 ? t.today : t.days[dObj.getDay()];
                 const probD = data.daily.precipitation_probability_max ? (data.daily.precipitation_probability_max[i] ?? 0) : 0;
+                const maxT = Math.round(data.daily.temperature_2m_max[i]);
+                const minT = Math.round(data.daily.temperature_2m_min[i]);
+
+                const leftPct = Math.max(0, Math.min(92, ((minT - weekMin) / span) * 100));
+                const widthPct = Math.max(10, Math.min(100 - leftPct, ((maxT - minT) / span) * 100));
+
                 const row = document.createElement("div");
                 row.className = "forecast-row";
                 row.innerHTML = `
@@ -2329,7 +2373,14 @@
                         ${getWeatherSvg(data.daily.weather_code[i], 1, "forecast-icon-svg")}
                         <span class="precip-inline">${probD > 0 ? `<span class="precip-prob">${probD}%</span>` : ""}</span>
                     </div>
-                    <span class="forecast-temps">${Math.round(data.daily.temperature_2m_max[i])}° <span class="temp-min">${Math.round(data.daily.temperature_2m_min[i])}°</span></span>
+                    <div class="range-bar-wrap">
+                        <span class="range-edge-temp">${minT}°</span>
+                        <div class="range-track">
+                            <div class="range-fill" style="left:${leftPct}%;width:${widthPct}%;"></div>
+                        </div>
+                        <span class="range-edge-temp">${maxT}°</span>
+                    </div>
+                    <span class="forecast-temps">${maxT}° <span class="temp-min">${minT}°</span></span>
                 `;
                 list.appendChild(row);
             }
