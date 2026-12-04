@@ -488,20 +488,13 @@
         }
         .hourly-header {
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-start;
             align-items: center;
             margin-bottom: 4px;
-            gap: 6px;
         }
         .hourly-title {
             font-size: 12px;
             font-weight: bold;
-        }
-        .hourly-selected-info {
-            font-size: 10.5px;
-            color: #7dd3fc;
-            font-weight: 600;
-            cursor: pointer;
         }
         .hourly-scroll {
             display: flex;
@@ -1024,7 +1017,6 @@
         <div class="alert-banner" id="weatherAlertBanner"></div>
         <div class="hourly-header">
             <div class="hourly-title" id="lblHourly">Пешгӯии 24-соата</div>
-            <div class="hourly-selected-info" id="hourlySelectedInfo" onclick="resetSelectedHour()"></div>
         </div>
         <div class="hourly-scroll" id="hourlyList"></div>
     </div>
@@ -1137,7 +1129,7 @@
 <script>
     const FREE_TRIAL_DAYS = 7;
     const CLOCK_DRIFT_TOLERANCE_MS = 60000;
-    const AUTO_REFRESH_MS = 6000;
+    const AUTO_REFRESH_MS = 30000;
     const ACTIVATION_DELAY_SECONDS = 5;
 
     const LOCAL_CODES = {
@@ -1284,7 +1276,6 @@
             roadWind: "⚠️ Ронандагон: шамоли нисбатан сахт — эҳтиёт дар роҳҳои кушод.",
             alertTempDrop: (diff) => `⚡ Тағйири ҳарорат дар соатҳои наздик: ${diff > 0 ? "+" : ""}${diff}°`,
             alertPrecip: (p) => `🌧 Эҳтимоли баланди бориш дар соатҳои наздик: ${p}%`,
-            hourHint: "Барои дидани соат пахш кунед",
             linkCopied: "Ссылкаи барнома нусха шуд!",
             codes: DEFAULT_CODES_TG
         },
@@ -1333,7 +1324,6 @@
             roadWind: "⚠️ Водителям: порывистый ветер — будьте внимательны на трассе.",
             alertTempDrop: (diff) => `⚡ Изменение температуры в ближайшие часы: ${diff > 0 ? "+" : ""}${diff}°`,
             alertPrecip: (p) => `🌧 Высокая вероятность осадков в ближайшие часы: ${p}%`,
-            hourHint: "Нажмите на час для деталей",
             linkCopied: "Ссылка на приложение скопирована!",
             codes: {
                 0: "Ясно", 1: "Малооблачно", 2: "Переменная облачность", 3: "Пасмурно",
@@ -1387,7 +1377,6 @@
             roadWind: "⚠️ Drivers: strong gusts ahead — drive carefully on open roads.",
             alertTempDrop: (diff) => `⚡ Temp shift in upcoming hours: ${diff > 0 ? "+" : ""}${diff}°`,
             alertPrecip: (p) => `🌧 High precipitation chance soon: ${p}%`,
-            hourHint: "Tap an hour to inspect",
             linkCopied: "App link copied!",
             codes: {
                 0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
@@ -2027,11 +2016,6 @@
         if (lastWeatherData) renderWeather(lastWeatherData);
     }
 
-    function resetSelectedHour() {
-        selectedHourIndex = null;
-        if (lastWeatherData) renderWeather(lastWeatherData);
-    }
-
     function changeLanguage() {
         currentLang = document.getElementById("langSelect").value;
         if (!translations[currentLang]) currentLang = "tg";
@@ -2294,14 +2278,6 @@
             roadTipEl.style.display = "block";
         } else {
             roadTipEl.style.display = "none";
-        }
-
-        const selInfoEl = document.getElementById("hourlySelectedInfo");
-        if (activeIdx !== null) {
-            const p = data.hourly.precipitation_probability ? (data.hourly.precipitation_probability[activeIdx] ?? 0) : 0;
-            selInfoEl.innerText = `${data.hourly.time[activeIdx].slice(11, 16)}: ${Math.round(data.hourly.temperature_2m[activeIdx])}° • ${p}% ✕`;
-        } else {
-            selInfoEl.innerText = t.hourHint;
         }
 
         if (data.hourly && data.hourly.time) {
