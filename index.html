@@ -620,13 +620,13 @@
             margin-top: 2px;
         }
         .foreign-note {
+            margin-top: 10px;
             background: rgba(56, 189, 248, 0.12);
             border: 1px solid rgba(56, 189, 248, 0.35);
             border-radius: 11px;
             padding: 7px 10px;
             font-size: 11.5px;
             color: #bae6fd;
-            margin-bottom: 10px;
             line-height: 1.3;
         }
         .paywall-step-card {
@@ -869,10 +869,6 @@
                 </div>
             </div>
 
-            <div class="foreign-note" id="foreignNoteBox">
-                🌍 <b>Барои хориҷиён:</b> 1 моҳ = <b>$2</b>, 1 сол = <b>$7</b>. Маблағро ба корти Visa гузаронед ва чекро фиристед.
-            </div>
-
             <div class="paywall-step-card">
                 <div class="paywall-step-title" id="pwStep1Title">1. Маблағро гузаронед:</div>
                 <div class="paywall-meta-line" id="pwBanksLine">Бонкҳо: Душанбе Сити, Алиф, Эсхата</div>
@@ -899,6 +895,10 @@
                     </div>
                     <button class="copy-btn" id="pwCopyVisaUsdBtn" onclick="copyTextValue(PAYMENT_INFO.visaUsd, this)">Нусха</button>
                 </div>
+            </div>
+
+            <div class="foreign-note" id="foreignNoteBox">
+                🌍 Барои хориҷиён: 1 моҳ = $2, 1 сол = $7. Маблағро ба корти Visa гузаронед ва чекро фиристед.
             </div>
 
             <div class="paywall-step-card">
@@ -1030,7 +1030,7 @@
             lblPlanYear: "1 Сол",
             pricePlanYear: "50 сомонӣ",
             subPlanYear: "365 рӯз • Хориҷиён: $7",
-            foreignNote: "🌍 <b>Барои хориҷиён:</b> 1 моҳ = <b>$2</b>, 1 сол = <b>$7</b>. Маблағро ба корти Visa гузаронед ва чекро фиристед.",
+            foreignNote: "🌍 Барои хориҷиён: 1 моҳ = $2, 1 сол = $7. Маблағро ба корти Visa гузаронед ва чекро фиристед.",
             pwStep1: "1. Маблағро гузаронед:",
             pwBanks: `Бонкҳо: ${PAYMENT_INFO.banks}`,
             pwHolder: `Ба номи: ${PAYMENT_INFO.holder}`,
@@ -1099,7 +1099,7 @@
             lblPlanYear: "1 Год",
             pricePlanYear: "50 сомони",
             subPlanYear: "365 дней • Иностранцам: $7",
-            foreignNote: "🌍 <b>Для иностранцев:</b> 1 месяц = <b>$2</b>, 1 год = <b>$7</b>. Переведите на карту Visa и отправьте чек.",
+            foreignNote: "🌍 Для иностранцев: 1 месяц = $2, 1 год = $7. Переведите на карту Visa и отправьте чек.",
             pwStep1: "1. Переведите сумму:",
             pwBanks: `Банки: ${PAYMENT_INFO.banks}`,
             pwHolder: `Получатель: ${PAYMENT_INFO.holder}`,
@@ -1168,7 +1168,7 @@
             lblPlanYear: "1 Year",
             pricePlanYear: "50 TJS",
             subPlanYear: "365 days • International: $7",
-            foreignNote: "🌍 <b>International users:</b> 1 month = <b>$2</b>, 1 year = <b>$7</b>. Transfer via Visa card and send receipt.",
+            foreignNote: "🌍 International users: 1 month = $2, 1 year = $7. Transfer via Visa card and send receipt.",
             pwStep1: "1. Transfer payment:",
             pwBanks: `Banks: ${PAYMENT_INFO.banks}`,
             pwHolder: `Recipient: ${PAYMENT_INFO.holder}`,
@@ -1331,7 +1331,7 @@
         document.getElementById("lblPlanYear").innerText = t.lblPlanYear;
         document.getElementById("pricePlanYear").innerText = t.pricePlanYear;
         document.getElementById("subPlanYear").innerText = t.subPlanYear;
-        document.getElementById("foreignNoteBox").innerHTML = t.foreignNote;
+        document.getElementById("foreignNoteBox").innerText = t.foreignNote;
         document.getElementById("pwStep1Title").innerText = t.pwStep1;
         document.getElementById("pwBanksLine").innerText = t.pwBanks;
         document.getElementById("pwHolderLine").innerText = t.pwHolder;
