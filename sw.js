@@ -1,4 +1,4 @@
-const CACHE_NAME = "weather-modern-gh-v10";
+const CACHE_NAME = "weather-modern-gh-v11";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
