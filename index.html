@@ -619,15 +619,20 @@
             color: #9ca3af;
             margin-top: 2px;
         }
-        .foreign-note {
+        .visa-group-box {
             margin-top: 10px;
-            background: rgba(56, 189, 248, 0.12);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            border-radius: 11px;
-            padding: 7px 10px;
+            background: rgba(2, 132, 199, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 12px;
+            padding: 9px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .foreign-note {
             font-size: 11.5px;
             color: #bae6fd;
-            line-height: 1.3;
+            line-height: 1.32;
         }
         .paywall-step-card {
             background: #22252c;
@@ -646,12 +651,6 @@
             color: #d1d5db;
             margin-bottom: 3px;
         }
-        .visa-section-label {
-            font-size: 11px;
-            color: #9ca3af;
-            margin-top: 8px;
-            margin-bottom: 4px;
-        }
         .account-box {
             margin-top: 5px;
             background: #16181d;
@@ -664,8 +663,10 @@
             gap: 8px;
         }
         .account-box.visa-box {
+            margin-top: 0;
             border-style: dashed;
-            border-color: rgba(255, 255, 255, 0.22);
+            border-color: rgba(125, 211, 252, 0.4);
+            background: rgba(15, 23, 42, 0.65);
         }
         .account-info {
             display: flex;
@@ -878,27 +879,27 @@
                     <button class="copy-btn" id="pwCopyBtn" onclick="copyTextValue(PAYMENT_INFO.account, this)">Нусха</button>
                 </div>
 
-                <div class="visa-section-label" id="pwVisaNote">Кортҳои Visa (барои хориҷиён / байналмилалӣ):</div>
-
-                <div class="account-box visa-box">
-                    <div class="account-info">
-                        <span class="account-sublabel" id="pwVisaTjsLabel">Visa (сомонӣ / TJS):</span>
-                        <span class="account-number" id="pwVisaTjsNum">4439200020243860</span>
+                <div class="visa-group-box">
+                    <div class="foreign-note" id="foreignNoteBox">
+                        🌍 Барои хориҷиён: 1 моҳ = $2, 1 сол = $7. Маблағро ба корти Visa гузаронед ва чекро фиристед.
                     </div>
-                    <button class="copy-btn" id="pwCopyVisaTjsBtn" onclick="copyTextValue(PAYMENT_INFO.visaTjs, this)">Нусха</button>
-                </div>
 
-                <div class="account-box visa-box">
-                    <div class="account-info">
-                        <span class="account-sublabel" id="pwVisaUsdLabel">Visa ($ доллар / USD):</span>
-                        <span class="account-number" id="pwVisaUsdNum">4439200025900944</span>
+                    <div class="account-box visa-box">
+                        <div class="account-info">
+                            <span class="account-sublabel" id="pwVisaTjsLabel">Visa (сомонӣ / TJS):</span>
+                            <span class="account-number" id="pwVisaTjsNum">4439200020243860</span>
+                        </div>
+                        <button class="copy-btn" id="pwCopyVisaTjsBtn" onclick="copyTextValue(PAYMENT_INFO.visaTjs, this)">Нусха</button>
                     </div>
-                    <button class="copy-btn" id="pwCopyVisaUsdBtn" onclick="copyTextValue(PAYMENT_INFO.visaUsd, this)">Нусха</button>
-                </div>
-            </div>
 
-            <div class="foreign-note" id="foreignNoteBox">
-                🌍 Барои хориҷиён: 1 моҳ = $2, 1 сол = $7. Маблағро ба корти Visa гузаронед ва чекро фиристед.
+                    <div class="account-box visa-box">
+                        <div class="account-info">
+                            <span class="account-sublabel" id="pwVisaUsdLabel">Visa ($ доллар / USD):</span>
+                            <span class="account-number" id="pwVisaUsdNum">4439200025900944</span>
+                        </div>
+                        <button class="copy-btn" id="pwCopyVisaUsdBtn" onclick="copyTextValue(PAYMENT_INFO.visaUsd, this)">Нусха</button>
+                    </div>
+                </div>
             </div>
 
             <div class="paywall-step-card">
@@ -1034,7 +1035,6 @@
             pwStep1: "1. Маблағро гузаронед:",
             pwBanks: `Бонкҳо: ${PAYMENT_INFO.banks}`,
             pwHolder: `Ба номи: ${PAYMENT_INFO.holder}`,
-            pwVisaNote: "Кортҳои Visa (барои хориҷиён / байналмилалӣ):",
             pwVisaTjsLabel: "Visa (сомонӣ / TJS):",
             pwVisaUsdLabel: "Visa ($ доллар / USD):",
             pwCopy: "Нусха",
@@ -1103,7 +1103,6 @@
             pwStep1: "1. Переведите сумму:",
             pwBanks: `Банки: ${PAYMENT_INFO.banks}`,
             pwHolder: `Получатель: ${PAYMENT_INFO.holder}`,
-            pwVisaNote: "Карты Visa (для иностранцев / международных переводов):",
             pwVisaTjsLabel: "Visa (сомони / TJS):",
             pwVisaUsdLabel: "Visa ($ доллар / USD):",
             pwCopy: "Копировать",
@@ -1172,7 +1171,6 @@
             pwStep1: "1. Transfer payment:",
             pwBanks: `Banks: ${PAYMENT_INFO.banks}`,
             pwHolder: `Recipient: ${PAYMENT_INFO.holder}`,
-            pwVisaNote: "Visa cards (international / foreign users):",
             pwVisaTjsLabel: "Visa (TJS somoni):",
             pwVisaUsdLabel: "Visa ($ USD dollar):",
             pwCopy: "Copy",
@@ -1337,7 +1335,6 @@
         document.getElementById("pwHolderLine").innerText = t.pwHolder;
         document.getElementById("pwAccountNum").innerText = PAYMENT_INFO.account;
         document.getElementById("pwCopyBtn").innerText = t.pwCopy;
-        document.getElementById("pwVisaNote").innerText = t.pwVisaNote;
         document.getElementById("pwVisaTjsLabel").innerText = t.pwVisaTjsLabel;
         document.getElementById("pwVisaTjsNum").innerText = PAYMENT_INFO.visaTjs;
         document.getElementById("pwCopyVisaTjsBtn").innerText = t.pwCopy;
