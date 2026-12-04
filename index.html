@@ -302,7 +302,6 @@
             opacity: 0.82;
         }
 
-        /* Блоки асосии обуҳаво: чап калонтарак, рост духтараки роҳраванда */
         .weather-main {
             flex-shrink: 0;
             display: flex;
@@ -316,10 +315,10 @@
         }
         .weather-split-row {
             display: grid;
-            grid-template-columns: 1.25fr 0.75fr;
+            grid-template-columns: 1.18fr 0.82fr;
             align-items: center;
             gap: 8px;
-            min-height: 112px;
+            min-height: 118px;
         }
         .weather-left-col {
             display: flex;
@@ -334,7 +333,7 @@
             gap: 6px;
         }
         .city-title {
-            font-size: 19.5px;
+            font-size: 20px;
             font-weight: 800;
             line-height: 1.15;
         }
@@ -365,72 +364,29 @@
             flex-shrink: 0;
         }
         .temp {
-            font-size: 44px;
+            font-size: 46px;
             font-weight: 800;
             line-height: 1;
             letter-spacing: -0.5px;
         }
         .condition {
-            font-size: 13.5px;
+            font-size: 14px;
             font-weight: 600;
             opacity: 0.98;
         }
+
         .weather-right-col {
             position: relative;
-            height: 114px;
+            height: 120px;
             border-radius: 13px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 68%, rgba(15, 23, 42, 0.35) 68%, rgba(15, 23, 42, 0.5) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             overflow: hidden;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
+            background: rgba(10, 18, 34, 0.42);
         }
-        .walker-scene-svg {
+        .scene-canvas {
             width: 100%;
             height: 100%;
             display: block;
-        }
-        .walker-bob {
-            transform-box: fill-box;
-            transform-origin: center bottom;
-            animation: walkerBob 1.35s ease-in-out infinite;
-        }
-        .walker-leg-left {
-            transform-box: fill-box;
-            transform-origin: 50% 0%;
-            animation: legSwingLeft 1.35s ease-in-out infinite;
-        }
-        .walker-leg-right {
-            transform-box: fill-box;
-            transform-origin: 50% 0%;
-            animation: legSwingRight 1.35s ease-in-out infinite;
-        }
-        .rain-drop {
-            animation: rainFall 0.85s linear infinite;
-        }
-        .snow-flake {
-            animation: snowDrift 2.4s ease-in-out infinite;
-        }
-        @keyframes walkerBob {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-2.5px); }
-        }
-        @keyframes legSwingLeft {
-            0%, 100% { transform: rotate(-14deg); }
-            50% { transform: rotate(14deg); }
-        }
-        @keyframes legSwingRight {
-            0%, 100% { transform: rotate(14deg); }
-            50% { transform: rotate(-14deg); }
-        }
-        @keyframes rainFall {
-            0% { transform: translateY(-10px); opacity: 0.9; }
-            100% { transform: translateY(22px); opacity: 0.1; }
-        }
-        @keyframes snowDrift {
-            0%, 100% { transform: translate(0px, -6px); opacity: 0.9; }
-            50% { transform: translate(3px, 12px); opacity: 0.4; }
         }
 
         .smart-tip {
@@ -897,7 +853,9 @@
                 <div class="condition" id="weatherCondition">Қисман абрнок</div>
             </div>
 
-            <div class="weather-right-col" id="walkerSceneContainer"></div>
+            <div class="weather-right-col">
+                <canvas id="roadSceneCanvas" class="scene-canvas" width="220" height="140"></canvas>
+            </div>
         </div>
         <div class="smart-tip" id="smartTip" style="display:none;"></div>
     </div>
@@ -1136,7 +1094,7 @@
             pwActivatingTitle: "Дар ҳоли фаъолсозии обуна...",
             pwActivatingSub: "Лутфан 5 сония интизор шавед...",
             pwActivatedOk: (days) => `Обуна барои ${days} рӯз фаъол шуд!`,
-            tipRain: "Имрӯз эҳтимоли борон ҳаст — чатр гиред.",
+            tipRain: "Борон меборад — чатр гиред ва эҳтиёт бошед.",
             tipSnow: "Барф меборад — либоси гарм ва эҳтиёт дар роҳ.",
             tipCold: "Ҳаво сард аст — гарм пӯшед.",
             tipHot: "Ҳаво хеле гарм аст — об бисёр нӯшед.",
@@ -1204,8 +1162,8 @@
             pwActivatingTitle: "Активация подписки...",
             pwActivatingSub: "Подождите 5 секунд...",
             pwActivatedOk: (days) => `Подписка активирована на ${days} дн.!`,
-            tipRain: "Возможен дождь — возьмите зонт.",
-            tipSnow: "Ожидается снег — одевайтесь теплее.",
+            tipRain: "Идёт дождь — возьмите зонт.",
+            tipSnow: "Идёт снег — одевайтесь теплее.",
             tipCold: "Прохладно — одевайтесь теплее.",
             tipHot: "Жарко — пейте больше воды.",
             tipMild: "Комфортная погода.",
@@ -1272,8 +1230,8 @@
             pwActivatingTitle: "Activating subscription...",
             pwActivatingSub: "Please wait 5 seconds...",
             pwActivatedOk: (days) => `Activated for ${days} days!`,
-            tipRain: "Rain expected today — bring an umbrella.",
-            tipSnow: "Snow expected — dress warmly and drive safely.",
+            tipRain: "Rain falling — take an umbrella.",
+            tipSnow: "Snow falling — dress warmly.",
             tipCold: "Chilly weather — wear warm layers.",
             tipHot: "Hot weather — stay hydrated.",
             tipMild: "Pleasant weather conditions.",
@@ -1309,6 +1267,326 @@
     let searchTimeout;
     let gpsCheckInProgress = false;
     let activationInterval = null;
+
+    let sceneState = {
+        code: 2,
+        temp: 6,
+        isDay: 1,
+        tick: 0,
+        drops: [],
+        flakes: []
+    };
+
+    function initParticles() {
+        sceneState.drops = Array.from({ length: 28 }, (_, i) => ({
+            x: (i * 19) % 220,
+            y: (i * 13) % 105,
+            len: 7 + (i % 5),
+            speed: 3.4 + (i % 3) * 0.9
+        }));
+        sceneState.flakes = Array.from({ length: 20 }, (_, i) => ({
+            x: (i * 23) % 220,
+            y: (i * 11) % 105,
+            r: 1.4 + (i % 3) * 0.65,
+            speed: 0.7 + (i % 3) * 0.35,
+            phase: i * 0.7
+        }));
+    }
+
+    function getSeasonName() {
+        const month = new Date().getMonth() + 1;
+        if (month >= 3 && month <= 5) return "spring";
+        if (month >= 6 && month <= 8) return "summer";
+        if (month >= 9 && month <= 11) return "autumn";
+        return "winter";
+    }
+
+    function setSceneWeather(code, temp, isDay) {
+        sceneState.code = code;
+        sceneState.temp = temp;
+        sceneState.isDay = isDay;
+    }
+
+    function drawRoadScene() {
+        const canvas = document.getElementById("roadSceneCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width;
+        const h = canvas.height;
+        const t = sceneState.tick;
+
+        const code = sceneState.code;
+        const temp = sceneState.temp;
+        const isDay = sceneState.isDay;
+        const season = getSeasonName();
+
+        const isRaining = (code >= 51 && code <= 67) || code === 80 || code >= 95;
+        const isSnowing = (code >= 71 && code <= 77) || code === 85;
+        const isCloudy = isRaining || isSnowing || code === 2 || code === 3 || (code >= 45 && code <= 48);
+        const isSunnyClear = !isRaining && !isSnowing && (code === 0 || code === 1) && isDay === 1 && temp >= 18;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Осмон вобаста ба ҳаво
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.72);
+        if (isRaining) {
+            skyGrad.addColorStop(0, "#1e293b");
+            skyGrad.addColorStop(1, "#334155");
+        } else if (isSnowing) {
+            skyGrad.addColorStop(0, "#334155");
+            skyGrad.addColorStop(1, "#64748b");
+        } else if (isDay === 0) {
+            skyGrad.addColorStop(0, "#090d16");
+            skyGrad.addColorStop(1, "#1e293b");
+        } else {
+            skyGrad.addColorStop(0, "#2563eb");
+            skyGrad.addColorStop(1, "#7dd3fc");
+        }
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, h * 0.74);
+
+        // Офтоб ё моҳ дар сурати соф будан
+        if (!isRaining && !isSnowing) {
+            if (isDay === 1 && (code === 0 || code === 1 || code === 2)) {
+                ctx.fillStyle = "rgba(251, 191, 36, 0.9)";
+                ctx.beginPath();
+                ctx.arc(182, 24, 11, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (isDay === 0) {
+                ctx.fillStyle = "rgba(253, 230, 138, 0.85)";
+                ctx.beginPath();
+                ctx.arc(182, 23, 9, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // Абри воқеӣ ва тиратар вақти борон/абрнокӣ
+        if (isCloudy) {
+            ctx.fillStyle = isRaining ? "#475569" : "#cbd5e1";
+            ctx.beginPath();
+            ctx.arc(152, 22, 13, 0, Math.PI * 2);
+            ctx.arc(166, 18, 16, 0, Math.PI * 2);
+            ctx.arc(183, 22, 12, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (isRaining) {
+                ctx.fillStyle = "#334155";
+                ctx.beginPath();
+                ctx.arc(46, 19, 14, 0, Math.PI * 2);
+                ctx.arc(62, 15, 17, 0, Math.PI * 2);
+                ctx.arc(79, 20, 13, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // Роҳи пиёдагард бо ҳаракати уфуқӣ барои эҳсоси роҳ рафтан аз чап ба рост
+        const roadTop = h * 0.72;
+        ctx.fillStyle = isSnowing ? "#cbd5e1" : "#1e293b";
+        ctx.fillRect(0, roadTop, w, h - roadTop);
+
+        ctx.strokeStyle = isSnowing ? "rgba(255,255,255,0.75)" : "rgba(255,255,255,0.35)";
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([12, 10]);
+        ctx.lineDashOffset = -(t * 1.4);
+        ctx.beginPath();
+        ctx.moveTo(0, roadTop + 14);
+        ctx.lineTo(w, roadTop + 14);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Муайян кардани либос вобаста ба фасл, ҳарорат ва бориш
+        let outfit = "autumn";
+        if (isSnowing || season === "winter" || temp <= 3) outfit = "winter";
+        else if (isSunnyClear || season === "summer" || temp >= 24) outfit = "summer";
+        else if (season === "spring" || (temp > 12 && temp < 24 && !isRaining)) outfit = "spring";
+
+        let coatColor = "#d97706";
+        let pantsColor = "#1f2937";
+        let hasHeavyCoat = true;
+        let hasScarf = false;
+
+        if (outfit === "winter") {
+            coatColor = "#0284c7";
+            pantsColor = "#0f172a";
+            hasHeavyCoat = true;
+            hasScarf = true;
+        } else if (outfit === "summer") {
+            coatColor = "#ec4899";
+            pantsColor = "#2563eb";
+            hasHeavyCoat = false;
+            hasScarf = false;
+        } else if (outfit === "spring") {
+            coatColor = "#10b981";
+            pantsColor = "#1e3a8a";
+            hasHeavyCoat = true;
+            hasScarf = false;
+        } else {
+            coatColor = "#ea580c";
+            pantsColor = "#334155";
+            hasHeavyCoat = true;
+            hasScarf = true;
+        }
+
+        // Духтари роҳраванда аз тарафи чап ба тарафи рост (рӯ ба рост)
+        const baseX = 96;
+        const bobY = Math.sin(t * 0.14) * 2.2;
+        const legSwing = Math.sin(t * 0.14) * 0.34;
+        const footY = roadTop + 10;
+
+        // Соя дар замин
+        ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+        ctx.beginPath();
+        ctx.ellipse(baseX, footY + 3, 18, 3.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Пойҳои ҳаракаткунанда
+        const hipY = footY - 26 + bobY;
+        const legLen = 24;
+
+        // Пойи қафо (чап)
+        ctx.save();
+        ctx.translate(baseX - 2, hipY);
+        ctx.rotate(-legSwing);
+        ctx.strokeStyle = pantsColor;
+        ctx.lineWidth = 5.5;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, legLen);
+        ctx.stroke();
+        ctx.restore();
+
+        // Пойи пеш (рост)
+        ctx.save();
+        ctx.translate(baseX + 3, hipY);
+        ctx.rotate(legSwing);
+        ctx.strokeStyle = pantsColor;
+        ctx.lineWidth = 5.5;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, legLen);
+        ctx.stroke();
+        ctx.restore();
+
+        // Бадан / либос
+        const torsoTop = hipY - (hasHeavyCoat ? 24 : 20);
+        ctx.fillStyle = coatColor;
+        ctx.beginPath();
+        ctx.roundRect(baseX - 8, torsoTop, 17, hipY - torsoTop + 2, 5);
+        ctx.fill();
+
+        if (hasScarf) {
+            ctx.fillStyle = "#f8fafc";
+            ctx.fillRect(baseX - 7, torsoTop - 1, 15, 4);
+        }
+
+        // Сар ва мӯй (ба самти рост нигаронида шудааст)
+        const headY = torsoTop - 10;
+        ctx.fillStyle = "#fcd34d";
+        ctx.beginPath();
+        ctx.arc(baseX + 1, headY, 8.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Мӯйи духтар
+        ctx.fillStyle = "#451a03";
+        ctx.beginPath();
+        ctx.arc(baseX - 1, headY - 1, 8.2, Math.PI * 0.65, Math.PI * 1.95);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(baseX - 8.5, headY + 1, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Чашм ба самти рост
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.arc(baseX + 5.2, headY + 0.3, 1.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Зонтик: агар борон занад болои сар кушода мешавад, агар абрнок бошад дар даст нигоҳ медорад
+        if (isRaining) {
+            const umbTopY = headY - 22;
+            ctx.strokeStyle = "#f1f5f9";
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(baseX + 7, torsoTop + 4);
+            ctx.lineTo(baseX + 7, umbTopY);
+            ctx.stroke();
+
+            ctx.fillStyle = "#38bdf8";
+            ctx.beginPath();
+            ctx.arc(baseX + 7, umbTopY + 3, 21, Math.PI, 0);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = "#e0f2fe";
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+        } else if (isCloudy) {
+            const handX = baseX + 11;
+            const handY = torsoTop + 12;
+            ctx.strokeStyle = "#f1f5f9";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(baseX + 5, torsoTop + 5);
+            ctx.lineTo(handX, handY);
+            ctx.lineTo(handX + 4, handY - 13);
+            ctx.stroke();
+
+            ctx.fillStyle = "#f472b6";
+            ctx.beginPath();
+            ctx.arc(handX + 4, handY - 12, 11, Math.PI, 0);
+            ctx.closePath();
+            ctx.fill();
+        } else {
+            // Дасти озод ҳангоми роҳ рафтан
+            ctx.strokeStyle = "#fcd34d";
+            ctx.lineWidth = 3.5;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(baseX + 1, torsoTop + 5);
+            ctx.lineTo(baseX + 8 - legSwing * 10, torsoTop + 15);
+            ctx.stroke();
+        }
+
+        // Бориши воқеии борон (бе абраки лухтакӣ)
+        if (isRaining) {
+            ctx.strokeStyle = "rgba(186, 230, 253, 0.85)";
+            ctx.lineWidth = 1.4;
+            sceneState.drops.forEach((d) => {
+                d.y += d.speed;
+                d.x -= 0.7;
+                if (d.y > roadTop + 6) {
+                    d.y = -8;
+                    d.x = Math.random() * w;
+                }
+                if (d.x < 0) d.x += w;
+                ctx.beginPath();
+                ctx.moveTo(d.x, d.y);
+                ctx.lineTo(d.x - 1.6, d.y + d.len);
+                ctx.stroke();
+            });
+        }
+
+        // Бориши барф
+        if (isSnowing) {
+            ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+            sceneState.flakes.forEach((f) => {
+                f.y += f.speed;
+                const swayX = f.x + Math.sin(t * 0.05 + f.phase) * 3.5;
+                if (f.y > roadTop + 6) {
+                    f.y = -6;
+                    f.x = Math.random() * w;
+                }
+                ctx.beginPath();
+                ctx.arc(swayX, f.y, f.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
+
+        sceneState.tick += 1;
+        requestAnimationFrame(drawRoadScene);
+    }
 
     function selectPlan(plan) {
         selectedPlan = plan;
@@ -1558,129 +1836,6 @@
         return `<svg class="${className}" viewBox="0 0 64 64" fill="none">${inner}</svg>`;
     }
 
-    function getSeasonName() {
-        const month = new Date().getMonth() + 1; // 1..12
-        if (month >= 3 && month <= 5) return "spring";
-        if (month >= 6 && month <= 8) return "summer";
-        if (month >= 9 && month <= 11) return "autumn";
-        return "winter";
-    }
-
-    function renderWalkingGirlScene(weatherCode = 2, temp = 6, isDay = 1) {
-        const container = document.getElementById("walkerSceneContainer");
-        if (!container) return;
-
-        const isRaining = (weatherCode >= 51 && weatherCode <= 67) || weatherCode === 80 || weatherCode >= 95;
-        const isSnowing = (weatherCode >= 71 && weatherCode <= 77) || weatherCode === 85;
-        const isCloudy = isRaining || isSnowing || weatherCode === 2 || weatherCode === 3 || (weatherCode >= 45 && weatherCode <= 48);
-        const isSunnyNoCoat = !isRaining && !isSnowing && (weatherCode === 0 || weatherCode === 1) && isDay === 1 && temp >= 18;
-        const season = getSeasonName();
-
-        let outfitMode = "mild";
-        if (isSnowing || season === "winter" || temp <= 3) {
-            outfitMode = "winter";
-        } else if (isSunnyNoCoat || season === "summer" || temp >= 24) {
-            outfitMode = "summer";
-        } else if (season === "spring" || (temp > 12 && temp < 24 && !isRaining)) {
-            outfitMode = "spring";
-        } else {
-            outfitMode = "autumn";
-        }
-
-        let coatColor = "#38bdf8";
-        let scarfOrTrim = "#f8fafc";
-        let pantsColor = "#1e293b";
-        let hasCoat = true;
-        let hasScarf = false;
-
-        if (outfitMode === "winter") {
-            coatColor = "#0284c7";
-            scarfOrTrim = "#fb7185";
-            pantsColor = "#0f172a";
-            hasCoat = true;
-            hasScarf = true;
-        } else if (outfitMode === "summer") {
-            coatColor = "#fb7185";
-            scarfOrTrim = "#fef08a";
-            pantsColor = "#2563eb";
-            hasCoat = false;
-            hasScarf = false;
-        } else if (outfitMode === "spring") {
-            coatColor = "#34d399";
-            scarfOrTrim = "#fde047";
-            pantsColor = "#1e3a8a";
-            hasCoat = true;
-            hasScarf = false;
-        } else {
-            coatColor = "#f59e0b";
-            scarfOrTrim = "#fef3c7";
-            pantsColor = "#334155";
-            hasCoat = true;
-            hasScarf = true;
-        }
-
-        const skyDecor = isRaining
-            ? `<g class="rain-drop" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round">
-                 <line x1="22" y1="22" x2="19" y2="31"/><line x1="38" y1="18" x2="35" y2="27"/><line x1="54" y1="24" x2="51" y2="33"/><line x1="92" y1="20" x2="89" y2="29"/><line x1="108" y1="26" x2="105" y2="35"/>
-               </g>`
-            : isSnowing
-            ? `<g class="snow-flake" fill="#f0f9ff">
-                 <circle cx="24" cy="20" r="2.2"/><circle cx="46" cy="15" r="1.8"/><circle cx="88" cy="18" r="2.2"/><circle cx="110" cy="24" r="1.9"/>
-               </g>`
-            : isSunnyNoCoat
-            ? `<circle cx="104" cy="22" r="10" fill="#fbbf24" opacity="0.9"/>`
-            : `<path d="M88 22h20a6.5 6.5 0 0 0 .8-12.9A8.8 8.8 0 0 0 91 8a5.5 5.5 0 0 0-3 14Z" fill="#e2e8f0" opacity="0.85"/>`;
-
-        let umbrellaSvg = "";
-        if (isRaining) {
-            umbrellaSvg = `
-                <line x1="68" y1="54" x2="68" y2="24" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M44 26C44 13 92 13 92 26Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
-            `;
-        } else if (isCloudy) {
-            umbrellaSvg = `
-                <line x1="83" y1="63" x2="86" y2="45" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>
-                <path d="M77 45C77 38 95 38 95 45Z" fill="#f472b6" stroke="#fbcfe8" stroke-width="1.2"/>
-            `;
-        }
-
-        const torsoSvg = hasCoat
-            ? `<path d="M59 46 L77 46 L80 71 L56 71 Z" fill="${coatColor}" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
-               ${hasScarf ? `<rect x="60" y="45" width="16" height="5" rx="2.5" fill="${scarfOrTrim}"/>` : ""}`
-            : `<path d="M60 47 L76 47 L78 65 L58 65 Z" fill="${coatColor}"/>`;
-
-        const legsSvg = hasCoat
-            ? `<g class="walker-leg-left"><rect x="61" y="70" width="5.5" height="22" rx="2.5" fill="${pantsColor}"/><ellipse cx="63.5" cy="93" rx="4.5" ry="2.5" fill="#111827"/></g>
-               <g class="walker-leg-right"><rect x="69.5" y="70" width="5.5" height="22" rx="2.5" fill="${pantsColor}"/><ellipse cx="72" cy="93" rx="4.5" ry="2.5" fill="#111827"/></g>`
-            : `<g class="walker-leg-left"><rect x="61.5" y="65" width="5" height="27" rx="2.5" fill="${pantsColor}"/><ellipse cx="64" cy="93" rx="4.5" ry="2.5" fill="#111827"/></g>
-               <g class="walker-leg-right"><rect x="69.5" y="65" width="5" height="27" rx="2.5" fill="${pantsColor}"/><ellipse cx="72" cy="93" rx="4.5" ry="2.5" fill="#111827"/></g>`;
-
-        const armSvg = isRaining
-            ? `<path d="M61 50 L68 54" stroke="#fde68a" stroke-width="3.5" stroke-linecap="round"/>`
-            : isCloudy
-            ? `<path d="M75 50 L83 62" stroke="#fde68a" stroke-width="3.5" stroke-linecap="round"/>`
-            : `<path d="M75 50 L81 61" stroke="#fde68a" stroke-width="3.5" stroke-linecap="round"/><path d="M61 50 L55 60" stroke="#fde68a" stroke-width="3.5" stroke-linecap="round"/>`;
-
-        container.innerHTML = `
-            <svg class="walker-scene-svg" viewBox="0 0 130 112" fill="none" xmlns="http://www.w3.org/2000/svg">
-                ${skyDecor}
-                <line x1="6" y1="94" x2="124" y2="94" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="5 4"/>
-                <ellipse cx="68" cy="95" rx="20" ry="3.5" fill="rgba(0,0,0,0.28)"/>
-                <g class="walker-bob">
-                    ${legsSvg}
-                    ${torsoSvg}
-                    ${armSvg}
-                    <circle cx="68" cy="36" r="8.5" fill="#fde68a"/>
-                    <path d="M59.5 35 C59.5 27.5 76.5 27.5 76.5 35 C76.5 32 73 30.5 68 30.5 C63 30.5 59.5 32 59.5 35 Z" fill="#451a03"/>
-                    <circle cx="65.2" cy="36.2" r="1.2" fill="#1e293b"/>
-                    <circle cx="70.8" cy="36.2" r="1.2" fill="#1e293b"/>
-                    <path d="M65.8 40 Q68 42 70.2 40" stroke="#be123c" stroke-width="1.3" stroke-linecap="round"/>
-                    ${umbrellaSvg}
-                </g>
-            </svg>
-        `;
-    }
-
     function updateDynamicBackground(temp, isDay) {
         document.body.className = "";
         if (isDay === 0) document.body.classList.add("theme-night");
@@ -1827,11 +1982,7 @@
 
         updateSubscriptionUI();
         renderSavedPlaces();
-        if (lastWeatherData) {
-            renderWeather(lastWeatherData);
-        } else {
-            renderWalkingGirlScene(2, 6, 1);
-        }
+        if (lastWeatherData) renderWeather(lastWeatherData);
     }
 
     function searchLocations() {
@@ -1931,7 +2082,7 @@
         document.getElementById("weatherIcon").innerHTML = getWeatherSvg(cur.weather_code, cur.is_day, "main-icon-svg");
         document.getElementById("weatherCondition").innerText = t.codes[cur.weather_code] || t.codes[2];
         updateDynamicBackground(cur.temperature_2m, cur.is_day);
-        renderWalkingGirlScene(cur.weather_code, tempRounded, cur.is_day);
+        setSceneWeather(cur.weather_code, tempRounded, cur.is_day);
 
         const tipEl = document.getElementById("smartTip");
         let tipText = t.tipMild;
@@ -2100,6 +2251,9 @@
     });
 
     window.onload = () => {
+        initParticles();
+        requestAnimationFrame(drawRoadScene);
+
         ensureTrialStart();
         document.getElementById("langSelect").value = currentLang;
         loadSavedPlaces();
@@ -2111,7 +2265,7 @@
         document.getElementById("cityName").innerText = currentLocation.name;
         document.getElementById("countryName").innerText = currentLocation.country || "";
         document.getElementById("weatherIcon").innerHTML = getWeatherSvg(2, 1, "main-icon-svg");
-        renderWalkingGirlScene(2, 6, 1);
+        setSceneWeather(2, 6, 1);
         changeLanguage();
         fetchWeather();
         checkGpsAndUpdateLocation(preferGps);
