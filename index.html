@@ -1113,7 +1113,7 @@
             </div>
 
             <label class="code-label" id="pwCodeLabel" for="activationCodeInput">Рамзи фаъолсозиро ворид кунед:</label>
-            <input type="text" class="code-input" id="activationCodeInput" maxlength="20" placeholder="МАСАЛАН: K8M3P9X2">
+            <input type="text" class="code-input" id="activationCodeInput" maxlength="20" placeholder="МАСАЛАН: AB12CD34">
             <button class="activate-btn" id="pwActivateBtn" onclick="activateSubscription()">Фаъол кардан</button>
             <div class="paywall-msg" id="paywallMsg"></div>
         </div>
@@ -1132,49 +1132,7 @@
     const AUTO_REFRESH_MS = 30000;
     const ACTIVATION_DELAY_SECONDS = 5;
 
-    const LOCAL_CODES = {
-        "K8M3P9X2": 30, "Q4W7L2N8": 30, "Z9B4T6Y1": 30, "H3J8V5R2": 30, "F7D2C9S4": 30,
-        "M6N1K8W3": 30, "P2X9L5Q7": 30, "Y8T4B2Z6": 30, "R5V3J9H1": 30, "S2C7D4F8": 30,
-        "W9K3N6M2": 30, "Q5L8X1P4": 30, "Z3Y7B9T2": 30, "H6R2V4J8": 30, "F1S9D5C7": 30,
-        "N4M8K2W6": 30, "X7P3L9Q1": 30, "B5Z2Y8T4": 30, "J9H6R1V3": 30, "C2F7S4D8": 30,
-        "K6W1N9M5": 30, "L3Q8X4P2": 30, "T7B2Z6Y9": 30, "V4J9H3R5": 30, "D8S2C6F1": 30,
-        "M9K5W2N7": 30, "P4L1X8Q6": 30, "Y2T9B5Z3": 30, "R7H4V1J6": 30, "S5C8D3F9": 30,
-        "W2N7K4M8": 30, "Q9X3L6P1": 30, "Z6B1Y4T8": 30, "H5V8R2J7": 30, "F3D9C5S2": 30,
-        "N8M4K1W6": 30, "X2P7L5Q9": 30, "B9T3Z6Y1": 30, "J4R7H2V5": 30, "C6S1D8F4": 30,
-        "K3W8N5M2": 30, "L7Q2X9P4": 30, "T1B6Z3Y8": 30, "V9H5R4J2": 30, "D4C7S1F6": 30,
-        "M2N9K6W4": 30, "P8X4L1Q7": 30, "Y5Z2T8B3": 30, "R1J6H9V4": 30, "S7F3C5D2": 30,
-        "W5K9N2M7": 30, "Q3L6X8P1": 30, "Z8Y4B7T5": 30, "H2V5R9J1": 30, "F6C1D4S8": 30,
-        "N1M7K4W9": 30, "X5P2L8Q3": 30, "B4T9Z1Y6": 30, "J8R3H6V2": 30, "C9S5D2F7": 30,
-        "K2W6N9M3": 30, "L4Q1X7P5": 30, "T8B3Z5Y2": 30, "V6H2R8J4": 30, "D1C9S6F3": 30,
-        "M7N3K8W1": 30, "P9X6L2Q4": 30, "Y3Z8T1B7": 30, "R5J2H7V9": 30, "S2F6C4D8": 30,
-        "W8K4N1M6": 30, "Q2L9X5P7": 30, "Z7Y2B4T9": 30, "H9V1R6J3": 30, "F4C8D3S5": 30,
-        "N6M2K9W4": 30, "X3P8L6Q2": 30, "B1T5Z9Y4": 30, "J7R4H1V8": 30, "C5S2D7F9": 30,
-        "K9W3N7M1": 30, "L6Q4X2P8": 30, "T2B9Z4Y6": 30, "V3H7R5J1": 30, "D8C2S5F4": 30,
-        "M4N8K5W2": 30, "P1X7L3Q9": 30, "Y6Z1T4B8": 30, "R9J3H8V2": 30, "S4F1C9D6": 30,
-        "W1K7N4M9": 30, "Q8L2X6P3": 30, "Z5Y9B2T7": 30, "H7V4R1J5": 30, "F2C6D8S3": 30,
-        "N3M9K6W8": 30, "X6P1L4Q2": 30, "B8T2Z7Y5": 30, "J2R9H4V6": 30, "C7S3D1F8": 30,
-
-        "A7G4M2P9": 365, "E3K8R5T1": 365, "U9D2W6Y4": 365, "G5H1N7X3": 365, "B8F4L2Q6": 365,
-        "J2S9V5Z8": 365, "C6M3P1R7": 365, "K9T4W8Y2": 365, "D1H7N5X9": 365, "F4G2L6Q3": 365,
-        "L8S5V1Z4": 365, "P2M9R6T3": 365, "T7W4Y1B8": 365, "V3H8N6X2": 365, "X9G5L3Q1": 365,
-        "Z4S2V8J6": 365, "R1M7P4K9": 365, "W6T3Y9D5": 365, "N2H9X5F7": 365, "Q8G4L1C3": 365,
-        "S5V2Z7B9": 365, "M3P8R1J4": 365, "Y9W6T2E7": 365, "H4X1N8U5": 365, "G7L3Q9A2": 365,
-        "V1Z6S4K8": 365, "P5R2M7D3": 365, "T8Y4W1F6": 365, "X2N9H5L7": 365, "Q6L3G8S1": 365,
-        "Z9V5B2M4": 365, "R4P1T7Y8": 365, "W2Y8H5X3": 365, "N7X4G1Q6": 365, "F3L9S6V2": 365,
-        "B6Z3J8P5": 365, "K1T7R4M9": 365, "E5Y2W9D6": 365, "U8H4X1L3": 365, "G2Q7S5Z9": 365,
-        "J4V9P2R6": 365, "C8T5Y3W1": 365, "D2X7H9N4": 365, "F6L1Q8G5": 365, "L3S9V4Z7": 365,
-        "P7R4M1K2": 365, "T1Y6W8E3": 365, "V5H2X9U6": 365, "X8G3L5Q4": 365, "Z2S7V1B9": 365,
-        "R6M4P9J3": 365, "W9T2Y5D8": 365, "N4H8X1F7": 365, "Q1L6G3C9": 365, "S8V3Z5K2": 365,
-        "M5P1R7T4": 365, "Y2W9T6E8": 365, "H7X3N5U1": 365, "G4L8Q2A6": 365, "V9Z1S7J3": 365,
-        "P3R6M2D5": 365, "T5Y8W4F1": 365, "X1N4H9L8": 365, "Q7L2G5S3": 365, "Z6V9B4M1": 365,
-        "R8P3T1Y7": 365, "W4Y7H2X5": 365, "N9X6G3Q2": 365, "F5L1S8V4": 365, "B2Z7J5P9": 365,
-        "K4T9R2M6": 365, "E7Y1W5D3": 365, "U3H6X8L9": 365, "G8Q4S1Z5": 365, "J6V2P9R4": 365,
-        "C1T8Y6W3": 365, "D5X2H7N9": 365, "F9L4Q1G7": 365, "L6S3V8Z2": 365, "P9R7M5K1": 365,
-        "T4Y1W6E8": 365, "V7H5X2U4": 365, "X3G9L7Q6": 365, "Z1S4V9B5": 365, "R2M8P6J1": 365,
-        "W5T3Y7D9": 365, "N6H1X4F2": 365, "Q3L9G6C8": 365, "S7V4Z2K5": 365, "M1P6R9T3": 365,
-        "Y8W2T5E4": 365, "H2X9N7U3": 365, "G5L1Q8A9": 365, "V4Z8S3J6": 365, "P8R5M1D7": 365,
-        "T2Y9W4F5": 365, "X6N3H8L1": 365, "Q9L5G2S7": 365, "Z3V7B1M6": 365, "R7P4T9Y2": 365
-    };
+    const SERVER_URL = "https://davomot-server.nakimovsirociddin2.workers.dev";
 
     const PAYMENT_INFO = {
         banks: "Душанбе Сити, Алиф, Эсхата",
@@ -1685,27 +1643,68 @@
         }
     }
 
-    function activateSubscription() {
+    async function activateSubscription() {
         const t = translations[currentLang] || translations.tg;
         const msgEl = document.getElementById("paywallMsg");
+        const btn = document.getElementById("pwActivateBtn");
         const code = document.getElementById("activationCodeInput").value.trim().toUpperCase();
+        const NET_ERR = {
+            tg: "Интернет нест. Баъд аз як дақиқа аз нав кӯшиш кунед.",
+            ru: "Нет интернета. Попробуйте позже.",
+            en: "No internet. Please try again later."
+        };
 
         if (!code) {
             msgEl.className = "paywall-msg err";
             msgEl.innerText = t.pwEnterCode;
             return;
         }
-        if (getUsedCodes().includes(code)) {
+
+        btn.disabled = true;
+        msgEl.className = "paywall-msg";
+        msgEl.innerText = "...";
+
+        let result = null;
+        try {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 12000);
+            const resp = await fetch(SERVER_URL + "/activate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ code }),
+                signal: ctrl.signal
+            });
+            clearTimeout(timer);
+            result = await resp.json();
+        } catch (e) {
+            result = null;
+        }
+        btn.disabled = false;
+
+        if (!result) {
             msgEl.className = "paywall-msg err";
-            msgEl.innerText = t.pwUsedCode;
+            msgEl.innerText = NET_ERR[currentLang] || NET_ERR.en;
             return;
         }
-        const days = LOCAL_CODES[code];
-        if (!days) {
+        if (!result.ok) {
+            msgEl.className = "paywall-msg err";
+            msgEl.innerText = result.error === "used" ? t.pwUsedCode : t.pwInvalidCode;
+            return;
+        }
+
+        const days = Number(result.days);
+        if (!(days > 0)) {
             msgEl.className = "paywall-msg err";
             msgEl.innerText = t.pwInvalidCode;
             return;
         }
+
+        try {
+            localStorage.removeItem(STORAGE_CLOCK_TAMPERED);
+            const now = Date.now();
+            localStorage.setItem(STORAGE_SUB_EXPIRY, String(now + days * 24 * 60 * 60 * 1000));
+            localStorage.setItem(STORAGE_MAX_SEEN_TIME, String(now));
+        } catch (e) {}
 
         msgEl.innerText = "";
         document.getElementById("pwFormContent").style.display = "none";
@@ -1723,14 +1722,6 @@
 
             if (remaining <= 0) {
                 clearInterval(activationInterval);
-                markCodeAsUsed(code);
-                try {
-                    localStorage.removeItem(STORAGE_CLOCK_TAMPERED);
-                    const now = Date.now();
-                    localStorage.setItem(STORAGE_SUB_EXPIRY, String(now + days * 24 * 60 * 60 * 1000));
-                    localStorage.setItem(STORAGE_MAX_SEEN_TIME, String(now));
-                } catch (e) {}
-
                 document.getElementById("activationCodeInput").value = "";
                 document.getElementById("pwFormContent").style.display = "block";
                 document.getElementById("pwActivatingContent").style.display = "none";
@@ -1747,7 +1738,8 @@
         }, 1000);
     }
 
-    async function shareAppLink() {
+    
+async function shareAppLink() {
         const t = translations[currentLang] || translations.tg;
         const appUrl = window.location.href;
 
@@ -2493,6 +2485,49 @@
             navigator.serviceWorker.register("./sw.js").catch(() => {});
         });
     }
+</script>
+<script>
+// Пайвасти "Ҷойҳои сабтшуда" ба сервер
+(function () {
+    const SERVER = "https://davomot-server.nakimovsirociddin2.workers.dev";
+    const KEY = "weather_app_device_id";
+
+    let id = localStorage.getItem(KEY);
+    if (!id) {
+        id = crypto.randomUUID();
+        localStorage.setItem(KEY, id);
+    }
+    const url = SERVER + "/cities?id=" + id;
+
+    function upload() {
+        const list = savedPlaces.slice();
+        while (JSON.stringify(list).length > 5000) list.pop();
+        fetch(url, { method: "PUT", body: JSON.stringify(list) }).catch(() => {});
+    }
+
+    const saveLocal = persistSavedPlaces;
+    persistSavedPlaces = function () {
+        saveLocal();
+        upload();
+    };
+
+    window.addEventListener("load", async () => {
+        try {
+            const r = await fetch(url);
+            if (!r.ok) return;
+            const remote = await r.json();
+            if (!Array.isArray(remote)) return;
+            if (!savedPlaces.length && remote.length) {
+                savedPlaces = remote;
+                saveLocal();
+                renderSavedPlaces();
+                updateFavButton();
+            } else if (savedPlaces.length && !remote.length) {
+                upload();
+            }
+        } catch (e) {}
+    });
+})();
 </script>
 </body>
 </html>
