@@ -2494,48 +2494,5 @@
         });
     }
 </script>
-<script>
-// Пайвасти "Ҷойҳои сабтшуда" ба сервер
-(function () {
-    const SERVER = "https://davomot-server.nakimovsirociddin2.workers.dev";
-    const KEY = "weather_app_device_id";
-
-    let id = localStorage.getItem(KEY);
-    if (!id) {
-        id = crypto.randomUUID();
-        localStorage.setItem(KEY, id);
-    }
-    const url = SERVER + "/cities?id=" + id;
-
-    function upload() {
-        const list = savedPlaces.slice();
-        while (JSON.stringify(list).length > 5000) list.pop();
-        fetch(url, { method: "PUT", body: JSON.stringify(list) }).catch(() => {});
-    }
-
-    const saveLocal = persistSavedPlaces;
-    persistSavedPlaces = function () {
-        saveLocal();
-        upload();
-    };
-
-    window.addEventListener("load", async () => {
-        try {
-            const r = await fetch(url);
-            if (!r.ok) return;
-            const remote = await r.json();
-            if (!Array.isArray(remote)) return;
-            if (!savedPlaces.length && remote.length) {
-                savedPlaces = remote;
-                saveLocal();
-                renderSavedPlaces();
-                updateFavButton();
-            } else if (savedPlaces.length && !remote.length) {
-                upload();
-            }
-        } catch (e) {}
-    });
-})();
-</script>
 </body>
 </html>
