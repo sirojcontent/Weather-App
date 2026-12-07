@@ -153,19 +153,19 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             flex-shrink: 0;
         }
         select {
             background: rgba(0, 0, 0, 0.35);
             color: #fff;
             border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 5px 10px;
+            padding: 5px 8px;
             border-radius: 10px;
             font-size: 12.5px;
             outline: none;
             cursor: pointer;
-            max-width: 62%;
+            max-width: 52%;
         }
         select option {
             background: #1e3c72;
@@ -174,7 +174,7 @@
         .top-actions {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
         }
         .icon-action-btn {
             background: rgba(255, 255, 255, 0.2);
@@ -184,29 +184,21 @@
             border-radius: 10px;
             font-size: 12.5px;
             cursor: pointer;
-        }
-        .live-badge {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 5px;
-            font-size: 11px;
-            background: rgba(0, 255, 136, 0.2);
-            padding: 4.5px 9px;
-            border-radius: 14px;
-            border: 1px solid rgba(0, 255, 136, 0.4);
-            cursor: pointer;
+            justify-content: center;
+            transition: background 0.15s ease, transform 0.1s ease;
         }
-        .dot {
-            width: 6.5px;
-            height: 6.5px;
-            background: #00ff88;
-            border-radius: 50%;
-            animation: pulse 1.5s infinite;
+        .icon-action-btn:active {
+            transform: scale(0.95);
         }
-        @keyframes pulse {
-            0% { transform: scale(0.95); opacity: 0.7; }
-            50% { transform: scale(1.2); opacity: 1; }
-            100% { transform: scale(0.95); opacity: 0.7; }
+        .icon-action-btn.update-highlight {
+            background: rgba(16, 185, 129, 0.28);
+            border-color: rgba(52, 211, 153, 0.65);
+        }
+        .icon-action-btn.info-highlight {
+            background: rgba(56, 189, 248, 0.24);
+            border-color: rgba(125, 211, 252, 0.55);
         }
         .status-strip {
             display: flex;
@@ -370,20 +362,7 @@
             opacity: 0.82;
         }
 
-        .alert-banner {
-            display: none;
-            background: rgba(245, 158, 11, 0.25);
-            border: 1px solid rgba(251, 191, 36, 0.65);
-            color: #fef08a;
-            border-radius: 9px;
-            padding: 3.5px 9px;
-            margin-bottom: 5px;
-            font-size: 10.5px;
-            font-weight: 600;
-            flex-shrink: 0;
-        }
-
-        /* Тартиби марказии корти обу ҳаво ба мисли сурат */
+        /* Тартиби марказии корти обу ҳаво */
         .weather-main {
             flex-shrink: 0;
             display: flex;
@@ -901,6 +880,25 @@
             color: #fb923c;
             margin: 10px 0;
         }
+
+        /* Услуби равзанаи муаллиф ва навсозӣ/насб */
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 12.5px;
+            line-height: 1.45;
+            color: #e5e7eb;
+        }
+        .info-row {
+            background: #16181d;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 8px 10px;
+        }
+        .info-row strong {
+            color: #38bdf8;
+        }
     </style>
 </head>
 <body class="theme-mild">
@@ -967,10 +965,8 @@
         <div class="top-actions">
             <button class="icon-action-btn" onclick="shareAppLink()" id="shareBtn" title="Мубодилаи ссылка">📤</button>
             <button class="icon-action-btn" onclick="requestGpsNow(true)" id="gpsBtn" title="GPS">📍</button>
-            <div class="live-badge" onclick="liveCycle()" title="Навсозӣ">
-                <div class="dot"></div>
-                <span id="liveText">LIVE</span>
-            </div>
+            <button class="icon-action-btn update-highlight" onclick="openUpdateInstallModal()" id="updateInstallBtn" title="Навсозӣ ва насб">🔄</button>
+            <button class="icon-action-btn info-highlight" onclick="openCreatorModal()" id="creatorInfoBtn" title="Дар бораи муаллиф">ℹ️</button>
         </div>
     </div>
 
@@ -1014,7 +1010,6 @@
     </div>
 
     <div class="hourly-section">
-        <div class="alert-banner" id="weatherAlertBanner"></div>
         <div class="hourly-header">
             <div class="hourly-title" id="lblHourly">Пешгӯии 24-соата</div>
         </div>
@@ -1052,6 +1047,52 @@
     </div>
 </div>
 
+<!-- Равзанаи Навсозӣ ва Насб (Download / Install / Update) -->
+<div class="paywall-backdrop" id="updateModalBackdrop" onclick="closeUpdateInstallModal()">
+    <div class="paywall-modal" onclick="event.stopPropagation()">
+        <div class="paywall-header">
+            <div class="paywall-title" id="updTitle">🔄 Навсозӣ ва насби барнома</div>
+            <button class="paywall-close" onclick="closeUpdateInstallModal()">×</button>
+        </div>
+        <div class="info-list">
+            <div class="info-row" id="updDesc">
+                Барои истифодаи осон ва тез, шумо метавонед барномаро дар телефони худ насб (установка) кунед ё версияи охиринро навсозӣ намоед.
+            </div>
+            <button class="activate-btn" id="btnPwaInstall" onclick="triggerPwaInstall()" style="background:#16a34a;">📲 Насб (Установка) дар телефон</button>
+            <button class="tg-btn" id="btnHardRefresh" onclick="forceAppUpdate()">🔄 Навсозии фаврии барнома</button>
+            <div class="info-row" id="updManualHint" style="font-size:11.5px; color:#cbd5e1;">
+                💡 Агар тугмаи насб худкор наояд: дар менюи браузер (⋮ ё Share) тугмаи <strong>«Добавить на гл. экран / Add to Home Screen»</strong>-ро пахш кунед.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Равзанаи Маълумот дар бораи созанда -->
+<div class="paywall-backdrop" id="creatorModalBackdrop" onclick="closeCreatorModal()">
+    <div class="paywall-modal" onclick="event.stopPropagation()">
+        <div class="paywall-header">
+            <div class="paywall-title" id="crtTitle">ℹ️ Дар бораи барнома ва муаллиф</div>
+            <button class="paywall-close" onclick="closeCreatorModal()">×</button>
+        </div>
+        <div class="info-list">
+            <div class="info-row">
+                <strong id="crtAuthorLabel">Муаллиф ва таҳиягар:</strong><br>
+                Нақимов Сироҷиддин Салоҳиддинович (Sirojiddin Naqimov)
+            </div>
+            <div class="info-row">
+                <strong id="crtTeamLabel">Лоиҳа:</strong><br>
+                Боэътимод Гурух — «Обу Ҳавои Замонавӣ»
+            </div>
+            <div class="info-row" id="crtBio">
+                Барномаи дақиқи обу ҳаво бо пешгӯии 24-соата ва 7-рӯза, муайянкунии худкори макон (GPS) ва дастгирии беш аз 45 забони ҷаҳон.
+            </div>
+            <button class="wa-btn" onclick="window.open('https://wa.me/992100000580', '_blank', 'noopener,noreferrer')">💬 Тамос тавассути WhatsApp</button>
+            <button class="tg-btn" onclick="window.open('https://t.me/Sirojiddin_Naqimov', '_blank', 'noopener,noreferrer')">✈️ Тамос тавассути Telegram</button>
+        </div>
+    </div>
+</div>
+
+<!-- Равзанаи обуна -->
 <div class="paywall-backdrop" id="paywallBackdrop">
     <div class="paywall-modal" onclick="event.stopPropagation()">
         <div class="paywall-header">
@@ -1179,7 +1220,6 @@
             days: ["Якшанбе", "Душанбе", "Сешанбе", "Чоршанбе", "Панҷшанбе", "Ҷумъа", "Шанбе"],
             updated: "Навсозӣ",
             offlineTag: "Офлайн",
-            live: "LIVE",
             ptrPull: "Барои навсозӣ кашед...",
             ptrRelease: "Сар диҳед — навсозӣ",
             ptrRefreshing: "Навсозӣ...",
@@ -1232,9 +1272,16 @@
             tipMild: "Ҳаво мусоид ва форам аст.",
             roadIce: "⚠️ Ронандагон: ҳарорат назди 0°C ва бориш ҳаст — роҳ лағжанда буда метавонад.",
             roadWind: "⚠️ Ронандагон: шамоли нисбатан сахт — эҳтиёт дар роҳҳои кушод.",
-            alertTempDrop: (diff) => `⚡ Тағйири ҳарорат дар соатҳои наздик: ${diff > 0 ? "+" : ""}${diff}°`,
-            alertPrecip: (p) => `🌧 Эҳтимоли баланди бориш дар соатҳои наздик: ${p}%`,
             linkCopied: "Ссылкаи барнома нусха шуд!",
+            updTitle: "🔄 Навсозӣ ва насби барнома",
+            updDesc: "Барои истифодаи осон ва тез, шумо метавонед барномаро дар телефони худ насб (установка) кунед ё версияи охиринро навсозӣ намоед.",
+            btnPwaInstall: "📲 Насб (Установка) дар телефон",
+            btnHardRefresh: "🔄 Навсозии фаврии барнома",
+            updManualHint: "💡 Агар тугмаи насб худкор наояд: дар менюи браузер (⋮ ё Share) тугмаи «Добавить на гл. экран / Add to Home Screen»-ро пахш кунед.",
+            crtTitle: "ℹ️ Дар бораи барнома ва муаллиф",
+            crtAuthorLabel: "Муаллиф ва таҳиягар:",
+            crtTeamLabel: "Лоиҳа:",
+            crtBio: "Барномаи дақиқи обу ҳаво бо пешгӯии 24-соата ва 7-рӯза, муайянкунии худкори макон (GPS) ва дастгирии беш аз 45 забони ҷаҳон.",
             codes: DEFAULT_CODES_TG
         },
         ru: {
@@ -1253,7 +1300,6 @@
             days: ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"],
             updated: "Обновлено",
             offlineTag: "Офлайн",
-            live: "LIVE",
             ptrPull: "Потяните для обновления...",
             ptrRelease: "Отпустите для обновления",
             ptrRefreshing: "Обновление...",
@@ -1280,9 +1326,16 @@
             tipMild: "Комфортная погода.",
             roadIce: "⚠️ Водителям: температура около 0°C и осадки — возможен гололёд.",
             roadWind: "⚠️ Водителям: порывистый ветер — будьте внимательны на трассе.",
-            alertTempDrop: (diff) => `⚡ Изменение температуры в ближайшие часы: ${diff > 0 ? "+" : ""}${diff}°`,
-            alertPrecip: (p) => `🌧 Высокая вероятность осадков в ближайшие часы: ${p}%`,
             linkCopied: "Ссылка на приложение скопирована!",
+            updTitle: "🔄 Обновление и установка",
+            updDesc: "Вы можете установить приложение на главный экран телефона или обновить до последней версии.",
+            btnPwaInstall: "📲 Установить на телефон",
+            btnHardRefresh: "🔄 Обновить приложение сейчас",
+            updManualHint: "💡 Если кнопка установки не сработала: откройте меню браузера (⋮ или Поделиться) и выберите «Добавить на гл. экран».",
+            crtTitle: "ℹ️ О приложении и авторе",
+            crtAuthorLabel: "Автор и разработчик:",
+            crtTeamLabel: "Проект:",
+            crtBio: "Точный прогноз погоды на 24 часа и 7 дней с автоопределением GPS и поддержкой более 45 языков.",
             codes: {
                 0: "Ясно", 1: "Малооблачно", 2: "Переменная облачность", 3: "Пасмурно",
                 45: "Туман", 48: "Туман", 51: "Морось", 53: "Морось", 55: "Сильная морось",
@@ -1306,7 +1359,6 @@
             days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
             updated: "Updated",
             offlineTag: "Offline",
-            live: "LIVE",
             ptrPull: "Pull down to refresh...",
             ptrRelease: "Release to refresh",
             ptrRefreshing: "Refreshing...",
@@ -1333,9 +1385,16 @@
             tipMild: "Pleasant weather conditions.",
             roadIce: "⚠️ Drivers: near-freezing temp and precipitation — watch for slippery roads.",
             roadWind: "⚠️ Drivers: strong gusts ahead — drive carefully on open roads.",
-            alertTempDrop: (diff) => `⚡ Temp shift in upcoming hours: ${diff > 0 ? "+" : ""}${diff}°`,
-            alertPrecip: (p) => `🌧 High precipitation chance soon: ${p}%`,
             linkCopied: "App link copied!",
+            updTitle: "🔄 Update & Install App",
+            updDesc: "Install this app on your phone home screen for instant access or force-refresh to get the latest version.",
+            btnPwaInstall: "📲 Install on Device",
+            btnHardRefresh: "🔄 Update App Now",
+            updManualHint: "💡 If automatic install is unavailable: open your browser menu (⋮ or Share) and tap 'Add to Home Screen'.",
+            crtTitle: "ℹ️ About App & Creator",
+            crtAuthorLabel: "Author & Developer:",
+            crtTeamLabel: "Project:",
+            crtBio: "Accurate 24-hour and 7-day weather forecast with automatic GPS detection and support for over 45 languages.",
             codes: {
                 0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
                 45: "Fog", 48: "Fog", 51: "Drizzle", 53: "Drizzle", 55: "Dense drizzle",
@@ -1422,6 +1481,68 @@
     let lastReverseKey = "";
     let lastFxKey = "";
     let activationInterval = null;
+    let deferredInstallPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+    });
+
+    function openUpdateInstallModal() {
+        const t = translations[currentLang] || translations.tg;
+        document.getElementById("updTitle").innerText = t.updTitle;
+        document.getElementById("updDesc").innerText = t.updDesc;
+        document.getElementById("btnPwaInstall").innerText = t.btnPwaInstall;
+        document.getElementById("btnHardRefresh").innerText = t.btnHardRefresh;
+        document.getElementById("updManualHint").innerHTML = t.updManualHint;
+        document.getElementById("updateModalBackdrop").classList.add("open");
+    }
+
+    function closeUpdateInstallModal() {
+        document.getElementById("updateModalBackdrop").classList.remove("open");
+    }
+
+    async function triggerPwaInstall() {
+        if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            try { await deferredInstallPrompt.userChoice; } catch (e) {}
+            deferredInstallPrompt = null;
+            closeUpdateInstallModal();
+        } else {
+            const hint = document.getElementById("updManualHint");
+            hint.style.borderColor = "#38bdf8";
+            hint.style.background = "rgba(56, 189, 248, 0.16)";
+        }
+    }
+
+    async function forceAppUpdate() {
+        try {
+            if ("serviceWorker" in navigator) {
+                const regs = await navigator.serviceWorker.getRegistrations();
+                for (const reg of regs) {
+                    await reg.update();
+                }
+            }
+            if ("caches" in window) {
+                const keys = await caches.keys();
+                await Promise.all(keys.map(k => caches.delete(k)));
+            }
+        } catch (e) {}
+        window.location.reload(true);
+    }
+
+    function openCreatorModal() {
+        const t = translations[currentLang] || translations.tg;
+        document.getElementById("crtTitle").innerText = t.crtTitle;
+        document.getElementById("crtAuthorLabel").innerText = t.crtAuthorLabel;
+        document.getElementById("crtTeamLabel").innerText = t.crtTeamLabel;
+        document.getElementById("crtBio").innerText = t.crtBio;
+        document.getElementById("creatorModalBackdrop").classList.add("open");
+    }
+
+    function closeCreatorModal() {
+        document.getElementById("creatorModalBackdrop").classList.remove("open");
+    }
 
     function updateWeatherEffects(weatherCode, isDay) {
         const fxLayer = document.getElementById("fxLayer");
@@ -1585,8 +1706,7 @@
         } catch (e) {}
     }
 
-    
-function updateSubscriptionUI() {
+    function updateSubscriptionUI() {
         const t = translations[currentLang] || translations.tg;
         const state = getSubscriptionState();
         const badge = document.getElementById("trialStatusText");
@@ -1772,8 +1892,7 @@ function updateSubscriptionUI() {
         }, 1000);
     }
 
-    
-async function shareAppLink() {
+    async function shareAppLink() {
         const t = translations[currentLang] || translations.tg;
         const appUrl = window.location.href;
 
@@ -2057,7 +2176,6 @@ async function shareAppLink() {
         document.getElementById("lblHourly").innerText = t.hourly;
         document.getElementById("lblForecast").innerText = t.forecast;
         document.getElementById("lblSavedTitle").innerText = t.savedTitle;
-        document.getElementById("liveText").innerText = t.live;
         document.getElementById("ptrText").innerText = t.ptrPull;
         document.getElementById("gpsAlertText").innerText = t.gpsPrompt;
         document.getElementById("gpsRetryBtn").innerText = t.gpsBtnText;
@@ -2259,31 +2377,6 @@ async function shareAppLink() {
 
         updateDynamicBackground(activeTempRaw, activeIsDay);
         updateWeatherEffects(activeCode, activeIsDay);
-
-        const alertBanner = document.getElementById("weatherAlertBanner");
-        let alertMsg = "";
-        if (data.hourly && data.hourly.temperature_2m) {
-            const lookEnd = Math.min(startIdx + 6, data.hourly.temperature_2m.length);
-            let maxDiff = 0;
-            let maxProb = 0;
-            for (let k = startIdx + 1; k < lookEnd; k++) {
-                const d = Math.round(data.hourly.temperature_2m[k] - cur.temperature_2m);
-                if (Math.abs(d) > Math.abs(maxDiff)) maxDiff = d;
-                const pr = data.hourly.precipitation_probability ? (data.hourly.precipitation_probability[k] ?? 0) : 0;
-                if (pr > maxProb) maxProb = pr;
-            }
-            if (Math.abs(maxDiff) >= 5) {
-                alertMsg = t.alertTempDrop(maxDiff);
-            } else if (maxProb >= 65) {
-                alertMsg = t.alertPrecip(maxProb);
-            }
-        }
-        if (alertMsg) {
-            alertBanner.innerText = alertMsg;
-            alertBanner.style.display = "block";
-        } else {
-            alertBanner.style.display = "none";
-        }
 
         const tipEl = document.getElementById("smartTip");
         let tipText = t.tipMild;
