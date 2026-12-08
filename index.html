@@ -493,13 +493,7 @@
             flex-direction: column;
             align-items: center;
             gap: 2px;
-            cursor: pointer;
-            transition: transform 0.12s ease, background 0.15s ease;
-        }
-        .hourly-item.selected-hour {
-            background: rgba(2, 132, 199, 0.48);
-            border-color: rgba(56, 189, 248, 0.9);
-            transform: translateY(-1px);
+            user-select: none;
         }
         .hourly-time {
             font-size: 10.5px;
@@ -1474,7 +1468,6 @@
     let savedPlaces = [];
     let lastWeatherData = null;
     let lastUpdatedTime = null;
-    let selectedHourIndex = null;
     let searchTimeout;
     let gpsCheckInProgress = false;
     let ipFallbackDone = false;
@@ -2161,11 +2154,6 @@
         });
     }
 
-    function selectHour(idx) {
-        selectedHourIndex = (selectedHourIndex === idx) ? null : idx;
-        if (lastWeatherData) renderWeather(lastWeatherData);
-    }
-
     function changeLanguage() {
         currentLang = document.getElementById("langSelect").value;
         if (!translations[currentLang]) currentLang = "tg";
@@ -2315,7 +2303,6 @@
     function selectLocation(name, country, lat, lon, shouldSave = true, isGps = false) {
         const t = translations[currentLang] || translations.tg;
         const displayName = isGps ? t.myLocation : name;
-        selectedHourIndex = null;
         currentLocation = { name: displayName, country, lat, lon, isGps };
         if (shouldSave) persistLastLocation(currentLocation);
         document.getElementById("cityName").innerText = displayName;
@@ -2336,13 +2323,9 @@
             if (foundIdx >= 0) startIdx = foundIdx;
         }
 
-        const activeIdx = (selectedHourIndex !== null && data.hourly && data.hourly.time && data.hourly.time[selectedHourIndex] !== undefined)
-            ? selectedHourIndex
-            : null;
-
-        const activeTempRaw = activeIdx !== null ? data.hourly.temperature_2m[activeIdx] : cur.temperature_2m;
-        const activeCode = activeIdx !== null ? data.hourly.weather_code[activeIdx] : cur.weather_code;
-        const activeIsDay = activeIdx !== null && data.hourly.is_day ? data.hourly.is_day[activeIdx] : cur.is_day;
+        const activeTempRaw = cur.temperature_2m;
+        const activeCode = cur.weather_code;
+        const activeIsDay = cur.is_day;
 
         const tempRounded = Math.round(activeTempRaw);
         const windRounded = Number.isFinite(Number(cur.wind_speed_10m)) ? Math.round(Number(cur.wind_speed_10m)) : null;
@@ -2376,9 +2359,7 @@
 
         document.getElementById("weatherIcon").innerHTML = getWeatherSvg(activeCode, activeIsDay, "main-icon-svg");
         const baseCond = t.codes[activeCode] || t.codes[2];
-        document.getElementById("weatherCondition").innerText = activeIdx !== null
-            ? `${data.hourly.time[activeIdx].slice(11, 16)} • ${baseCond}`
-            : baseCond;
+        document.getElementById("weatherCondition").innerText = baseCond;
 
         updateDynamicBackground(activeTempRaw, activeIsDay);
         updateWeatherEffects(activeCode, activeIsDay);
@@ -2410,12 +2391,10 @@
             const endIdx = Math.min(startIdx + 24, data.hourly.time.length);
             for (let i = startIdx; i < endIdx; i++) {
                 const isNow = i === startIdx;
-                const isSelected = activeIdx === i;
                 const label = isNow ? t.now : data.hourly.time[i].slice(11, 16);
                 const prob = data.hourly.precipitation_probability ? (data.hourly.precipitation_probability[i] ?? 0) : 0;
                 const card = document.createElement("div");
-                card.className = "hourly-item" + (isSelected ? " selected-hour" : "");
-                card.onclick = () => selectHour(i);
+                card.className = "hourly-item";
                 card.innerHTML = `
                     <span class="hourly-time">${label}</span>
                     ${getWeatherSvg(data.hourly.weather_code[i], data.hourly.is_day ? data.hourly.is_day[i] : 1, "hourly-icon-svg")}
