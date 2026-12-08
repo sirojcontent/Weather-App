@@ -1077,7 +1077,7 @@
         <div class="info-list">
             <div class="info-row">
                 <strong id="crtAuthorLabel">Муаллиф ва таҳиягар:</strong><br>
-                Нақимов Сироҷиддин Салоҳиддинович (Sirojiddin Naqimov)
+                Нақимов Сироҷиддин Салоҳиддинович
             </div>
             <div class="info-row">
                 <strong id="crtTeamLabel">Лоиҳа:</strong><br>
@@ -1227,10 +1227,10 @@
             emptySaved: "Ҳанӯз ҷое сабт нашудааст. Барои сабт ☆-ро пахш кунед.",
             myLocation: "Макони шумо (GPS)",
             detectingLoc: "Муайянкунии макон...",
-            selectOrEnableLoc: "GPS-ро фаъол кунед ё маконро ҷустуҷӯ намоед",
-            gpsPrompt: "GPS хомӯш ё баста аст. Барои макони дақиқ GPS-ро фаъол кунед.",
+            selectOrEnableLoc: "Лутфан GPS-и телефонатонро фаъол кунед!",
+            gpsPrompt: "Лутфан GPS-и телефонатонро фаъол кунед, то маконатон дақиқ муайян шавад.",
             gpsLowAcc: (m) => `Дақиқии GPS ~${m}м аст. Барои дақиқтар шудан дар фазои кушод санҷед.`,
-            gpsBtnText: "Санҷиши GPS",
+            gpsBtnText: "Фаъол / Санҷиши GPS",
             notFound: "Макон ёфт нашуд.",
             weatherError: "Интернет нест — маълумоти охирин нишон дода мешавад.",
             trialLeft: (d) => `7 рӯзи ройгон: ${d} рӯз монд`,
@@ -1277,7 +1277,7 @@
             updDesc: "Барои истифодаи осон ва тез, шумо метавонед барномаро дар телефони худ насб (установка) кунед ё версияи охиринро навсозӣ намоед.",
             btnPwaInstall: "📲 Насб (Установка) дар телефон",
             btnHardRefresh: "🔄 Навсозии фаврии барнома",
-            updManualHint: "💡 Агар тугмаи насб худкор наояд: дар менюи браузер (⋮ ё Share) тугмаи «Добавить на гл. экран / Add to Home Screen»-ро пахш кунед.",
+            updManualHint: "💡 Агар тугмаи насб худкор наояд: дар менюи браузер (⋮ ё Share) тугмаи <strong>«Добавить на гл. экран / Add to Home Screen»</strong>-ро пахш кунед.",
             crtTitle: "ℹ️ Дар бораи барнома ва муаллиф",
             crtAuthorLabel: "Муаллиф ва таҳиягар:",
             crtTeamLabel: "Лоиҳа:",
@@ -1307,10 +1307,10 @@
             emptySaved: "Нет сохранённых мест. Нажмите ☆.",
             myLocation: "Ваше местоположение (GPS)",
             detectingLoc: "Определение местоположения...",
-            selectOrEnableLoc: "Включите GPS или найдите место",
-            gpsPrompt: "GPS выключен. Включите GPS для точной погоды.",
+            selectOrEnableLoc: "Пожалуйста, включите GPS на телефоне!",
+            gpsPrompt: "Пожалуйста, включите GPS на телефоне для точного определения местоположения.",
             gpsLowAcc: (m) => `Точность GPS ~${m}м. Выйдите на открытое место для точности.`,
-            gpsBtnText: "Проверить GPS",
+            gpsBtnText: "Включить / Проверить GPS",
             notFound: "Место не найдено.",
             weatherError: "Нет сети — показаны сохранённые данные.",
             trialLeft: (d) => `7 дней бесплатно: осталось ${d} дн.`,
@@ -1366,10 +1366,10 @@
             emptySaved: "No saved places yet. Tap ☆.",
             myLocation: "Your Location (GPS)",
             detectingLoc: "Detecting location...",
-            selectOrEnableLoc: "Enable GPS or search a place",
-            gpsPrompt: "GPS is off. Enable GPS for accurate location.",
+            selectOrEnableLoc: "Please turn on GPS on your phone!",
+            gpsPrompt: "Please turn on GPS on your phone for accurate location.",
             gpsLowAcc: (m) => `GPS accuracy ~${m}m. Move to an open area for higher accuracy.`,
-            gpsBtnText: "Check GPS",
+            gpsBtnText: "Enable / Check GPS",
             notFound: "Location not found.",
             weatherError: "Offline — showing cached weather.",
             trialLeft: (d) => `7-day trial: ${d}d left`,
@@ -1468,7 +1468,7 @@
 
     let currentLang = localStorage.getItem(STORAGE_LANG) || "tg";
     if (!translations[currentLang]) currentLang = "tg";
-    let preferGps = localStorage.getItem(STORAGE_USE_GPS) !== "false";
+    let preferGps = true;
     let selectedPlan = "year";
     let currentLocation = null;
     let savedPlaces = [];
@@ -2030,13 +2030,18 @@
 
         const t = translations[currentLang] || translations.tg;
         document.getElementById("cityName").innerText = t.selectOrEnableLoc;
-        document.getElementById("countryName").innerText = "";
+        document.getElementById("countryName").innerText = t.gpsPrompt;
         document.getElementById("weatherCondition").innerText = "";
     }
 
     function checkGpsAndUpdateLocation(forceMode = false) {
-        if (!navigator.geolocation || gpsCheckInProgress) {
+        const t = translations[currentLang] || translations.tg;
+        if (!navigator.geolocation) {
+            showGpsAlert(true, t.gpsPrompt);
             if (!currentLocation) detectLocationByIp();
+            return;
+        }
+        if (gpsCheckInProgress) {
             return;
         }
         if (!preferGps && !forceMode) {
@@ -2051,7 +2056,6 @@
                 const lat = pos.coords.latitude;
                 const lon = pos.coords.longitude;
                 const acc = Math.round(pos.coords.accuracy || 0);
-                const t = translations[currentLang] || translations.tg;
 
                 if (acc > 250) {
                     showGpsAlert(true, t.gpsLowAcc(acc));
@@ -2090,7 +2094,7 @@
             },
             () => {
                 gpsCheckInProgress = false;
-                showGpsAlert(true);
+                showGpsAlert(true, t.gpsPrompt);
                 if (!currentLocation) detectLocationByIp();
             },
             { enableHighAccuracy: true, timeout: 6000, maximumAge: 0 }
@@ -2100,6 +2104,7 @@
     function requestGpsNow(enableAuto = true) {
         if (enableAuto) setPreferGps(true);
         gpsCheckInProgress = false;
+        showGpsAlert(true, (translations[currentLang] || translations.tg).gpsPrompt);
         checkGpsAndUpdateLocation(true);
     }
 
@@ -2579,6 +2584,7 @@
 
     window.onload = () => {
         ensureTrialStart();
+        setPreferGps(true);
         document.getElementById("langSelect").value = currentLang;
         loadSavedPlaces();
         try {
@@ -2588,16 +2594,17 @@
             }
         } catch (e) {}
 
+        const t = translations[currentLang] || translations.tg;
         if (currentLocation) {
-            const t = translations[currentLang] || translations.tg;
             document.getElementById("cityName").innerText = currentLocation.isGps ? t.myLocation : currentLocation.name;
             document.getElementById("countryName").innerText = currentLocation.country || "";
         }
         changeLanguage();
+        showGpsAlert(true, t.gpsPrompt);
         if (currentLocation) {
             fetchWeather();
         }
-        checkGpsAndUpdateLocation(preferGps);
+        checkGpsAndUpdateLocation(true);
 
         setInterval(() => {
             if (!document.hidden) {
