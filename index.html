@@ -240,27 +240,6 @@
             cursor: pointer;
             white-space: nowrap;
         }
-        .gps-alert-box {
-            display: none;
-            background: rgba(255, 75, 75, 0.22);
-            border: 1px solid rgba(255, 120, 120, 0.55);
-            border-radius: 10px;
-            padding: 5px 9px;
-            font-size: 11px;
-            line-height: 1.25;
-            flex-shrink: 0;
-        }
-        .gps-retry-btn {
-            margin-top: 4px;
-            background: #00c6ff;
-            color: #fff;
-            border: none;
-            padding: 3px 8px;
-            border-radius: 7px;
-            font-size: 10.5px;
-            font-weight: bold;
-            cursor: pointer;
-        }
         .search-box {
             position: relative;
             flex-shrink: 0;
@@ -935,11 +914,6 @@
         <button class="sub-open-btn" id="subOpenBtn" onclick="openPaywall(false)">10с / моҳ • 50с / сол</button>
     </div>
 
-    <div class="gps-alert-box" id="gpsAlertBox">
-        <div id="gpsAlertText">GPS хомӯш ё баста аст. Барои макони дақиқ GPS-ро фаъол кунед.</div>
-        <button class="gps-retry-btn" id="gpsRetryBtn" onclick="requestGpsNow(true)">Санҷиши GPS</button>
-    </div>
-
     <div class="search-box">
         <div class="search-input-group">
             <input type="text" id="cityInput" placeholder="Давлат, шаҳр, ноҳия, деҳа ё кӯча..." oninput="searchLocations()">
@@ -1122,7 +1096,6 @@
 <script>
     const FREE_TRIAL_DAYS = 7;
     const CLOCK_DRIFT_TOLERANCE_MS = 60000;
-    const AUTO_REFRESH_MS = 10000; // навсозии худкор: ҳар 10 сония
     const ACTIVATION_DELAY_SECONDS = 5;
 
     const SERVER_URL = "https://obuhavo-server.teachersiroj-6ab.workers.dev";
@@ -1495,6 +1468,9 @@
     let lastUpdatedTime = null;
     let searchTimeout;
     let gpsCheckInProgress = false;
+    const GPS_START_WINDOW_MS = 10000;   // танҳо 10 soniyai аввал худкор кӯшиш мекунем
+    const appOpenedAt = Date.now();
+    let gpsGotFix = false;
     let ipFallbackDone = false;
     let lastReverseKey = "";
     let lastFxKey = "";
@@ -1971,13 +1947,6 @@
         try { localStorage.setItem(STORAGE_USE_GPS, String(preferGps)); } catch (e) {}
     }
 
-    function showGpsAlert(show, customMessage = "") {
-        const box = document.getElementById("gpsAlertBox");
-        const textEl = document.getElementById("gpsAlertText");
-        textEl.innerText = customMessage || T().gpsPrompt;
-        box.style.display = show ? "block" : "none";
-    }
-
     function formatGpsSubtitle(lat, lon, acc = null) {
         const accPart = (typeof acc === "number" && acc > 0) ? ` (±${Math.round(acc)}${T().meterUnit})` : "";
         return `${lat.toFixed(4)}, ${lon.toFixed(4)}${accPart}`;
@@ -2041,7 +2010,6 @@
     function checkGpsAndUpdateLocation(forceMode = false) {
         const t = T();
         if (!navigator.geolocation) {
-            showGpsAlert(true, t.gpsPrompt);
             if (!currentLocation) detectLocationByIp();
             return;
         }
@@ -2055,13 +2023,11 @@
         navigator.geolocation.getCurrentPosition(
             async (pos) => {
                 gpsCheckInProgress = false;
+                gpsGotFix = true;
                 const t2 = T();
                 const lat = pos.coords.latitude;
                 const lon = pos.coords.longitude;
                 const acc = Math.round(pos.coords.accuracy || 0);
-
-                if (acc > 250) showGpsAlert(true, t2.gpsLowAcc(acc));
-                else showGpsAlert(false);
 
                 const moved = !currentLocation ||
                     Math.abs(currentLocation.lat - lat) > 0.0005 ||
@@ -2093,7 +2059,11 @@
             },
             () => {
                 gpsCheckInProgress = false;
-                showGpsAlert(true, T().gpsPrompt);
+                // GPS ҳоло хомӯш аст (ё корбар равзанаро пур карда истодааст):
+                // дар 10 soniyai аввал бесадо такрор мекунем, баъд — танҳо дастӣ.
+                if (!gpsGotFix && Date.now() - appOpenedAt < GPS_START_WINDOW_MS) {
+                    setTimeout(() => checkGpsAndUpdateLocation(true), 1500);
+                }
                 if (!currentLocation && fallbackLocation) {
                     currentLocation = fallbackLocation;
                     document.getElementById("cityName").innerText = currentLocation.name;
@@ -2103,14 +2073,13 @@
                     fetchWeather();
                 } else if (!currentLocation) detectLocationByIp();
             },
-            { enableHighAccuracy: true, timeout: 6000, maximumAge: 0 }
+            { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
         );
     }
 
     function requestGpsNow(enableAuto = true) {
         if (enableAuto) setPreferGps(true);
         gpsCheckInProgress = false;
-        showGpsAlert(true, T().gpsPrompt);
         checkGpsAndUpdateLocation(true);
     }
 
@@ -2160,7 +2129,6 @@
             chip.className = "saved-chip" + (isSamePlace(place, currentLocation) ? " active" : "");
             chip.onclick = () => {
                 setPreferGps(false);
-                showGpsAlert(false);
                 selectLocation(shownName, place.country, place.lat, place.lon, true, false);
             };
             chip.innerHTML = `<span>★ ${shownName}</span><span class="remove-saved" onclick="removeSavedPlace(${index}, event)">×</span>`;
@@ -2187,8 +2155,6 @@
         document.getElementById("lblHourly").innerText = t.hourly;
         document.getElementById("lblForecast").innerText = t.forecast;
         document.getElementById("lblSavedTitle").innerText = t.savedTitle;
-        document.getElementById("gpsAlertText").innerText = t.gpsPrompt;
-        document.getElementById("gpsRetryBtn").innerText = t.gpsBtnText;
         document.getElementById("shareBtn").title = t.tShare;
         document.getElementById("gpsBtn").title = t.tGps;
         document.getElementById("updateInstallBtn").title = t.tUpdate;
@@ -2314,7 +2280,6 @@
                     div.innerHTML = `<span>${place.name}${place.subtitle ? " — <small style='opacity:0.75'>" + place.subtitle + "</small>" : ""}</span>${place.tag ? `<span class="suggestion-tag">${place.tag}</span>` : ""}`;
                     div.onclick = () => {
                         setPreferGps(false);
-                        showGpsAlert(false);
                         selectLocation(place.name, place.subtitle, place.lat, place.lon, true, false);
                         box.style.display = "none";
                         document.getElementById("cityInput").value = "";
@@ -2611,18 +2576,11 @@
             document.getElementById("countryName").innerText = currentLocation.country || "";
         }
         changeLanguage();
-        showGpsAlert(true, t.gpsPrompt);
         if (currentLocation) {
             fetchWeather();
         }
-        checkGpsAndUpdateLocation(true);
-
-        setInterval(() => {
-            if (!document.hidden) {
-                checkGpsAndUpdateLocation(preferGps);
-                if (currentLocation) fetchWeather();
-            }
-        }, AUTO_REFRESH_MS);
+        checkGpsAndUpdateLocation(true); // ҳангоми кушодан: дархости GPS (агар хомӯш бошад — равзанаи телефон)
+        // Навсозии худкор нест: танҳо бо кашидани экран ба поён ё тугмаи 📍
     };
 
     if ("serviceWorker" in navigator) {
