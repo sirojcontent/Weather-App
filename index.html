@@ -1183,6 +1183,11 @@
     const STORAGE_SAVED_PLACES = "weather_app_saved_places_gh_v3";
     const STORAGE_LANG = "weather_app_lang_gh_v3";
     const STORAGE_USE_GPS = "weather_app_use_gps_gh_v3";
+    const STORAGE_TRIAL_START = "weather_app_trial_start_gh_v3";
+    const STORAGE_SUB_EXPIRY = "weather_app_sub_expiry_gh_v3";
+    const STORAGE_USED_CODES = "weather_app_used_codes_gh_v3";
+    const STORAGE_MAX_SEEN_TIME = "weather_app_max_seen_time_gh_v3";
+    const STORAGE_CLOCK_TAMPERED = "weather_app_clock_tampered_gh_v3";
     const STORAGE_CACHED_WEATHER = "weather_app_cached_data_gh_v3";
 
     const DEFAULT_CODES_TG = {
@@ -1307,33 +1312,7 @@
             trialExpired: "7 дней бесплатно закончились",
             clockTampered: "Время отмотано назад",
             subBtnText: "10с / мес • 50с / год",
-            pwTitle: "Выбор подписки",
-            lblPlanMonth: "1 Месяц",
-            pricePlanMonth: "10 сомони",
-            subPlanMonth: "30 дней • Иностранцам: $2",
             badgePlanYear: "ПОПУЛЯРНЫЙ • -58%",
-            lblPlanYear: "1 Год",
-            pricePlanYear: "50 сомони",
-            subPlanYear: "365 дней • Иностранцам: $7",
-            foreignNote: "🌍 Для иностранцев: 1 мес = $2, 1 год = $7. Переведите на карту Visa и отправьте чек.",
-            pwStep1: "1. Переведите сумму:",
-            pwBanks: `Банки: ${PAYMENT_INFO.banks}`,
-            pwHolder: `Получатель: ${PAYMENT_INFO.holder}`,
-            pwVisaTjsLabel: "Visa (сомони / TJS):",
-            pwVisaUsdLabel: "Visa ($ доллар / USD):",
-            pwCopy: "Копия",
-            pwCopied: "Скопировано!",
-            pwStep2: "2. Отправьте чек:",
-            pwWa: "Отправить в WhatsApp",
-            pwTg: "Отправить в Telegram",
-            pwCodeLabel: "Введите код активации:",
-            pwActivate: "Активировать",
-            pwEnterCode: "Введите код.",
-            pwInvalidCode: "Неверный код.",
-            pwUsedCode: "Этот код уже использован.",
-            pwActivatingTitle: "Активация подписки...",
-            pwActivatingSub: "Пожалуйста, подождите 5 секунд...",
-            pwActivatedOk: (days) => `Подписка активирована на ${days} дн.!`,
             tipRain: "Возможен дождь — возьмите зонт.",
             tipSnow: "Ожидается снег — одевайтесь теплее.",
             tipCold: "Прохладно — одевайтесь теплее.",
@@ -1392,33 +1371,7 @@
             trialExpired: "7-day trial ended",
             clockTampered: "Clock rolled back",
             subBtnText: "10 TJS / mo • 50 TJS / yr",
-            pwTitle: "Choose Subscription",
-            lblPlanMonth: "1 Month",
-            pricePlanMonth: "10 TJS",
-            subPlanMonth: "30 days • International: $2",
             badgePlanYear: "MOST POPULAR • -58%",
-            lblPlanYear: "1 Year",
-            pricePlanYear: "50 TJS",
-            subPlanYear: "365 days • International: $7",
-            foreignNote: "🌍 International: 1 mo = $2, 1 yr = $7. Transfer to Visa card and send receipt.",
-            pwStep1: "1. Transfer amount:",
-            pwBanks: `Banks: ${PAYMENT_INFO.banks}`,
-            pwHolder: `Recipient: ${PAYMENT_INFO.holder}`,
-            pwVisaTjsLabel: "Visa (TJS):",
-            pwVisaUsdLabel: "Visa (USD $):",
-            pwCopy: "Copy",
-            pwCopied: "Copied!",
-            pwStep2: "2. Send receipt:",
-            pwWa: "Send via WhatsApp",
-            pwTg: "Send via Telegram",
-            pwCodeLabel: "Enter activation code:",
-            pwActivate: "Activate",
-            pwEnterCode: "Please enter the code.",
-            pwInvalidCode: "Invalid code.",
-            pwUsedCode: "This code has already been used.",
-            pwActivatingTitle: "Activating subscription...",
-            pwActivatingSub: "Please wait 5 seconds...",
-            pwActivatedOk: (days) => `Subscription activated for ${days} days!`,
             tipRain: "Rain expected today — bring an umbrella.",
             tipSnow: "Snow expected — dress warmly and drive safely.",
             tipCold: "Chilly weather — wear warm layers.",
@@ -1568,7 +1521,7 @@
                 await Promise.all(keys.map(k => caches.delete(k)));
             }
         } catch (e) {}
-        window.location.reload();
+        window.location.reload(true);
     }
 
     function openCreatorModal() {
@@ -1642,15 +1595,56 @@
         document.getElementById("planYearCard").classList.toggle("selected", plan === "year");
     }
 
+    function getUsedCodes() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_USED_CODES) || "[]"); } catch (e) { return []; }
+    }
+
+    function markCodeAsUsed(code) {
+        try {
+            const list = getUsedCodes();
+            if (!list.includes(code)) {
+                list.push(code);
+                localStorage.setItem(STORAGE_USED_CODES, JSON.stringify(list));
+            }
+        } catch (e) {}
+    }
+
+    function isClockTampered() {
+        return localStorage.getItem(STORAGE_CLOCK_TAMPERED) === "1";
+    }
+
+    function syncClockGuard() {
+        const now = Date.now();
+        const maxSeen = Number(localStorage.getItem(STORAGE_MAX_SEEN_TIME) || 0);
+        if (maxSeen > 0 && now < maxSeen - CLOCK_DRIFT_TOLERANCE_MS) {
+            try { localStorage.setItem(STORAGE_CLOCK_TAMPERED, "1"); } catch (e) {}
+            return;
+        }
+        if (now > maxSeen) {
+            try { localStorage.setItem(STORAGE_MAX_SEEN_TIME, String(now)); } catch (e) {}
+        }
+    }
+
+    function ensureTrialStart() {
+        syncClockGuard();
+        let start = Number(localStorage.getItem(STORAGE_TRIAL_START) || 0);
+        if (!start) {
+            start = Date.now();
+            try { localStorage.setItem(STORAGE_TRIAL_START, String(start)); } catch (e) {}
+        }
+        return start;
+    }
+
     const SRV_KEY = "weather_app_srv_state_v1";
     const SRV_GRACE_MS = 14 * 24 * 60 * 60 * 1000;
     let serverSub = null;
     try { serverSub = JSON.parse(localStorage.getItem(SRV_KEY) || "null"); } catch (e) { serverSub = null; }
+    let lastSrvCheck = 0;
 
     function getDeviceId() {
         let id = localStorage.getItem("weather_app_device_id");
         if (!id) {
-            id = (crypto && crypto.randomUUID) ? crypto.randomUUID() : ("dev_" + Date.now() + "_" + Math.random().toString(36).slice(2));
+            id = crypto.randomUUID();
             try { localStorage.setItem("weather_app_device_id", id); } catch (e) {}
         }
         return id;
@@ -1696,6 +1690,7 @@
             const s = await resp.json();
             if (!s || !s.state) return;
             saveServerState(s);
+            lastSrvCheck = Date.now();
             updateSubscriptionUI();
             if (!before.allowed && getSubscriptionState().allowed) {
                 closePaywall();
@@ -1856,6 +1851,7 @@
 
         const days = Number(result.days);
         saveServerState(result.sub);
+        lastSrvCheck = Date.now();
 
         msgEl.innerText = "";
         document.getElementById("pwFormContent").style.display = "none";
@@ -2340,7 +2336,7 @@
             ? `${Math.round(cur.apparent_temperature)}° • ${windRounded}${t.windUnit}`
             : `${Math.round(cur.apparent_temperature)}°C`;
 
-        const humVal = Number.isFinite(Number(cur.relative_humidity_2m)) ? `${Math.round(cur.relative_humidity_2m)}%` : "--%";
+        const humVal = Number.isFinite(Number(cur.relative_humidity_2m)) ? `${Math.round(Number(cur.relative_humidity_2m))}%` : "--%";
         document.getElementById("humidity").innerText = humVal;
 
         const hpa = cur.surface_pressure || cur.pressure_msl || 1013;
@@ -2377,209 +2373,283 @@
         tipEl.innerText = `💡 ${tipText}`;
         tipEl.style.display = "block";
 
-        const roadEl = document.getElementById("roadTip");
-        const windKmh = windRounded || 0;
-        if (Math.abs(tempRounded) <= 2 && ((activeCode >= 51 && activeCode <= 85) || activeCode >= 95)) {
-            roadEl.innerText = t.roadIce;
-            roadEl.style.display = "block";
-        } else if (windKmh >= 35) {
-            roadEl.innerText = t.roadWind;
-            roadEl.style.display = "block";
+        const roadTipEl = document.getElementById("roadTip");
+        const isPrecipNow = (activeCode >= 51 && activeCode <= 85);
+        if (tempRounded <= 1 && isPrecipNow) {
+            roadTipEl.innerText = t.roadIce;
+            roadTipEl.style.display = "block";
+        } else if (windRounded !== null && windRounded >= 30) {
+            roadTipEl.innerText = t.roadWind;
+            roadTipEl.style.display = "block";
         } else {
-            roadEl.style.display = "none";
+            roadTipEl.style.display = "none";
         }
 
-        const hourlyContainer = document.getElementById("hourlyList");
-        hourlyContainer.innerHTML = "";
-        if (data.hourly && Array.isArray(data.hourly.time)) {
-            for (let i = startIdx; i < Math.min(startIdx + 24, data.hourly.time.length); i++) {
-                const timeStr = i === startIdx ? t.now : data.hourly.time[i].slice(11, 16);
-                const hTemp = Math.round(data.hourly.temperature_2m[i]);
-                const hCode = data.hourly.weather_code[i];
-                const hProb = data.hourly.precipitation_probability ? data.hourly.precipitation_probability[i] : 0;
-
-                const item = document.createElement("div");
-                item.className = "hourly-item";
-                item.innerHTML = `
-                    <div class="hourly-time">${timeStr}</div>
-                    ${getWeatherSvg(hCode, activeIsDay, "hourly-icon-svg")}
-                    <div class="hourly-temp">${hTemp}°</div>
-                    <div class="hourly-precip">${hProb > 0 ? "💧" + hProb + "%" : ""}</div>
+        if (data.hourly && data.hourly.time) {
+            const hourlyList = document.getElementById("hourlyList");
+            hourlyList.innerHTML = "";
+            const endIdx = Math.min(startIdx + 24, data.hourly.time.length);
+            for (let i = startIdx; i < endIdx; i++) {
+                const isNow = i === startIdx;
+                const label = isNow ? t.now : data.hourly.time[i].slice(11, 16);
+                const prob = data.hourly.precipitation_probability ? (data.hourly.precipitation_probability[i] ?? 0) : 0;
+                const card = document.createElement("div");
+                card.className = "hourly-item";
+                card.innerHTML = `
+                    <span class="hourly-time">${label}</span>
+                    ${getWeatherSvg(data.hourly.weather_code[i], data.hourly.is_day ? data.hourly.is_day[i] : 1, "hourly-icon-svg")}
+                    <span class="hourly-temp">${Math.round(data.hourly.temperature_2m[i])}°</span>
+                    <span class="hourly-precip">${prob >= 20 ? prob + "%" : ""}</span>
                 `;
-                hourlyContainer.appendChild(item);
+                hourlyList.appendChild(card);
             }
         }
 
-        const forecastContainer = document.getElementById("forecastList");
-        forecastContainer.innerHTML = "";
-        if (data.daily && Array.isArray(data.daily.time)) {
-            const mins = data.daily.temperature_2m_min.slice(0, 7);
-            const maxs = data.daily.temperature_2m_max.slice(0, 7);
-            const absMin = Math.min(...mins);
-            const absMax = Math.max(...maxs);
-            const span = Math.max(1, absMax - absMin);
+        if (data.daily) {
+            const list = document.getElementById("forecastList");
+            list.innerHTML = "";
+            const totalDays = Math.min(7, data.daily.time.length);
 
-            for (let d = 0; d < Math.min(7, data.daily.time.length); d++) {
-                const dateObj = new Date(data.daily.time[d] + "T12:00:00");
-                const dayLabel = d === 0 ? t.today : (t.days[dateObj.getDay()] || data.daily.time[d].slice(5));
-                const dCode = data.daily.weather_code[d];
-                const dMin = Math.round(data.daily.temperature_2m_min[d]);
-                const dMax = Math.round(data.daily.temperature_2m_max[d]);
-                const dProb = data.daily.precipitation_probability_max ? data.daily.precipitation_probability_max[d] : 0;
+            let weekMin = Infinity;
+            let weekMax = -Infinity;
+            for (let i = 0; i < totalDays; i++) {
+                const lo = Number(data.daily.temperature_2m_min[i]);
+                const hi = Number(data.daily.temperature_2m_max[i]);
+                if (Number.isFinite(lo) && lo < weekMin) weekMin = lo;
+                if (Number.isFinite(hi) && hi > weekMax) weekMax = hi;
+            }
+            const span = Math.max(1, weekMax - weekMin);
 
-                const leftPct = ((data.daily.temperature_2m_min[d] - absMin) / span) * 100;
-                const widthPct = Math.max(12, ((data.daily.temperature_2m_max[d] - data.daily.temperature_2m_min[d]) / span) * 100);
+            for (let i = 0; i < totalDays; i++) {
+                const dObj = new Date(data.daily.time[i] + "T00:00:00");
+                const dayLabel = i === 0 ? t.today : t.days[dObj.getDay()];
+                const probD = data.daily.precipitation_probability_max ? (data.daily.precipitation_probability_max[i] ?? 0) : 0;
+                const maxT = Math.round(data.daily.temperature_2m_max[i]);
+                const minT = Math.round(data.daily.temperature_2m_min[i]);
+
+                const leftPct = Math.max(0, Math.min(92, ((minT - weekMin) / span) * 100));
+                const widthPct = Math.max(10, Math.min(100 - leftPct, ((maxT - minT) / span) * 100));
 
                 const row = document.createElement("div");
                 row.className = "forecast-row";
                 row.innerHTML = `
-                    <div class="forecast-day">${dayLabel}</div>
+                    <span class="forecast-day">${dayLabel}</span>
                     <div class="forecast-center-group">
-                        ${getWeatherSvg(dCode, 1, "forecast-icon-svg")}
-                        <span class="precip-inline">${dProb > 0 ? `<span class="precip-prob">💧${dProb}%</span>` : ""}</span>
+                        ${getWeatherSvg(data.daily.weather_code[i], 1, "forecast-icon-svg")}
+                        <span class="precip-inline">${probD > 0 ? `<span class="precip-prob">${probD}%</span>` : ""}</span>
                     </div>
                     <div class="range-bar-wrap">
-                        <span class="range-edge-temp min-side">${dMin}°</span>
+                        <span class="range-edge-temp min-side">${minT}°</span>
                         <div class="range-track">
-                            <div class="range-fill" style="left:${leftPct.toFixed(1)}%;width:${Math.min(100 - leftPct, widthPct).toFixed(1)}%;"></div>
+                            <div class="range-fill" style="left:${leftPct}%;width:${widthPct}%;"></div>
                         </div>
-                        <span class="range-edge-temp max-side">${dMax}°</span>
+                        <span class="range-edge-temp max-side">${maxT}°</span>
                     </div>
                 `;
-                forecastContainer.appendChild(row);
+                list.appendChild(row);
             }
 
             if (data.daily.sunrise && data.daily.sunset && data.daily.sunrise[0] && data.daily.sunset[0]) {
-                document.getElementById("sunTimesText").innerText = `🌅 ${data.daily.sunrise[0].slice(11, 16)} • 🌇 ${data.daily.sunset[0].slice(11, 16)}`;
+                const sr = data.daily.sunrise[0].slice(11, 16);
+                const ss = data.daily.sunset[0].slice(11, 16);
+                document.getElementById("sunTimesText").innerText = `🌅 ${sr} • 🌇 ${ss}`;
             }
         }
 
-        const nowTime = lastUpdatedTime || new Date();
-        const hh = String(nowTime.getHours()).padStart(2, "0");
-        const mm = String(nowTime.getMinutes()).padStart(2, "0");
-        const ss = String(nowTime.getSeconds()).padStart(2, "0");
-        document.getElementById("lastUpdated").innerText = `${isOffline ? t.offlineTag + ": " : t.updated + ": "}${hh}:${mm}:${ss}`;
-    }
+        document.getElementById("brandGroupText").innerText = t.brandGroup;
 
-    async function fetchWeather() {
-        if (!currentLocation) return;
-        const t = translations[currentLang] || translations.tg;
-        const errEl = document.getElementById("errorMsg");
-
-        try {
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(currentLocation.lat)}&longitude=${encodeURIComponent(currentLocation.lon)}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,surface_pressure,wind_speed_10m,cloud_cover&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max&timezone=auto`;
-            const resp = await fetch(url);
-            if (!resp.ok) throw new Error("Network error");
-            const data = await resp.json();
-            lastWeatherData = data;
-            lastUpdatedTime = new Date();
-            errEl.innerText = "";
-            try {
-                localStorage.setItem(STORAGE_CACHED_WEATHER, JSON.stringify({ loc: currentLocation, data, ts: Date.now() }));
-            } catch (e) {}
-            renderWeather(data, false);
-        } catch (e) {
-            try {
-                const cached = JSON.parse(localStorage.getItem(STORAGE_CACHED_WEATHER) || "null");
-                if (cached && cached.data) {
-                    lastWeatherData = cached.data;
-                    lastUpdatedTime = cached.ts ? new Date(cached.ts) : new Date();
-                    renderWeather(cached.data, true);
-                    return;
-                }
-            } catch (err) {}
-            errEl.innerText = t.weatherError;
+        if (lastUpdatedTime) {
+            document.getElementById("lastUpdated").innerText = `${isOffline ? t.offlineTag + ": " : t.updated + ": "}${lastUpdatedTime}`;
         }
     }
 
-    // Pull-to-refresh (Барои навсозӣ ба поён кашидан)
-    (function setupPullToRefresh() {
+    async function fetchWeather() {
+        updateSubscriptionUI();
+        if (!getSubscriptionState().allowed) {
+            openPaywall(true);
+            return;
+        }
+        if (!currentLocation) return;
+
+        const errorEl = document.getElementById("errorMsg");
+        try {
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentLocation.lat}&longitude=${currentLocation.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,surface_pressure,wind_speed_10m,cloud_cover&hourly=temperature_2m,weather_code,is_day,precipitation_probability&forecast_days=7&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise,sunset&timezone=auto`;
+            const response = await fetch(url);
+            if (!response.ok) throw new Error("Network error");
+            const data = await response.json();
+
+            if (data && data.current) {
+                lastWeatherData = data;
+                lastUpdatedTime = data.current.time ? data.current.time.slice(11, 16) : new Date().toLocaleTimeString();
+                try {
+                    localStorage.setItem(STORAGE_CACHED_WEATHER, JSON.stringify({
+                        lat: currentLocation.lat, lon: currentLocation.lon, time: lastUpdatedTime, data
+                    }));
+                } catch (e) {}
+                renderWeather(data, false);
+                errorEl.innerText = "";
+            }
+        } catch (err) {
+            try {
+                const cached = JSON.parse(localStorage.getItem(STORAGE_CACHED_WEATHER) || "null");
+                if (cached && cached.data && Math.abs(cached.lat - currentLocation.lat) < 0.01 && Math.abs(cached.lon - currentLocation.lon) < 0.01) {
+                    lastWeatherData = cached.data;
+                    lastUpdatedTime = cached.time || "--:--";
+                    renderWeather(cached.data, true);
+                    errorEl.innerText = (translations[currentLang] || translations.tg).weatherError;
+                }
+            } catch (e) {}
+        }
+    }
+
+    (function initPullToRefresh() {
         const container = document.getElementById("appContainer");
         const indicator = document.getElementById("ptrIndicator");
-        const iconEl = document.getElementById("ptrIcon");
-        const textEl = document.getElementById("ptrText");
-        let startY = 0;
-        let pulling = false;
+        const ptrIcon = document.getElementById("ptrIcon");
+        const ptrText = document.getElementById("ptrText");
+        let startY = 0, pullDistance = 0, isPulling = false, isRefreshing = false;
 
         container.addEventListener("touchstart", (e) => {
+            if (isRefreshing || document.getElementById("paywallBackdrop").classList.contains("open")) return;
+            if (e.target && e.target.closest(".hourly-scroll")) return;
             if (container.scrollTop <= 0 && e.touches.length === 1) {
                 startY = e.touches[0].clientY;
-                pulling = true;
+                pullDistance = 0;
+                isPulling = true;
             }
         }, { passive: true });
 
         container.addEventListener("touchmove", (e) => {
-            if (!pulling) return;
-            const dy = e.touches[0].clientY - startY;
-            if (dy > 15 && container.scrollTop <= 0) {
-                const t = translations[currentLang] || translations.tg;
+            if (!isPulling || isRefreshing) return;
+            const diff = e.touches[0].clientY - startY;
+            if (diff > 0 && container.scrollTop <= 0) {
+                pullDistance = Math.min(diff * 0.55, 100);
+                container.style.transform = `translateY(${pullDistance}px)`;
+                indicator.style.top = `${Math.min(pullDistance - 34, 14)}px`;
                 indicator.classList.add("visible");
-                indicator.style.top = `${Math.min(16, dy * 0.35 - 30)}px`;
-                if (dy > 75) {
-                    iconEl.innerText = "↻";
-                    textEl.innerText = t.ptrRelease;
-                } else {
-                    iconEl.innerText = "↓";
-                    textEl.innerText = t.ptrPull;
-                }
+                const t = translations[currentLang] || translations.tg;
+                ptrIcon.innerText = pullDistance >= 68 ? "↑" : "↓";
+                ptrText.innerText = pullDistance >= 68 ? t.ptrRelease : t.ptrPull;
             }
         }, { passive: true });
 
-        container.addEventListener("touchend", async (e) => {
-            if (!pulling) return;
-            pulling = false;
-            const endY = e.changedTouches[0].clientY;
-            if (endY - startY > 75 && container.scrollTop <= 0) {
+        async function finishTouch() {
+            if (!isPulling || isRefreshing) return;
+            isPulling = false;
+            if (pullDistance >= 68) {
+                isRefreshing = true;
                 const t = translations[currentLang] || translations.tg;
-                iconEl.innerText = "⏳";
-                textEl.innerText = t.ptrRefreshing;
-                indicator.style.top = "12px";
+                ptrIcon.innerText = "↻";
+                ptrText.innerText = t.ptrRefreshing;
                 await liveCycle();
+                isRefreshing = false;
             }
-            setTimeout(() => {
-                indicator.classList.remove("visible");
-                indicator.style.top = "-46px";
-            }, 350);
-        });
+            container.style.transform = "";
+            indicator.style.top = "-46px";
+            indicator.classList.remove("visible");
+            pullDistance = 0;
+        }
+
+        container.addEventListener("touchend", finishTouch);
+        container.addEventListener("touchcancel", finishTouch);
     })();
 
-    function initApp() {
-        loadSavedPlaces();
-        document.getElementById("langSelect").value = currentLang;
-
-        const savedGpsPref = localStorage.getItem(STORAGE_USE_GPS);
-        if (savedGpsPref !== null) {
-            preferGps = savedGpsPref === "true";
-        }
-
-        try {
-            const savedLoc = JSON.parse(localStorage.getItem(STORAGE_LAST_LOC) || "null");
-            if (savedLoc && typeof savedLoc.lat === "number" && typeof savedLoc.lon === "number") {
-                currentLocation = savedLoc;
-                document.getElementById("cityName").innerText = currentLocation.name;
-                document.getElementById("countryName").innerText = currentLocation.country || "";
-                updateFavButton();
-                fetchWeather();
-            }
-        } catch (e) {}
-
-        changeLanguage();
-        refreshServerState();
-        checkGpsAndUpdateLocation(preferGps);
-        setInterval(liveCycle, AUTO_REFRESH_MS);
-
-        if ("serviceWorker" in navigator) {
-            navigator.serviceWorker.register("./sw.js").catch(() => {});
-        }
-    }
-
     document.addEventListener("click", (e) => {
-        if (!e.target.closest(".search-box")) {
+        const searchBox = document.querySelector(".search-box");
+        if (searchBox && !searchBox.contains(e.target)) {
             document.getElementById("suggestionsBox").style.display = "none";
         }
     });
 
-    initApp();
+    window.onload = () => {
+        ensureTrialStart();
+        setPreferGps(true);
+        document.getElementById("langSelect").value = currentLang;
+        loadSavedPlaces();
+        try {
+            const savedLast = JSON.parse(localStorage.getItem(STORAGE_LAST_LOC) || "null");
+            if (savedLast && typeof savedLast.lat === "number" && typeof savedLast.lon === "number") {
+                currentLocation = savedLast;
+            }
+        } catch (e) {}
+
+        const t = translations[currentLang] || translations.tg;
+        if (currentLocation) {
+            document.getElementById("cityName").innerText = currentLocation.isGps ? t.myLocation : currentLocation.name;
+            document.getElementById("countryName").innerText = currentLocation.country || "";
+        }
+        changeLanguage();
+        showGpsAlert(true, t.gpsPrompt);
+        if (currentLocation) {
+            fetchWeather();
+        }
+        checkGpsAndUpdateLocation(true);
+
+        setInterval(() => {
+            if (!document.hidden) {
+                checkGpsAndUpdateLocation(preferGps);
+                if (currentLocation) fetchWeather();
+            }
+        }, AUTO_REFRESH_MS);
+    };
+
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+    }
+</script>
+<script>
+// Пайвасти "Ҷойҳои сабтшуда" ба сервер
+(function () {
+    const SERVER = "https://obuhavo-server.teachersiroj-6ab.workers.dev";
+    const KEY = "weather_app_device_id";
+
+    let id = localStorage.getItem(KEY);
+    if (!id) {
+        id = crypto.randomUUID();
+        localStorage.setItem(KEY, id);
+    }
+    const url = SERVER + "/cities?id=" + id;
+
+    function upload() {
+        const list = savedPlaces.slice();
+        while (JSON.stringify(list).length > 5000) list.pop();
+        fetch(url, { method: "PUT", body: JSON.stringify(list) }).catch(() => {});
+    }
+
+    const saveLocal = persistSavedPlaces;
+    persistSavedPlaces = function () {
+        saveLocal();
+        upload();
+    };
+
+    window.addEventListener("load", async () => {
+        try {
+            const r = await fetch(url);
+            if (!r.ok) return;
+            const remote = await r.json();
+            if (!Array.isArray(remote)) return;
+            if (!savedPlaces.length && remote.length) {
+                savedPlaces = remote;
+                saveLocal();
+                renderSavedPlaces();
+                updateFavButton();
+            } else if (savedPlaces.length && !remote.length) {
+                upload();
+            }
+        } catch (e) {}
+    });
+})();
+</script>
+<script>
+window.addEventListener("load", () => {
+    refreshServerState();
+    setInterval(refreshServerState, 10 * 60 * 1000);
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && Date.now() - lastSrvCheck > 60000) refreshServerState();
+    });
+});
 </script>
 </body>
 </html>
