@@ -1997,7 +1997,8 @@
         if (ipFallbackDone || currentLocation) return;
         ipFallbackDone = true;
         try {
-            const resp = await fetch("https://ipapi.co/json/");
+            const _ic = new AbortController(); setTimeout(() => _ic.abort(), 8000);
+            const resp = await fetch("https://ipapi.co/json/", { signal: _ic.signal });
             if (resp.ok) {
                 const info = await resp.json();
                 if (info && typeof info.latitude === "number" && typeof info.longitude === "number") {
@@ -2045,6 +2046,7 @@
                 gpsCheckInProgress = false;
                 gpsGotFix = true;
                 gpsLastFailed = false;
+                stopGpsWatch();
                 hideGpsAsk();
                 const t2 = T();
                 const lat = pos.coords.latitude;
@@ -2105,6 +2107,30 @@
         en: ["Your location", "Turn on GPS for accurate weather.", "Enable", "Later"],
         zh: ["您的位置", "开启GPS以获取准确天气。", "开启", "稍后"]
     };
+    const GPS_HELP_TXT = {
+        tg: "Агар равзанаи система наомад: экранро аз боло ба поён кашед ва «Макон / GPS»-ро фаъол кунед. Барнома худаш макони шуморо меёбад.",
+        fa: "اگر پنجره سیستم نیامد: از بالای صفحه پایین بکشید و «موقعیت / GPS» را روشن کنید. برنامه خودش مکان را پیدا می‌کند.",
+        ru: "Если системное окно не появилось: потяните шторку сверху вниз и включите «Геолокацию / GPS». Приложение само найдёт местоположение.",
+        en: "If the system window did not appear: swipe down from the top and turn on Location / GPS. The app will find your location automatically.",
+        zh: "如果系统窗口没有出现：从屏幕顶部下滑并开启定位/GPS，应用会自动找到您的位置。"
+    };
+    let gpsWatchId = null, gpsWatchStopTimer = null;
+    function stopGpsWatch() {
+        if (gpsWatchId !== null && navigator.geolocation) { try { navigator.geolocation.clearWatch(gpsWatchId); } catch (e) {} }
+        gpsWatchId = null;
+        if (gpsWatchStopTimer) { clearTimeout(gpsWatchStopTimer); gpsWatchStopTimer = null; }
+    }
+    function startGpsWatch() {
+        if (!navigator.geolocation || gpsWatchId !== null || (gpsGotFix && !gpsLastFailed)) return;
+        try {
+            gpsWatchId = navigator.geolocation.watchPosition(
+                () => { stopGpsWatch(); gpsCheckInProgress = false; checkGpsAndUpdateLocation(true); },
+                () => {},
+                { enableHighAccuracy: true, maximumAge: 0, timeout: 60000 }
+            );
+            gpsWatchStopTimer = setTimeout(stopGpsWatch, 10 * 60 * 1000);
+        } catch (e) {}
+    }
     function showGpsAsk() {
         if (gpsGotFix && !gpsLastFailed) return;
         const x = GPS_ASK_TXT[currentLang] || GPS_ASK_TXT.tg;
@@ -2115,12 +2141,24 @@
         document.getElementById("gpsAskBox").classList.add("open");
     }
     function hideGpsAsk() { document.getElementById("gpsAskBox").classList.remove("open"); }
-    function gpsAskYes() { hideGpsAsk(); requestGpsNow(true); }
+    function gpsAskYes() {
+        // Дархост дар дохили худи зеркунӣ (барои равзанаи система), модал кушода мемонад
+        requestGpsNow(true);
+        startGpsWatch();
+        setTimeout(() => {
+            if (gpsGotFix && !gpsLastFailed) return;
+            document.getElementById("gpsAskText").innerText = GPS_HELP_TXT[currentLang] || GPS_HELP_TXT.tg;
+        }, 2500);
+    }
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && !gpsGotFix) { gpsCheckInProgress = false; checkGpsAndUpdateLocation(true); startGpsWatch(); }
+    });
 
     function requestGpsNow(enableAuto = true) {
         if (enableAuto) setPreferGps(true);
         gpsCheckInProgress = false;
         checkGpsAndUpdateLocation(true);
+        startGpsWatch();
     }
 
     async function liveCycle() {
@@ -2508,9 +2546,19 @@
         if (!currentLocation) return;
 
         const errorEl = document.getElementById("errorMsg");
+        if (!lastWeatherData) {
+            try {
+                const c = JSON.parse(localStorage.getItem(STORAGE_CACHED_WEATHER) || "null");
+                if (c && c.data && Math.abs(c.lat - currentLocation.lat) < 0.01 && Math.abs(c.lon - currentLocation.lon) < 0.01) {
+                    lastWeatherData = c.data; lastUpdatedTime = c.time || "--:--";
+                    renderWeather(c.data, true);
+                }
+            } catch (e) {}
+        }
         try {
             const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentLocation.lat}&longitude=${currentLocation.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,surface_pressure,wind_speed_10m,cloud_cover&hourly=temperature_2m,weather_code,is_day,precipitation_probability&forecast_days=7&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise,sunset&timezone=auto`;
-            const response = await fetch(url);
+            const _c = new AbortController(); const _t = setTimeout(() => _c.abort(), 25000);
+            const response = await fetch(url, { signal: _c.signal }); clearTimeout(_t);
             if (!response.ok) throw new Error("Network error");
             const data = await response.json();
 
@@ -2622,10 +2670,7 @@
             fetchWeather();
         }
         requestGpsNow(true); // ҳангоми кушодан: дархости GPS (агар хомӯш бошад — равзанаи телефон)
-        // Аз сонияи 2 то 15: ҳар 3 сония дубора рухсат мепурсем, то корбар «Включить» зер кунад
-        [2000, 5000, 8000, 11000, 14000].forEach(ms => {
-            setTimeout(() => { if (!gpsGotFix) requestGpsNow(true); }, ms);
-        });
+        startGpsWatch(); // интизори GPS: ҳамин ки фаъол шуд, макон худкор ёфта мешавад
         setTimeout(showGpsAsk, 2000); // сонияи 2: агар GPS ёфт нашуд — равзанаи иҷозат
         // Агар то сонияи 6 макон ёфт нашуд — обуҳаворо аз рӯи IP нишон медиҳем (GPS баъдтар дақиқ мекунад)
         setTimeout(() => { if (!currentLocation) detectLocationByIp(); }, 6000);
