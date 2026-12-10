@@ -655,6 +655,28 @@
         .paywall-backdrop.open {
             display: flex;
         }
+
+        .gps-ask-backdrop {
+            display: none; position: fixed; inset: 0; z-index: 1200;
+            background: rgba(0,0,0,0.6); align-items: center; justify-content: center; padding: 20px;
+        }
+        .gps-ask-backdrop.open { display: flex; }
+        .gps-ask-box {
+            width: 100%; max-width: 360px; background: #181a1f; color: #f3f4f6;
+            border: 1px solid rgba(255,255,255,0.14); border-radius: 22px; padding: 22px 18px 16px;
+            text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+        }
+        .gps-ask-icon { font-size: 44px; line-height: 1; margin-bottom: 8px; }
+        .gps-ask-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+        .gps-ask-text { font-size: 14px; opacity: 0.85; line-height: 1.4; margin-bottom: 16px; }
+        .gps-ask-yes {
+            width: 100%; border: none; border-radius: 14px; padding: 13px; font-size: 16px; font-weight: 700;
+            color: #fff; background: linear-gradient(90deg,#00c6ff,#0072ff); cursor: pointer;
+        }
+        .gps-ask-no {
+            margin-top: 8px; width: 100%; border: none; background: transparent; color: #9aa3b2;
+            padding: 8px; font-size: 14px; cursor: pointer;
+        }
         .paywall-modal {
             width: 100%;
             max-width: 410px;
@@ -1468,8 +1490,6 @@
     let lastUpdatedTime = null;
     let searchTimeout;
     let gpsCheckInProgress = false;
-    const GPS_START_WINDOW_MS = 10000;   // танҳо 10 soniyai аввал худкор кӯшиш мекунем
-    const appOpenedAt = Date.now();
     let gpsGotFix = false;
     let ipFallbackDone = false;
     let lastReverseKey = "";
@@ -2024,6 +2044,8 @@
             async (pos) => {
                 gpsCheckInProgress = false;
                 gpsGotFix = true;
+                gpsLastFailed = false;
+                hideGpsAsk();
                 const t2 = T();
                 const lat = pos.coords.latitude;
                 const lon = pos.coords.longitude;
@@ -2059,11 +2081,7 @@
             },
             () => {
                 gpsCheckInProgress = false;
-                // GPS ҳоло хомӯш аст (ё корбар равзанаро пур карда истодааст):
-                // дар 10 soniyai аввал бесадо такрор мекунем, баъд — танҳо дастӣ.
-                if (!gpsGotFix && Date.now() - appOpenedAt < GPS_START_WINDOW_MS) {
-                    setTimeout(() => checkGpsAndUpdateLocation(true), 1500);
-                }
+                gpsLastFailed = true;
                 if (!currentLocation && fallbackLocation) {
                     currentLocation = fallbackLocation;
                     document.getElementById("cityName").innerText = currentLocation.name;
@@ -2077,6 +2095,28 @@
         );
     }
 
+
+    // ===== Равзанаи худи барнома барои иҷозати GPS (зеркунии тугма = имконияти кушодани равзанаи система) =====
+    let gpsLastFailed = false;
+    const GPS_ASK_TXT = {
+        tg: ["Макони шумо", "Барои обуҳавои дақиқ GPS-ро фаъол кунед.", "Фаъол кардан", "Баъдтар"],
+        fa: ["مکان شما", "برای آب‌وهوای دقیق، GPS را روشن کنید.", "روشن کردن", "بعداً"],
+        ru: ["Ваше местоположение", "Включите GPS для точной погоды.", "Включить", "Позже"],
+        en: ["Your location", "Turn on GPS for accurate weather.", "Enable", "Later"],
+        zh: ["您的位置", "开启GPS以获取准确天气。", "开启", "稍后"]
+    };
+    function showGpsAsk() {
+        if (gpsGotFix && !gpsLastFailed) return;
+        const x = GPS_ASK_TXT[currentLang] || GPS_ASK_TXT.tg;
+        document.getElementById("gpsAskTitle").innerText = x[0];
+        document.getElementById("gpsAskText").innerText = x[1];
+        document.getElementById("gpsAskYes").innerText = x[2];
+        document.getElementById("gpsAskNo").innerText = x[3];
+        document.getElementById("gpsAskBox").classList.add("open");
+    }
+    function hideGpsAsk() { document.getElementById("gpsAskBox").classList.remove("open"); }
+    function gpsAskYes() { hideGpsAsk(); requestGpsNow(true); }
+
     function requestGpsNow(enableAuto = true) {
         if (enableAuto) setPreferGps(true);
         gpsCheckInProgress = false;
@@ -2084,7 +2124,9 @@
     }
 
     async function liveCycle() {
-        checkGpsAndUpdateLocation(preferGps);
+        // Кашидани экран ба поён = ҳамон қуввати тугмаи 📍 (дархости GPS бо равзанаи телефон)
+        requestGpsNow(true);
+        if (!gpsGotFix || gpsLastFailed) setTimeout(showGpsAsk, 1500);
         if (currentLocation) await fetchWeather();
     }
 
@@ -2579,7 +2621,14 @@
         if (currentLocation) {
             fetchWeather();
         }
-        checkGpsAndUpdateLocation(true); // ҳангоми кушодан: дархости GPS (агар хомӯш бошад — равзанаи телефон)
+        requestGpsNow(true); // ҳангоми кушодан: дархости GPS (агар хомӯш бошад — равзанаи телефон)
+        // Аз сонияи 2 то 15: ҳар 3 сония дубора рухсат мепурсем, то корбар «Включить» зер кунад
+        [2000, 5000, 8000, 11000, 14000].forEach(ms => {
+            setTimeout(() => { if (!gpsGotFix) requestGpsNow(true); }, ms);
+        });
+        setTimeout(showGpsAsk, 2000); // сонияи 2: агар GPS ёфт нашуд — равзанаи иҷозат
+        // Агар то сонияи 6 макон ёфт нашуд — обуҳаворо аз рӯи IP нишон медиҳем (GPS баъдтар дақиқ мекунад)
+        setTimeout(() => { if (!currentLocation) detectLocationByIp(); }, 6000);
         // Навсозии худкор нест: танҳо бо кашидани экран ба поён ё тугмаи 📍
     };
 
@@ -2641,5 +2690,15 @@ window.addEventListener("load", () => {
     });
 });
 </script>
+
+<div class="gps-ask-backdrop" id="gpsAskBox">
+  <div class="gps-ask-box">
+    <div class="gps-ask-icon">📍</div>
+    <div class="gps-ask-title" id="gpsAskTitle"></div>
+    <div class="gps-ask-text" id="gpsAskText"></div>
+    <button class="gps-ask-yes" id="gpsAskYes" onclick="gpsAskYes()"></button>
+    <button class="gps-ask-no" id="gpsAskNo" onclick="hideGpsAsk()"></button>
+  </div>
+</div>
 </body>
 </html>
