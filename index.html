@@ -1122,7 +1122,7 @@
 <script>
     const FREE_TRIAL_DAYS = 7;
     const CLOCK_DRIFT_TOLERANCE_MS = 60000;
-    const AUTO_REFRESH_MS = 30000;
+    const AUTO_REFRESH_MS = 10000; // навсозии худкор: ҳар 10 сония
     const ACTIVATION_DELAY_SECONDS = 5;
 
     const SERVER_URL = "https://obuhavo-server.teachersiroj-6ab.workers.dev";
@@ -1486,11 +1486,7 @@
     ];
 
     let currentLang = localStorage.getItem(STORAGE_LANG);
-    if (!translations[currentLang]) {
-        const nav = (navigator.language || "").toLowerCase();
-        currentLang = nav.startsWith("zh") ? "zh" : nav.startsWith("fa") ? "fa"
-            : nav.startsWith("ru") ? "ru" : nav.startsWith("en") ? "en" : "tg";
-    }
+    if (!translations[currentLang]) currentLang = "tg"; // забони пешфарз: тоҷикӣ
     let preferGps = true;
     let selectedPlan = "year";
     let currentLocation = null;
@@ -1504,6 +1500,7 @@
     let lastFxKey = "";
     let activationInterval = null;
     let deferredInstallPrompt = null;
+    let fallbackLocation = null; // макони охирин, агар GPS дастрас набошад
 
     window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
@@ -2097,7 +2094,14 @@
             () => {
                 gpsCheckInProgress = false;
                 showGpsAlert(true, T().gpsPrompt);
-                if (!currentLocation) detectLocationByIp();
+                if (!currentLocation && fallbackLocation) {
+                    currentLocation = fallbackLocation;
+                    document.getElementById("cityName").innerText = currentLocation.name;
+                    document.getElementById("countryName").innerText = currentLocation.country || "";
+                    renderSavedPlaces();
+                    updateFavButton();
+                    fetchWeather();
+                } else if (!currentLocation) detectLocationByIp();
             },
             { enableHighAccuracy: true, timeout: 6000, maximumAge: 0 }
         );
@@ -2505,7 +2509,7 @@
 
             if (data && data.current) {
                 lastWeatherData = data;
-                lastUpdatedTime = data.current.time ? data.current.time.slice(11, 16) : new Date().toTimeString().slice(0, 5);
+                lastUpdatedTime = new Date().toTimeString().slice(0, 8); // соат:дақиқа:сония — лаҳзаи навсозии воқеӣ
                 try {
                     localStorage.setItem(STORAGE_CACHED_WEATHER, JSON.stringify({
                         lat: currentLocation.lat, lon: currentLocation.lon, time: lastUpdatedTime, data
@@ -2596,7 +2600,8 @@
         try {
             const savedLast = JSON.parse(localStorage.getItem(STORAGE_LAST_LOC) || "null");
             if (savedLast && typeof savedLast.lat === "number" && typeof savedLast.lon === "number") {
-                currentLocation = savedLast;
+                if (savedLast.isGps) currentLocation = savedLast; // GPS-и пештара — фавран нишон медиҳем
+                else fallbackLocation = savedLast;                // шаҳри ҷустуҷӯшуда — танҳо агар GPS кор накунад
             }
         } catch (e) {}
 
