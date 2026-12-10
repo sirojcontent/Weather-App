@@ -558,7 +558,7 @@
         .forecast-day {
             font-weight: 600;
             white-space: nowrap;
-            text-align: left;
+            text-align: start;
         }
         .forecast-center-group {
             display: flex;
@@ -587,6 +587,7 @@
             align-items: center;
             gap: 7px;
             width: 100%;
+            direction: ltr;
         }
         .range-edge-temp {
             font-size: 11.5px;
@@ -811,6 +812,7 @@
             font-size: 13.5px;
             font-weight: 700;
             letter-spacing: 0.4px;
+            direction: ltr;
         }
         .copy-btn {
             background: #323640;
@@ -914,51 +916,10 @@
     <div class="top-bar">
         <select id="langSelect" onchange="changeLanguage()">
             <option value="tg">🇹🇯 Тоҷикӣ</option>
+            <option value="fa">🇮🇷 فارسی</option>
             <option value="ru">🇷🇺 Русский</option>
             <option value="en">🇬🇧 English</option>
-            <option value="uz">🇺🇿 Oʻzbekcha</option>
-            <option value="zh">🇨🇳 中文 (简体)</option>
-            <option value="fa-AF">🇦🇫 دری (Афғонистон)</option>
-            <option value="ky">🇰🇬 Кыргызча</option>
-            <option value="uk">🇺🇦 Українська</option>
-            <option value="ja">🇯🇵 日本語</option>
-            <option value="kk">🇰🇿 Қазақша</option>
-            <option value="tk">🇹🇲 Türkmençe</option>
-            <option value="az">🇦🇿 Azərbaycan</option>
-            <option value="hy">🇦🇲 Հայերեն</option>
-            <option value="ka">🇬🇪 ქართული</option>
-            <option value="fa">🇮🇷 فارسی</option>
-            <option value="ps">🇦🇫 پښتو</option>
-            <option value="tr">🇹🇷 Türkçe</option>
-            <option value="ar">🇸🇦 العربية</option>
-            <option value="de">🇩🇪 Deutsch</option>
-            <option value="fr">🇫🇷 Français</option>
-            <option value="es">🇪🇸 Español</option>
-            <option value="it">🇮🇹 Italiano</option>
-            <option value="pt">🇵🇹 Português</option>
-            <option value="ko">🇰🇷 한국어</option>
-            <option value="hi">🇮🇳 हिन्दी</option>
-            <option value="bn">🇧🇩 বাংলা</option>
-            <option value="pl">🇵🇱 Polski</option>
-            <option value="nl">🇳🇱 Nederlands</option>
-            <option value="sv">🇸🇪 Svenska</option>
-            <option value="vi">🇻🇳 Tiếng Việt</option>
-            <option value="id">🇮🇩 Bahasa Indonesia</option>
-            <option value="th">🇹🇭 ไทย</option>
-            <option value="el">🇬🇷 Ελληνικά</option>
-            <option value="cs">🇨🇿 Čeština</option>
-            <option value="hu">🇭🇺 Magyar</option>
-            <option value="ro">🇷🇴 Română</option>
-            <option value="bg">🇧🇬 Български</option>
-            <option value="sr">🇷🇸 Српски</option>
-            <option value="hr">🇭🇷 Hrvatski</option>
-            <option value="sk">🇸🇰 Slovenčina</option>
-            <option value="da">🇩🇰 Dansk</option>
-            <option value="fi">🇫🇮 Suomi</option>
-            <option value="no">🇳🇴 Norsk</option>
-            <option value="ms">🇲🇾 Bahasa Melayu</option>
-            <option value="sw">🇰🇪 Kiswahili</option>
-            <option value="af">🇿🇦 Afrikaans</option>
+            <option value="zh">🇨🇳 中文</option>
         </select>
 
         <div class="top-actions">
@@ -1001,7 +962,7 @@
         <div class="country-subtitle" id="countryName">...</div>
         <div class="temp-row">
             <div id="weatherIcon"></div>
-            <div class="temp" id="temperature">--°C</div>
+            <div class="temp" id="temperature" dir="ltr">--°C</div>
         </div>
         <div class="condition" id="weatherCondition">Боргирӣ...</div>
         <div class="smart-tip" id="smartTip" style="display:none;"></div>
@@ -1042,11 +1003,11 @@
     <div class="footer-info">
         <span class="footer-left" id="sunTimesText">🌅 --:-- • 🌇 --:--</span>
         <span class="footer-center" id="brandGroupText">Боэътимод Гурух</span>
-        <span class="footer-right" id="lastUpdated">Навсозӣ: --:--:--</span>
+        <span class="footer-right" id="lastUpdated">Навсозӣ: --:--</span>
     </div>
 </div>
 
-<!-- Равзанаи Навсозӣ ва Насб (Download / Install / Update) -->
+<!-- Равзанаи Навсозӣ ва Насб -->
 <div class="paywall-backdrop" id="updateModalBackdrop" onclick="closeUpdateInstallModal()">
     <div class="paywall-modal" onclick="event.stopPropagation()">
         <div class="paywall-header">
@@ -1054,14 +1015,10 @@
             <button class="paywall-close" onclick="closeUpdateInstallModal()">×</button>
         </div>
         <div class="info-list">
-            <div class="info-row" id="updDesc">
-                Барои истифодаи осон ва тез, шумо метавонед барномаро дар телефони худ насб (установка) кунед ё версияи охиринро навсозӣ намоед.
-            </div>
-            <button class="activate-btn" id="btnPwaInstall" onclick="triggerPwaInstall()" style="background:#16a34a;">📲 Насб (Установка) дар телефон</button>
+            <div class="info-row" id="updDesc"></div>
+            <button class="activate-btn" id="btnPwaInstall" onclick="triggerPwaInstall()" style="background:#16a34a;">📲 Насб дар телефон</button>
             <button class="tg-btn" id="btnHardRefresh" onclick="forceAppUpdate()">🔄 Навсозии фаврии барнома</button>
-            <div class="info-row" id="updManualHint" style="font-size:11.5px; color:#cbd5e1;">
-                💡 Агар тугмаи насб худкор наояд: дар менюи браузер (⋮ ё Share) тугмаи <strong>«Добавить на гл. экран / Add to Home Screen»</strong>-ро пахш кунед.
-            </div>
+            <div class="info-row" id="updManualHint" style="font-size:11.5px; color:#cbd5e1;"></div>
         </div>
     </div>
 </div>
@@ -1076,17 +1033,15 @@
         <div class="info-list">
             <div class="info-row">
                 <strong id="crtAuthorLabel">Муаллиф ва таҳиягар:</strong><br>
-                Нақимов Сироҷиддин Салоҳиддинович
+                <span id="crtAuthorName">Нақимов Сироҷиддин Салоҳиддинович</span>
             </div>
             <div class="info-row">
                 <strong id="crtTeamLabel">Лоиҳа:</strong><br>
-                Боэътимод Гурух — «Обу Ҳавои Замонавӣ»
+                <span id="crtProject">Боэътимод Гурух — «Обу Ҳавои Замонавӣ»</span>
             </div>
-            <div class="info-row" id="crtBio">
-                Мо ин барномаро бо меҳр сохтем, то ҳар субҳ, ҳар сафар ва ҳар қадами шумо бехатар ва бароҳат бошад. Агар пешниҳод, андеша ё ҳатто сухани хубе доред — мо ҳамеша бо хушҳолӣ гӯш медиҳем!
-            </div>
-            <button class="wa-btn" onclick="window.open('https://wa.me/992100000580', '_blank', 'noopener,noreferrer')">💬 Тамос тавассути WhatsApp</button>
-            <button class="tg-btn" onclick="window.open('https://t.me/Sirojiddin_Naqimov', '_blank', 'noopener,noreferrer')">✈️ Тамос тавассути Telegram</button>
+            <div class="info-row" id="crtBio"></div>
+            <button class="wa-btn" id="crtWaBtn" onclick="window.open('https://wa.me/992100000580', '_blank', 'noopener,noreferrer')">💬 Тамос тавассути WhatsApp</button>
+            <button class="tg-btn" id="crtTgBtn" onclick="window.open('https://t.me/Sirojiddin_Naqimov', '_blank', 'noopener,noreferrer')">✈️ Тамос тавассути Telegram</button>
         </div>
     </div>
 </div>
@@ -1124,9 +1079,7 @@
                 </div>
 
                 <div class="visa-group-box">
-                    <div class="foreign-note" id="foreignNoteBox">
-                        🌍 Барои хориҷиён: 1 моҳ = $2, 1 сол = $7. Маблағро ба корти Visa гузаронед ва чекро фиристед.
-                    </div>
+                    <div class="foreign-note" id="foreignNoteBox"></div>
 
                     <div class="account-box visa-box">
                         <div class="account-info">
@@ -1195,234 +1148,301 @@
     const STORAGE_CLOCK_TAMPERED = "weather_app_clock_tampered_gh_v3";
     const STORAGE_CACHED_WEATHER = "weather_app_cached_data_gh_v3";
 
-    const DEFAULT_CODES_TG = {
-        0: "Осмони соф", 1: "Асосан соф", 2: "Қисман абрнок", 3: "Абрнок",
-        45: "Туман", 48: "Туман", 51: "Борони майда", 53: "Борони миёна", 55: "Борони зич",
-        61: "Борон", 63: "Борони миёна", 65: "Борони сахт", 71: "Барф", 73: "Барфи миёна",
-        75: "Барфи сахт", 80: "Борони кӯтоҳмуддат", 85: "Барфи кӯтоҳмуддат", 95: "Раъду барқ"
-    };
+    /* ===== ТАРҶУМАҲО: Тоҷикӣ, Форсӣ, Русӣ, Англисӣ, Хитоӣ ===== */
+    const CODE_IDS = [0, 1, 2, 3, 45, 48, 51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 71, 73, 75, 77, 80, 81, 82, 85, 86, 95, 96, 99];
+    const mk = (arr) => Object.fromEntries(CODE_IDS.map((c, i) => [c, arr[i]]));
+    const H = PAYMENT_INFO.holder;
 
-    const baseTranslations = {
+    const L = {
         tg: {
+            dir: "ltr", appTitle: "Обу Ҳавои Замонавӣ", brandGroup: "Боэътимод Гурух", loading: "Боргирӣ...",
             placeholder: "Давлат, шаҳр, ноҳия, деҳа ё кӯча...",
-            feels: "Ҳис / Шамол",
-            humidity: "Намнокӣ",
-            pressure: "Фишор / Абр",
-            uvLabel: "UV / Рӯз",
-            pressureUnit: "мм",
-            windUnit: "км/с",
-            brandGroup: "Боэътимод Гурух",
-            hourly: "Пешгӯии 24-соата",
-            now: "Ҳозир",
-            forecast: "Пешгӯии 7-рӯза",
-            today: "Имрӯз",
+            feels: "Ҳис / Шамол", humidity: "Намнокӣ", pressure: "Фишор / Абр", uvLabel: "UV / Рӯз",
+            pressureUnit: "мм", windUnit: "км/соат", meterUnit: "м", secUnit: "с",
+            dayLen: (h, m) => `${h}с ${m}д`,
+            hourly: "Пешгӯии 24-соата", now: "Ҳозир", forecast: "Пешгӯии 7-рӯза", today: "Имрӯз",
             days: ["Якшанбе", "Душанбе", "Сешанбе", "Чоршанбе", "Панҷшанбе", "Ҷумъа", "Шанбе"],
-            updated: "Навсозӣ",
-            offlineTag: "Офлайн",
-            ptrPull: "Барои навсозӣ кашед...",
-            ptrRelease: "Сар диҳед — навсозӣ",
-            ptrRefreshing: "Навсозӣ...",
-            savedTitle: "Ҷойҳои сабтшуда",
-            emptySaved: "Ҳанӯз ҷое сабт нашудааст. Барои сабт ☆-ро пахш кунед.",
-            myLocation: "Макони шумо (GPS)",
-            detectingLoc: "Муайянкунии макон...",
+            updated: "Навсозӣ", offlineTag: "Офлайн",
+            savedTitle: "Ҷойҳои сабтшуда", emptySaved: "Ҳанӯз ҷое сабт нашудааст. Барои сабт ☆-ро пахш кунед.",
+            myLocation: "Макони шумо (GPS)", detectingLoc: "Муайянкунии макон...",
             selectOrEnableLoc: "Лутфан GPS-и телефонатонро фаъол кунед!",
             gpsPrompt: "Лутфан GPS-и телефонатонро фаъол кунед, то маконатон дақиқ муайян шавад.",
             gpsLowAcc: (m) => `Дақиқии GPS ~${m}м аст. Барои дақиқтар шудан дар фазои кушод санҷед.`,
-            gpsBtnText: "Фаъол / Санҷиши GPS",
-            notFound: "Макон ёфт нашуд.",
+            gpsBtnText: "Фаъол / Санҷиши GPS", notFound: "Макон ёфт нашуд.",
             weatherError: "Интернет нест — маълумоти охирин нишон дода мешавад.",
-            trialLeft: (d) => `7 рӯзи ройгон: ${d} рӯз монд`,
-            vipLeft: (d) => `Обуна фаъол (${d} рӯз монд)`,
-            trialExpired: "7 рӯзи ройгон тамом шуд",
-            clockTampered: "Соат ба қафо гардонда шуд",
+            trialLeft: (d) => `7 рӯзи ройгон: ${d} рӯз монд`, vipLeft: (d) => `Обуна фаъол (${d} рӯз монд)`,
+            trialExpired: "7 рӯзи ройгон тамом шуд", clockTampered: "Соат ба қафо гардонда шуд",
             subBtnText: "10с / моҳ • 50с / сол",
-            pwTitle: "Интихоби обуна",
-            lblPlanMonth: "1 Моҳ",
-            pricePlanMonth: "10 сомонӣ",
-            subPlanMonth: "30 рӯз • Хориҷиён: $2",
-            badgePlanYear: "МАЪМУЛТАРИН • -58%",
-            lblPlanYear: "1 Сол",
-            pricePlanYear: "50 сомонӣ",
-            subPlanYear: "365 рӯз • Хориҷиён: $7",
+            pwTitle: "Интихоби обуна", lblPlanMonth: "1 Моҳ", pricePlanMonth: "10 сомонӣ",
+            subPlanMonth: "30 рӯз • Хориҷиён: $2", badgePlanYear: "МАЪМУЛТАРИН • -58%",
+            lblPlanYear: "1 Сол", pricePlanYear: "50 сомонӣ", subPlanYear: "365 рӯз • Хориҷиён: $7",
             foreignNote: "🌍 Барои хориҷиён: 1 моҳ = $2, 1 сол = $7. Маблағро ба корти Visa гузаронед ва чекро фиристед.",
-            pwStep1: "1. Маблағро гузаронед:",
-            pwBanks: `Бонкҳо: ${PAYMENT_INFO.banks}`,
-            pwHolder: `Ба номи: ${PAYMENT_INFO.holder}`,
-            pwVisaTjsLabel: "Visa (сомонӣ / TJS):",
-            pwVisaUsdLabel: "Visa ($ доллар / USD):",
-            pwCopy: "Нусха",
-            pwCopied: "Нусха шуд!",
-            pwStep2: "2. Чекро равон кунед:",
-            pwWa: "Фиристодан ба WhatsApp",
-            pwTg: "Фиристодан ба Telegram",
-            pwCodeLabel: "Рамзи фаъолсозиро ворид кунед:",
-            pwActivate: "Фаъол кардан",
-            pwEnterCode: "Рамзро ворид кунед.",
-            pwInvalidCode: "Рамз нодуруст аст.",
-            pwUsedCode: "Ин рамз аллакай истифода шудааст.",
-            pwActivatingTitle: "Дар ҳоли фаъолсозии обуна...",
-            pwActivatingSub: "Лутфан 5 сония интизор шавед...",
-            pwActivatedOk: (days) => `Обуна барои ${days} рӯз фаъол шуд!`,
-            tipRain: "Имрӯз эҳтимоли борон ҳаст — чатр гиред.",
-            tipSnow: "Барф меборад — либоси гарм ва эҳтиёт дар роҳ.",
-            tipCold: "Ҳаво сард аст — гарм пӯшед.",
-            tipHot: "Ҳаво хеле гарм аст — об бисёр нӯшед.",
-            tipMild: "Ҳаво мусоид ва форам аст.",
+            pwStep1: "1. Маблағро гузаронед:", pwBanks: "Бонкҳо: Душанбе Сити, Алиф, Эсхата", pwHolder: `Ба номи: ${H}`,
+            pwVisaTjsLabel: "Visa (сомонӣ / TJS):", pwVisaUsdLabel: "Visa ($ доллар / USD):",
+            pwCopy: "Нусха", pwCopied: "Нусха шуд!", pwStep2: "2. Чекро равон кунед:",
+            pwWa: "Фиристодан ба WhatsApp", pwTg: "Фиристодан ба Telegram",
+            pwCodeLabel: "Рамзи фаъолсозиро ворид кунед:", pwActivate: "Фаъол кардан",
+            pwEnterCode: "Рамзро ворид кунед.", pwInvalidCode: "Рамз нодуруст аст.", pwUsedCode: "Ин рамз аллакай истифода шудааст.",
+            pwActivatingTitle: "Дар ҳоли фаъолсозии обуна...", pwActivatingSub: "Лутфан 5 сония интизор шавед...",
+            pwActivatedOk: (d) => `Обуна барои ${d} рӯз фаъол шуд!`,
+            codePlaceholder: "МАСАЛАН: Ab7Qe3Hd", netErr: "Интернет нест. Баъд аз як дақиқа аз нав кӯшиш кунед.",
+            planMonthText: "1 моҳ (10 сомонӣ / $2)", planYearText: "1 сол (50 сомонӣ / $7)",
+            receiptMsg: (p) => `Салом! Ман барои обунаи ${p} маблағ гузаронидам. Лутфан рамз диҳед.`,
+            tipRain: "Имрӯз эҳтимоли борон ҳаст — чатр гиред.", tipSnow: "Барф меборад — либоси гарм ва эҳтиёт дар роҳ.",
+            tipCold: "Ҳаво сард аст — гарм пӯшед.", tipHot: "Ҳаво хеле гарм аст — об бисёр нӯшед.", tipMild: "Ҳаво мусоид ва форам аст.",
             roadIce: "⚠️ Ронандагон: ҳарорат назди 0°C ва бориш ҳаст — роҳ лағжанда буда метавонад.",
             roadWind: "⚠️ Ронандагон: шамоли нисбатан сахт — эҳтиёт дар роҳҳои кушод.",
             linkCopied: "Ссылкаи барнома нусха шуд!",
             updTitle: "🔄 Навсозӣ ва насби барнома",
-            updDesc: "Барои истифодаи осон ва тез, шумо метавонед барномаро дар телефони худ насб (установка) кунед ё версияи охиринро навсозӣ намоед.",
-            btnPwaInstall: "📲 Насб (Установка) дар телефон",
-            btnHardRefresh: "🔄 Навсозии фаврии барнома",
-            updManualHint: "💡 Агар тугмаи насб худкор наояд: дар менюи браузер (⋮ ё Share) тугмаи <strong>«Добавить на гл. экран / Add to Home Screen»</strong>-ро пахш кунед.",
-            crtTitle: "ℹ️ Дар бораи барнома ва муаллиф",
-            crtAuthorLabel: "Муаллиф ва таҳиягар:",
-            crtTeamLabel: "Лоиҳа:",
+            updDesc: "Барои истифодаи осон ва тез, шумо метавонед барномаро дар телефони худ насб кунед ё версияи охиринро навсозӣ намоед.",
+            btnPwaInstall: "📲 Насб дар телефон", btnHardRefresh: "🔄 Навсозии фаврии барнома",
+            updManualHint: "💡 Агар тугмаи насб худкор наояд: дар менюи браузер (⋮ ё Share) тугмаи <strong>«Ба экрани асосӣ илова кардан»</strong>-ро пахш кунед.",
+            crtTitle: "ℹ️ Дар бораи барнома ва муаллиф", crtAuthorLabel: "Муаллиф ва таҳиягар:", crtTeamLabel: "Лоиҳа:",
             crtBio: "Мо ин барномаро бо меҳр сохтем, то ҳар субҳ, ҳар сафар ва ҳар қадами шумо бехатар ва бароҳат бошад. Агар пешниҳод, андеша ё ҳатто сухани хубе доред — мо ҳамеша бо хушҳолӣ гӯш медиҳем!",
-            codes: DEFAULT_CODES_TG
+            authorName: "Нақимов Сироҷиддин Салоҳиддинович",
+            contactWa: "💬 Тамос тавассути WhatsApp", contactTg: "✈️ Тамос тавассути Telegram",
+            tShare: "Мубодилаи ссылка", tGps: "GPS", tUpdate: "Навсозӣ ва насб", tInfo: "Дар бораи муаллиф", tFav: "Сабт кардан",
+            codes: mk(["Осмони соф", "Асосан соф", "Қисман абрнок", "Абрнок", "Туман", "Тумани яхбаста",
+                "Борони майда", "Борони майдаи миёна", "Борони майдаи зич", "Борони майдаи яхбандак", "Борони майдаи яхбандаки зич",
+                "Борони сабук", "Борони миёна", "Борони сахт", "Борони яхбандак", "Борони яхбандаки сахт",
+                "Барфи сабук", "Барфи миёна", "Барфи сахт", "Донаҳои барф",
+                "Борони кӯтоҳмуддат", "Борони сел", "Борони селии сахт", "Барфи кӯтоҳмуддат", "Барфи сахти кӯтоҳмуддат",
+                "Раъду барқ", "Раъду барқ бо жола", "Раъду барқи сахт бо жола"])
         },
+
+        fa: {
+            dir: "rtl", appTitle: "هواشناسی مدرن", brandGroup: "گروه بااعتماد", loading: "در حال بارگذاری...",
+            placeholder: "کشور، شهر، ناحیه، روستا یا خیابان...",
+            feels: "احساس / باد", humidity: "رطوبت", pressure: "فشار / ابر", uvLabel: "UV / روز",
+            pressureUnit: "mm", windUnit: "km/h", meterUnit: " متر", secUnit: " ثانیه",
+            dayLen: (h, m) => `${h}س ${m}د`,
+            hourly: "پیش‌بینی ۲۴ ساعته", now: "اکنون", forecast: "پیش‌بینی ۷ روزه", today: "امروز",
+            days: ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"],
+            updated: "به‌روزرسانی", offlineTag: "آفلاین",
+            savedTitle: "مکان‌های ذخیره‌شده", emptySaved: "هنوز مکانی ذخیره نشده است. برای ذخیره ☆ را بزنید.",
+            myLocation: "مکان شما (GPS)", detectingLoc: "در حال تعیین مکان...",
+            selectOrEnableLoc: "لطفاً GPS گوشی خود را روشن کنید!",
+            gpsPrompt: "لطفاً GPS گوشی خود را روشن کنید تا مکان شما دقیق تعیین شود.",
+            gpsLowAcc: (m) => `دقت GPS حدود ${m} متر است. برای دقت بیشتر در فضای باز امتحان کنید.`,
+            gpsBtnText: "روشن کردن / بررسی GPS", notFound: "مکان پیدا نشد.",
+            weatherError: "اینترنت نیست — آخرین اطلاعات نمایش داده می‌شود.",
+            trialLeft: (d) => `۷ روز رایگان: ${d} روز مانده`, vipLeft: (d) => `اشتراک فعال است (${d} روز مانده)`,
+            trialExpired: "۷ روز رایگان تمام شد", clockTampered: "ساعت دستگاه به عقب برگردانده شده است",
+            subBtnText: "10 سامانی/ماه • 50 سامانی/سال",
+            pwTitle: "انتخاب اشتراک", lblPlanMonth: "۱ ماه", pricePlanMonth: "10 سامانی",
+            subPlanMonth: "30 روز • خارجی‌ها: $2", badgePlanYear: "محبوب‌ترین • ‎-58%",
+            lblPlanYear: "۱ سال", pricePlanYear: "50 سامانی", subPlanYear: "365 روز • خارجی‌ها: $7",
+            foreignNote: "🌍 برای خارجی‌ها: ۱ ماه = $2، ۱ سال = $7. مبلغ را به کارت Visa واریز کنید و رسید را بفرستید.",
+            pwStep1: "۱. مبلغ را واریز کنید:", pwBanks: "بانک‌ها: دوشنبه سیتی، الف، اسخاتا", pwHolder: `به نام: ${H}`,
+            pwVisaTjsLabel: "Visa (سامانی / TJS):", pwVisaUsdLabel: "Visa (دلار / USD):",
+            pwCopy: "کپی", pwCopied: "کپی شد!", pwStep2: "۲. رسید را بفرستید:",
+            pwWa: "ارسال در WhatsApp", pwTg: "ارسال در Telegram",
+            pwCodeLabel: "کد فعال‌سازی را وارد کنید:", pwActivate: "فعال‌سازی",
+            pwEnterCode: "کد را وارد کنید.", pwInvalidCode: "کد نادرست است.", pwUsedCode: "این کد قبلاً استفاده شده است.",
+            pwActivatingTitle: "در حال فعال‌سازی اشتراک...", pwActivatingSub: "لطفاً ۵ ثانیه صبر کنید...",
+            pwActivatedOk: (d) => `اشتراک برای ${d} روز فعال شد!`,
+            codePlaceholder: "مثلاً: Ab7Qe3Hd", netErr: "اینترنت نیست. لطفاً بعداً دوباره امتحان کنید.",
+            planMonthText: "۱ ماه (10 سامانی / $2)", planYearText: "۱ سال (50 سامانی / $7)",
+            receiptMsg: (p) => `سلام! من مبلغ اشتراک ${p} را واریز کردم. لطفاً کد را بفرستید.`,
+            tipRain: "امروز احتمال باران هست — چتر بردارید.", tipSnow: "برف می‌بارد — لباس گرم بپوشید و در راه مراقب باشید.",
+            tipCold: "هوا سرد است — گرم بپوشید.", tipHot: "هوا خیلی گرم است — آب زیاد بنوشید.", tipMild: "هوا مطبوع و دلپذیر است.",
+            roadIce: "⚠️ رانندگان: دما نزدیک 0°C و بارش هست — جاده ممکن است لغزنده باشد.",
+            roadWind: "⚠️ رانندگان: باد نسبتاً شدید — در جاده‌های باز احتیاط کنید.",
+            linkCopied: "لینک برنامه کپی شد!",
+            updTitle: "🔄 به‌روزرسانی و نصب برنامه",
+            updDesc: "برای استفادهٔ آسان و سریع، می‌توانید برنامه را روی گوشی خود نصب کنید یا آخرین نسخه را به‌روزرسانی کنید.",
+            btnPwaInstall: "📲 نصب روی گوشی", btnHardRefresh: "🔄 به‌روزرسانی فوری برنامه",
+            updManualHint: "💡 اگر دکمهٔ نصب کار نکرد: در منوی مرورگر (⋮ یا Share) گزینهٔ <strong>«افزودن به صفحهٔ اصلی»</strong> را بزنید.",
+            crtTitle: "ℹ️ دربارهٔ برنامه و سازنده", crtAuthorLabel: "نویسنده و توسعه‌دهنده:", crtTeamLabel: "پروژه:",
+            crtBio: "ما این برنامه را با عشق ساختیم تا هر صبح، هر سفر و هر قدم شما امن و راحت باشد. اگر پیشنهاد، نظر یا حتی سخن خوبی دارید — همیشه با خوشحالی گوش می‌دهیم!",
+            authorName: "سراج‌الدین نقیموف",
+            contactWa: "💬 تماس از طریق WhatsApp", contactTg: "✈️ تماس از طریق Telegram",
+            tShare: "اشتراک‌گذاری لینک", tGps: "GPS", tUpdate: "به‌روزرسانی و نصب", tInfo: "دربارهٔ سازنده", tFav: "ذخیره",
+            codes: mk(["آسمان صاف", "عمدتاً صاف", "نیمه‌ابری", "ابری", "مه", "مه یخ‌زده",
+                "نم‌نم باران", "نم‌نم باران متوسط", "نم‌نم باران شدید", "نم‌نم باران یخ‌زده", "نم‌نم باران یخ‌زدهٔ شدید",
+                "باران سبک", "باران متوسط", "باران شدید", "باران یخ‌زده", "باران یخ‌زدهٔ شدید",
+                "برف سبک", "برف متوسط", "برف سنگین", "دانه‌های برف",
+                "رگبار سبک", "رگبار", "رگبار شدید", "بارش برف کوتاه", "بارش برف شدید",
+                "رعد و برق", "رعد و برق با تگرگ", "رعد و برق شدید با تگرگ"])
+        },
+
         ru: {
+            dir: "ltr", appTitle: "Современная погода", brandGroup: "Боэътимод Групп", loading: "Загрузка...",
             placeholder: "Страна, город, район, село или улица...",
-            feels: "Ощущ / Ветер",
-            humidity: "Влажность",
-            pressure: "Давл / Обл",
-            uvLabel: "UV / День",
-            pressureUnit: "мм",
-            windUnit: "км/ч",
-            brandGroup: "Боэътимод Гурух",
-            hourly: "Прогноз на 24 часа",
-            now: "Сейчас",
-            forecast: "Прогноз на 7 дней",
-            today: "Сегодня",
+            feels: "Ощущ. / Ветер", humidity: "Влажность", pressure: "Давл. / Обл.", uvLabel: "UV / День",
+            pressureUnit: "мм", windUnit: "км/ч", meterUnit: "м", secUnit: "с",
+            dayLen: (h, m) => `${h}ч ${m}м`,
+            hourly: "Прогноз на 24 часа", now: "Сейчас", forecast: "Прогноз на 7 дней", today: "Сегодня",
             days: ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"],
-            updated: "Обновлено",
-            offlineTag: "Офлайн",
-            ptrPull: "Потяните для обновления...",
-            ptrRelease: "Отпустите для обновления",
-            ptrRefreshing: "Обновление...",
-            savedTitle: "Сохранённые места",
-            emptySaved: "Нет сохранённых мест. Нажмите ☆.",
-            myLocation: "Ваше местоположение (GPS)",
-            detectingLoc: "Определение местоположения...",
+            updated: "Обновлено", offlineTag: "Офлайн",
+            savedTitle: "Сохранённые места", emptySaved: "Нет сохранённых мест. Нажмите ☆, чтобы сохранить.",
+            myLocation: "Ваше местоположение (GPS)", detectingLoc: "Определение местоположения...",
             selectOrEnableLoc: "Пожалуйста, включите GPS на телефоне!",
             gpsPrompt: "Пожалуйста, включите GPS на телефоне для точного определения местоположения.",
-            gpsLowAcc: (m) => `Точность GPS ~${m}м. Выйдите на открытое место для точности.`,
-            gpsBtnText: "Включить / Проверить GPS",
-            notFound: "Место не найдено.",
-            weatherError: "Нет сети — показаны сохранённые данные.",
-            trialLeft: (d) => `7 дней бесплатно: осталось ${d} дн.`,
-            vipLeft: (d) => `Подписка активна (${d} дн.)`,
-            trialExpired: "7 дней бесплатно закончились",
-            clockTampered: "Время отмотано назад",
-            subBtnText: "10с / мес • 50с / год",
-            badgePlanYear: "ПОПУЛЯРНЫЙ • -58%",
-            tipRain: "Возможен дождь — возьмите зонт.",
-            tipSnow: "Ожидается снег — одевайтесь теплее.",
-            tipCold: "Прохладно — одевайтесь теплее.",
-            tipHot: "Жарко — пейте больше воды.",
-            tipMild: "Комфортная погода.",
+            gpsLowAcc: (m) => `Точность GPS ~${m}м. Выйдите на открытое место для большей точности.`,
+            gpsBtnText: "Включить / Проверить GPS", notFound: "Место не найдено.",
+            weatherError: "Нет интернета — показаны последние данные.",
+            trialLeft: (d) => `7 дней бесплатно: осталось ${d} дн.`, vipLeft: (d) => `Подписка активна (осталось ${d} дн.)`,
+            trialExpired: "7 бесплатных дней закончились", clockTampered: "Время на устройстве переведено назад",
+            subBtnText: "10 сом./мес • 50 сом./год",
+            pwTitle: "Выбор подписки", lblPlanMonth: "1 месяц", pricePlanMonth: "10 сомони",
+            subPlanMonth: "30 дней • Иностранцам: $2", badgePlanYear: "ПОПУЛЯРНЫЙ • -58%",
+            lblPlanYear: "1 год", pricePlanYear: "50 сомони", subPlanYear: "365 дней • Иностранцам: $7",
+            foreignNote: "🌍 Для иностранцев: 1 месяц = $2, 1 год = $7. Переведите сумму на карту Visa и отправьте чек.",
+            pwStep1: "1. Переведите сумму:", pwBanks: "Банки: Душанбе Сити, Алиф, Эсхата", pwHolder: `Получатель: ${H}`,
+            pwVisaTjsLabel: "Visa (сомони / TJS):", pwVisaUsdLabel: "Visa (доллар / USD):",
+            pwCopy: "Копировать", pwCopied: "Скопировано!", pwStep2: "2. Отправьте чек:",
+            pwWa: "Отправить в WhatsApp", pwTg: "Отправить в Telegram",
+            pwCodeLabel: "Введите код активации:", pwActivate: "Активировать",
+            pwEnterCode: "Введите код.", pwInvalidCode: "Неверный код.", pwUsedCode: "Этот код уже использован.",
+            pwActivatingTitle: "Активация подписки...", pwActivatingSub: "Пожалуйста, подождите 5 секунд...",
+            pwActivatedOk: (d) => `Подписка активирована на ${d} дн.!`,
+            codePlaceholder: "НАПРИМЕР: Ab7Qe3Hd", netErr: "Нет интернета. Попробуйте позже.",
+            planMonthText: "1 месяц (10 сомони / $2)", planYearText: "1 год (50 сомони / $7)",
+            receiptMsg: (p) => `Здравствуйте! Я оплатил подписку на ${p}. Пожалуйста, пришлите код.`,
+            tipRain: "Возможен дождь — возьмите зонт.", tipSnow: "Ожидается снег — одевайтесь теплее и будьте осторожны на дороге.",
+            tipCold: "Холодно — одевайтесь теплее.", tipHot: "Очень жарко — пейте больше воды.", tipMild: "Комфортная погода.",
             roadIce: "⚠️ Водителям: температура около 0°C и осадки — возможен гололёд.",
-            roadWind: "⚠️ Водителям: порывистый ветер — будьте внимательны на трассе.",
+            roadWind: "⚠️ Водителям: сильный ветер — будьте внимательны на открытых участках.",
             linkCopied: "Ссылка на приложение скопирована!",
             updTitle: "🔄 Обновление и установка",
-            updDesc: "Вы можете установить приложение на главный экран телефона или обновить до последней версии.",
-            btnPwaInstall: "📲 Установить на телефон",
-            btnHardRefresh: "🔄 Обновить приложение сейчас",
-            updManualHint: "💡 Если кнопка установки не сработала: откройте меню браузера (⋮ или Поделиться) и выберите «Добавить на гл. экран».",
-            crtTitle: "ℹ️ О приложении и авторе",
-            crtAuthorLabel: "Автор и разработчик:",
-            crtTeamLabel: "Проект:",
+            updDesc: "Вы можете установить приложение на телефон для быстрого доступа или обновить его до последней версии.",
+            btnPwaInstall: "📲 Установить на телефон", btnHardRefresh: "🔄 Обновить приложение сейчас",
+            updManualHint: "💡 Если кнопка установки не сработала: откройте меню браузера (⋮ или «Поделиться») и выберите <strong>«Добавить на главный экран»</strong>.",
+            crtTitle: "ℹ️ О приложении и авторе", crtAuthorLabel: "Автор и разработчик:", crtTeamLabel: "Проект:",
             crtBio: "Мы создали это приложение с душой, чтобы каждое ваше утро, каждая поездка и каждый шаг были безопасными и комфортными. Если у вас есть предложения, идеи или просто тёплые слова — мы всегда рады выслушать!",
-            codes: {
-                0: "Ясно", 1: "Малооблачно", 2: "Переменная облачность", 3: "Пасмурно",
-                45: "Туман", 48: "Туман", 51: "Морось", 53: "Морось", 55: "Сильная морось",
-                61: "Дождь", 63: "Дождь", 65: "Сильный дождь", 71: "Снег", 73: "Снег",
-                75: "Сильный снег", 80: "Ливень", 85: "Снегопад", 95: "Гроза"
-            }
+            authorName: "Накимов Сироджиддин Салохиддинович",
+            contactWa: "💬 Связаться через WhatsApp", contactTg: "✈️ Связаться через Telegram",
+            tShare: "Поделиться ссылкой", tGps: "GPS", tUpdate: "Обновление и установка", tInfo: "Об авторе", tFav: "Сохранить",
+            codes: mk(["Ясно", "Малооблачно", "Переменная облачность", "Пасмурно", "Туман", "Изморозь",
+                "Слабая морось", "Морось", "Сильная морось", "Ледяная морось", "Сильная ледяная морось",
+                "Небольшой дождь", "Дождь", "Сильный дождь", "Ледяной дождь", "Сильный ледяной дождь",
+                "Небольшой снег", "Снег", "Сильный снег", "Снежная крупа",
+                "Небольшой ливень", "Ливень", "Сильный ливень", "Снегопад", "Сильный снегопад",
+                "Гроза", "Гроза с градом", "Сильная гроза с градом"])
         },
+
         en: {
+            dir: "ltr", appTitle: "Modern Weather", brandGroup: "Boetimod Group", loading: "Loading...",
             placeholder: "Country, city, district, village or street...",
-            feels: "Feels / Wind",
-            humidity: "Humidity",
-            pressure: "Press / Cloud",
-            uvLabel: "UV / Day",
-            pressureUnit: "mmHg",
-            windUnit: "km/h",
-            brandGroup: "Боэътимод Гурух",
-            hourly: "24-Hour Forecast",
-            now: "Now",
-            forecast: "7-Day Forecast",
-            today: "Today",
+            feels: "Feels / Wind", humidity: "Humidity", pressure: "Press. / Cloud", uvLabel: "UV / Day",
+            pressureUnit: "mmHg", windUnit: "km/h", meterUnit: "m", secUnit: "s",
+            dayLen: (h, m) => `${h}h ${m}m`,
+            hourly: "24-Hour Forecast", now: "Now", forecast: "7-Day Forecast", today: "Today",
             days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-            updated: "Updated",
-            offlineTag: "Offline",
-            ptrPull: "Pull down to refresh...",
-            ptrRelease: "Release to refresh",
-            ptrRefreshing: "Refreshing...",
-            savedTitle: "Saved Places",
-            emptySaved: "No saved places yet. Tap ☆.",
-            myLocation: "Your Location (GPS)",
-            detectingLoc: "Detecting location...",
+            updated: "Updated", offlineTag: "Offline",
+            savedTitle: "Saved Places", emptySaved: "No saved places yet. Tap ☆ to save.",
+            myLocation: "Your Location (GPS)", detectingLoc: "Detecting location...",
             selectOrEnableLoc: "Please turn on GPS on your phone!",
-            gpsPrompt: "Please turn on GPS on your phone for accurate location.",
-            gpsLowAcc: (m) => `GPS accuracy ~${m}m. Move to an open area for higher accuracy.`,
-            gpsBtnText: "Enable / Check GPS",
-            notFound: "Location not found.",
-            weatherError: "Offline — showing cached weather.",
-            trialLeft: (d) => `7-day trial: ${d}d left`,
-            vipLeft: (d) => `Subscription active (${d}d left)`,
-            trialExpired: "7-day trial ended",
-            clockTampered: "Clock rolled back",
+            gpsPrompt: "Please turn on GPS on your phone for an accurate location.",
+            gpsLowAcc: (m) => `GPS accuracy ~${m}m. Move to an open area for better accuracy.`,
+            gpsBtnText: "Enable / Check GPS", notFound: "Location not found.",
+            weatherError: "No internet — showing the latest saved data.",
+            trialLeft: (d) => `7-day free trial: ${d} days left`, vipLeft: (d) => `Subscription active (${d} days left)`,
+            trialExpired: "7-day free trial has ended", clockTampered: "Device clock was set back",
             subBtnText: "10 TJS / mo • 50 TJS / yr",
-            badgePlanYear: "MOST POPULAR • -58%",
-            tipRain: "Rain expected today — bring an umbrella.",
-            tipSnow: "Snow expected — dress warmly and drive safely.",
-            tipCold: "Chilly weather — wear warm layers.",
-            tipHot: "Hot weather — stay hydrated.",
-            tipMild: "Pleasant weather conditions.",
-            roadIce: "⚠️ Drivers: near-freezing temp and precipitation — watch for slippery roads.",
-            roadWind: "⚠️ Drivers: strong gusts ahead — drive carefully on open roads.",
+            pwTitle: "Choose a plan", lblPlanMonth: "1 Month", pricePlanMonth: "10 TJS",
+            subPlanMonth: "30 days • Foreigners: $2", badgePlanYear: "MOST POPULAR • -58%",
+            lblPlanYear: "1 Year", pricePlanYear: "50 TJS", subPlanYear: "365 days • Foreigners: $7",
+            foreignNote: "🌍 For foreigners: 1 month = $2, 1 year = $7. Transfer to the Visa card and send the receipt.",
+            pwStep1: "1. Transfer the payment:", pwBanks: "Banks: Dushanbe City, Alif, Eskhata", pwHolder: `Recipient: ${H}`,
+            pwVisaTjsLabel: "Visa (somoni / TJS):", pwVisaUsdLabel: "Visa (dollar / USD):",
+            pwCopy: "Copy", pwCopied: "Copied!", pwStep2: "2. Send the receipt:",
+            pwWa: "Send via WhatsApp", pwTg: "Send via Telegram",
+            pwCodeLabel: "Enter the activation code:", pwActivate: "Activate",
+            pwEnterCode: "Please enter the code.", pwInvalidCode: "Invalid code.", pwUsedCode: "This code has already been used.",
+            pwActivatingTitle: "Activating subscription...", pwActivatingSub: "Please wait 5 seconds...",
+            pwActivatedOk: (d) => `Subscription activated for ${d} days!`,
+            codePlaceholder: "E.G.: Ab7Qe3Hd", netErr: "No internet. Please try again later.",
+            planMonthText: "1 month (10 TJS / $2)", planYearText: "1 year (50 TJS / $7)",
+            receiptMsg: (p) => `Hello! I have paid for the ${p} subscription. Please send me the code.`,
+            tipRain: "Rain expected today — bring an umbrella.", tipSnow: "Snow expected — dress warmly and drive carefully.",
+            tipCold: "Cold weather — dress warmly.", tipHot: "Very hot — drink plenty of water.", tipMild: "Pleasant weather.",
+            roadIce: "⚠️ Drivers: near-freezing temperature and precipitation — roads may be slippery.",
+            roadWind: "⚠️ Drivers: strong wind — take care on open roads.",
             linkCopied: "App link copied!",
-            updTitle: "🔄 Update & Install App",
-            updDesc: "Install this app on your phone home screen for instant access or force-refresh to get the latest version.",
-            btnPwaInstall: "📲 Install on Device",
-            btnHardRefresh: "🔄 Update App Now",
-            updManualHint: "💡 If automatic install is unavailable: open your browser menu (⋮ or Share) and tap 'Add to Home Screen'.",
-            crtTitle: "ℹ️ About App & Creator",
-            crtAuthorLabel: "Author & Developer:",
-            crtTeamLabel: "Project:",
-            crtBio: "We built this app with care so that every morning, every journey, and every step you take is safe and comfortable. If you have suggestions, ideas, or even a kind word — we are always happy to listen!",
-            codes: {
-                0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
-                45: "Fog", 48: "Fog", 51: "Drizzle", 53: "Drizzle", 55: "Dense drizzle",
-                61: "Rain", 63: "Rain", 65: "Heavy rain", 71: "Snow", 73: "Snow",
-                75: "Heavy snow", 80: "Rain showers", 85: "Snow showers", 95: "Thunderstorm"
-            }
+            updTitle: "🔄 Update & Install",
+            updDesc: "Install the app on your phone for quick access, or update it to the latest version.",
+            btnPwaInstall: "📲 Install on phone", btnHardRefresh: "🔄 Update app now",
+            updManualHint: "💡 If the install button doesn't work: open the browser menu (⋮ or Share) and tap <strong>«Add to Home Screen»</strong>.",
+            crtTitle: "ℹ️ About the app & author", crtAuthorLabel: "Author & developer:", crtTeamLabel: "Project:",
+            crtBio: "We built this app with care so that every morning, every trip and every step you take is safe and comfortable. If you have suggestions, ideas or even a kind word — we are always happy to listen!",
+            authorName: "Sirojiddin Naqimov",
+            contactWa: "💬 Contact via WhatsApp", contactTg: "✈️ Contact via Telegram",
+            tShare: "Share link", tGps: "GPS", tUpdate: "Update & install", tInfo: "About the author", tFav: "Save",
+            codes: mk(["Clear sky", "Mainly clear", "Partly cloudy", "Overcast", "Fog", "Rime fog",
+                "Light drizzle", "Drizzle", "Dense drizzle", "Freezing drizzle", "Dense freezing drizzle",
+                "Light rain", "Rain", "Heavy rain", "Freezing rain", "Heavy freezing rain",
+                "Light snow", "Snow", "Heavy snow", "Snow grains",
+                "Light showers", "Rain showers", "Heavy showers", "Snow showers", "Heavy snow showers",
+                "Thunderstorm", "Thunderstorm with hail", "Severe thunderstorm with hail"])
+        },
+
+        zh: {
+            dir: "ltr", appTitle: "现代天气", brandGroup: "博埃季莫德集团", loading: "加载中...",
+            placeholder: "国家、城市、区县、村庄或街道...",
+            feels: "体感 / 风速", humidity: "湿度", pressure: "气压 / 云量", uvLabel: "紫外线 / 日长",
+            pressureUnit: "mmHg", windUnit: "公里/时", meterUnit: "米", secUnit: "秒",
+            dayLen: (h, m) => `${h}时${m}分`,
+            hourly: "24小时预报", now: "现在", forecast: "7天预报", today: "今天",
+            days: ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"],
+            updated: "更新", offlineTag: "离线",
+            savedTitle: "已保存的地点", emptySaved: "尚未保存地点。点击 ☆ 即可保存。",
+            myLocation: "您的位置 (GPS)", detectingLoc: "正在定位...",
+            selectOrEnableLoc: "请打开手机的GPS！",
+            gpsPrompt: "请打开手机的GPS，以便准确确定您的位置。",
+            gpsLowAcc: (m) => `GPS精度约${m}米。请到开阔处以提高精度。`,
+            gpsBtnText: "开启 / 检查GPS", notFound: "未找到该地点。",
+            weatherError: "无网络 — 显示最近的数据。",
+            trialLeft: (d) => `7天免费试用：剩余${d}天`, vipLeft: (d) => `订阅已激活（剩余${d}天）`,
+            trialExpired: "7天免费试用已结束", clockTampered: "设备时间被调回",
+            subBtnText: "10索莫尼/月 • 50索莫尼/年",
+            pwTitle: "选择订阅", lblPlanMonth: "1个月", pricePlanMonth: "10 索莫尼",
+            subPlanMonth: "30天 • 外国用户：$2", badgePlanYear: "最受欢迎 • -58%",
+            lblPlanYear: "1年", pricePlanYear: "50 索莫尼", subPlanYear: "365天 • 外国用户：$7",
+            foreignNote: "🌍 外国用户：1个月 = $2，1年 = $7。请转账至Visa卡并发送付款凭证。",
+            pwStep1: "1. 转账付款：", pwBanks: "银行：Dushanbe City、Alif、Eskhata", pwHolder: `收款人：${H}`,
+            pwVisaTjsLabel: "Visa（索莫尼 / TJS）：", pwVisaUsdLabel: "Visa（美元 / USD）：",
+            pwCopy: "复制", pwCopied: "已复制！", pwStep2: "2. 发送付款凭证：",
+            pwWa: "通过 WhatsApp 发送", pwTg: "通过 Telegram 发送",
+            pwCodeLabel: "请输入激活码：", pwActivate: "激活",
+            pwEnterCode: "请输入激活码。", pwInvalidCode: "激活码无效。", pwUsedCode: "该激活码已被使用。",
+            pwActivatingTitle: "正在激活订阅...", pwActivatingSub: "请等待5秒...",
+            pwActivatedOk: (d) => `订阅已激活，有效期${d}天！`,
+            codePlaceholder: "例如：Ab7Qe3Hd", netErr: "无网络连接，请稍后再试。",
+            planMonthText: "1个月（10索莫尼 / $2）", planYearText: "1年（50索莫尼 / $7）",
+            receiptMsg: (p) => `您好！我已支付${p}的订阅费用，请发送激活码。`,
+            tipRain: "今天可能下雨 — 请带伞。", tipSnow: "有雪 — 注意保暖，路上小心。",
+            tipCold: "天气寒冷 — 请穿暖和些。", tipHot: "天气炎热 — 请多喝水。", tipMild: "天气宜人。",
+            roadIce: "⚠️ 司机注意：气温接近0°C且有降水 — 路面可能湿滑。",
+            roadWind: "⚠️ 司机注意：风力较大 — 在开阔路段请谨慎驾驶。",
+            linkCopied: "应用链接已复制！",
+            updTitle: "🔄 更新与安装",
+            updDesc: "您可以将本应用安装到手机上以便快速使用，也可以更新到最新版本。",
+            btnPwaInstall: "📲 安装到手机", btnHardRefresh: "🔄 立即更新应用",
+            updManualHint: "💡 如果安装按钮无效：请在浏览器菜单（⋮ 或 分享）中点击<strong>「添加到主屏幕」</strong>。",
+            crtTitle: "ℹ️ 关于应用与作者", crtAuthorLabel: "作者与开发者：", crtTeamLabel: "项目：",
+            crtBio: "我们用心打造了这款应用，愿您的每个清晨、每次出行、每一步都安全舒适。如果您有建议、想法或一句暖心的话——我们随时乐意倾听！",
+            authorName: "西罗吉丁·纳基莫夫 (Sirojiddin Naqimov)",
+            contactWa: "💬 通过 WhatsApp 联系", contactTg: "✈️ 通过 Telegram 联系",
+            tShare: "分享链接", tGps: "GPS", tUpdate: "更新与安装", tInfo: "关于作者", tFav: "收藏",
+            codes: mk(["晴", "大致晴朗", "局部多云", "阴", "雾", "冻雾",
+                "小毛毛雨", "毛毛雨", "浓毛毛雨", "冻毛毛雨", "强冻毛毛雨",
+                "小雨", "中雨", "大雨", "冻雨", "强冻雨",
+                "小雪", "中雪", "大雪", "米雪",
+                "小阵雨", "阵雨", "强阵雨", "阵雪", "强阵雪",
+                "雷暴", "雷暴伴冰雹", "强雷暴伴冰雹"])
         }
     };
 
-    const translations = {};
-    const fallbackEn = baseTranslations.en;
-    const allLangCodes = [
-        "tg", "ru", "en", "uz", "zh", "fa-AF", "ky", "uk", "ja", "kk", "tk", "az",
-        "hy", "ka", "fa", "ps", "tr", "ar", "de", "fr", "es", "it", "pt", "ko",
-        "hi", "bn", "pl", "nl", "sv", "vi", "id", "th", "el", "cs", "hu", "ro",
-        "bg", "sr", "hr", "sk", "da", "fi", "no", "he", "ms", "sw", "af"
-    ];
+    const translations = L;
+    const LANG_ORDER = ["tg", "fa", "ru", "en", "zh"];
+    const ALL_MY_LOC = LANG_ORDER.map(k => L[k].myLocation);
+    const ALL_LOADING = LANG_ORDER.map(k => L[k].loading);
+    const T = () => translations[currentLang] || translations.tg;
 
-    allLangCodes.forEach(code => {
-        const custom = baseTranslations[code] || {};
-        translations[code] = {
-            ...fallbackEn,
-            ...custom,
-            codes: {
-                ...fallbackEn.codes,
-                ...(custom.codes || {})
-            }
-        };
-    });
+    // Рамзҳои 81, 82 → борон, 86 → барф (барои нишонаҳо ва эффектҳо)
+    const normCode = (c) => (c === 81 || c === 82) ? 80 : (c === 86 ? 85 : c);
 
     const localPlaces = [
         { name: "Душанбе", sub: "Тоҷикистон", lat: 38.5598, lon: 68.7870, keys: ["душанбе", "dushanbe"] },
@@ -1465,8 +1485,12 @@
         { name: "Ванҷ", sub: "ВМКБ, Тоҷикистон", lat: 38.3733, lon: 71.4417, keys: ["ванҷ", "вандж", "vanj"] }
     ];
 
-    let currentLang = localStorage.getItem(STORAGE_LANG) || "tg";
-    if (!translations[currentLang]) currentLang = "tg";
+    let currentLang = localStorage.getItem(STORAGE_LANG);
+    if (!translations[currentLang]) {
+        const nav = (navigator.language || "").toLowerCase();
+        currentLang = nav.startsWith("zh") ? "zh" : nav.startsWith("fa") ? "fa"
+            : nav.startsWith("ru") ? "ru" : nav.startsWith("en") ? "en" : "tg";
+    }
     let preferGps = true;
     let selectedPlan = "year";
     let currentLocation = null;
@@ -1487,7 +1511,7 @@
     });
 
     function openUpdateInstallModal() {
-        const t = translations[currentLang] || translations.tg;
+        const t = T();
         document.getElementById("updTitle").innerText = t.updTitle;
         document.getElementById("updDesc").innerText = t.updDesc;
         document.getElementById("btnPwaInstall").innerText = t.btnPwaInstall;
@@ -1530,11 +1554,15 @@
     }
 
     function openCreatorModal() {
-        const t = translations[currentLang] || translations.tg;
+        const t = T();
         document.getElementById("crtTitle").innerText = t.crtTitle;
         document.getElementById("crtAuthorLabel").innerText = t.crtAuthorLabel;
+        document.getElementById("crtAuthorName").innerText = t.authorName;
         document.getElementById("crtTeamLabel").innerText = t.crtTeamLabel;
+        document.getElementById("crtProject").innerText = `${t.brandGroup} — «${t.appTitle}»`;
         document.getElementById("crtBio").innerText = t.crtBio;
+        document.getElementById("crtWaBtn").innerText = t.contactWa;
+        document.getElementById("crtTgBtn").innerText = t.contactTg;
         document.getElementById("creatorModalBackdrop").classList.add("open");
     }
 
@@ -1542,7 +1570,8 @@
         document.getElementById("creatorModalBackdrop").classList.remove("open");
     }
 
-    function updateWeatherEffects(weatherCode, isDay) {
+    function updateWeatherEffects(rawCode, isDay) {
+        const weatherCode = normCode(rawCode);
         const fxLayer = document.getElementById("fxLayer");
         const flashEl = document.getElementById("lightningFlash");
         const isRain = (weatherCode >= 51 && weatherCode <= 67) || weatherCode === 80 || weatherCode >= 95;
@@ -1698,7 +1727,7 @@
     }
 
     function updateSubscriptionUI() {
-        const t = translations[currentLang] || translations.tg;
+        const t = T();
         const state = getSubscriptionState();
         const badge = document.getElementById("trialStatusText");
         const closeBtn = document.getElementById("pwCloseBtn");
@@ -1727,7 +1756,7 @@
     }
 
     function openPaywall(forceLock = false) {
-        const t = translations[currentLang] || translations.tg;
+        const t = T();
         document.getElementById("pwTitle").innerText = t.pwTitle;
         document.getElementById("lblPlanMonth").innerText = t.lblPlanMonth;
         document.getElementById("pricePlanMonth").innerText = t.pricePlanMonth;
@@ -1753,6 +1782,7 @@
         document.getElementById("pwTgBtn").innerText = t.pwTg;
         document.getElementById("pwCodeLabel").innerText = t.pwCodeLabel;
         document.getElementById("pwActivateBtn").innerText = t.pwActivate;
+        document.getElementById("activationCodeInput").placeholder = t.codePlaceholder;
         document.getElementById("paywallMsg").innerText = "";
         document.getElementById("paywallMsg").className = "paywall-msg";
 
@@ -1769,7 +1799,7 @@
     }
 
     async function copyTextValue(val, btnEl) {
-        const t = translations[currentLang] || translations.tg;
+        const t = T();
         let ok = false;
         if (navigator.clipboard && navigator.clipboard.writeText) {
             try { await navigator.clipboard.writeText(val); ok = true; } catch (e) {}
@@ -1789,8 +1819,8 @@
     }
 
     function sendReceipt(channel) {
-        const planText = selectedPlan === "year" ? "1 сол (50 сомонӣ / $7)" : "1 моҳ (10 сомонӣ / $2)";
-        const msg = encodeURIComponent(`Салом! Ман барои обунаи ${planText} маблағ гузаронидам. Лутфан рамз диҳед.`);
+        const t = T();
+        const msg = encodeURIComponent(t.receiptMsg(selectedPlan === "year" ? t.planYearText : t.planMonthText));
         if (channel === "whatsapp") {
             window.open(`https://wa.me/${PAYMENT_INFO.whatsappPhone}?text=${msg}`, "_blank", "noopener,noreferrer");
         } else {
@@ -1799,15 +1829,10 @@
     }
 
     async function activateSubscription() {
-        const t = translations[currentLang] || translations.tg;
+        const t = T();
         const msgEl = document.getElementById("paywallMsg");
         const btn = document.getElementById("pwActivateBtn");
         const code = document.getElementById("activationCodeInput").value.trim();
-        const NET_ERR = {
-            tg: "Интернет нест. Баъд аз як дақиқа аз нав кӯшиш кунед.",
-            ru: "Нет интернета. Попробуйте позже.",
-            en: "No internet. Please try again later."
-        };
 
         if (!code) {
             msgEl.className = "paywall-msg err";
@@ -1838,7 +1863,7 @@
 
         if (!result) {
             msgEl.className = "paywall-msg err";
-            msgEl.innerText = NET_ERR[currentLang] || NET_ERR.en;
+            msgEl.innerText = t.netErr;
             return;
         }
         if (!result.ok || !result.sub) {
@@ -1858,21 +1883,21 @@
         document.getElementById("activatingSub").innerText = t.pwActivatingSub;
 
         let remaining = ACTIVATION_DELAY_SECONDS;
-        document.getElementById("activatingCountdown").innerText = `${remaining}с`;
+        const cd = document.getElementById("activatingCountdown");
+        cd.innerText = `${remaining}${t.secUnit}`;
 
         if (activationInterval) clearInterval(activationInterval);
         activationInterval = setInterval(() => {
             remaining -= 1;
-            document.getElementById("activatingCountdown").innerText = `${Math.max(0, remaining)}с`;
+            cd.innerText = `${Math.max(0, remaining)}${t.secUnit}`;
 
             if (remaining <= 0) {
                 clearInterval(activationInterval);
                 document.getElementById("activationCodeInput").value = "";
                 document.getElementById("pwFormContent").style.display = "block";
                 document.getElementById("pwActivatingContent").style.display = "none";
-                const okMsg = document.getElementById("paywallMsg");
-                okMsg.className = "paywall-msg ok";
-                okMsg.innerText = t.pwActivatedOk(days);
+                msgEl.className = "paywall-msg ok";
+                msgEl.innerText = t.pwActivatedOk(days);
                 updateSubscriptionUI();
 
                 setTimeout(() => {
@@ -1884,15 +1909,12 @@
     }
 
     async function shareAppLink() {
-        const t = translations[currentLang] || translations.tg;
+        const t = T();
         const appUrl = window.location.href;
 
         if (navigator.share) {
             try {
-                await navigator.share({
-                    title: document.title,
-                    url: appUrl
-                });
+                await navigator.share({ title: document.title, url: appUrl });
                 return;
             } catch (e) {}
         }
@@ -1906,7 +1928,8 @@
         }, 1800);
     }
 
-    function getWeatherSvg(code, isDay = 1, className = "forecast-icon-svg") {
+    function getWeatherSvg(rawCode, isDay = 1, className = "forecast-icon-svg") {
+        const code = normCode(rawCode);
         const sun = `<circle cx="32" cy="32" r="13" fill="#FBBF24"/><g stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="13"/><line x1="32" y1="51" x2="32" y2="58"/><line x1="6" y1="32" x2="13" y2="32"/><line x1="51" y1="32" x2="58" y2="32"/></g>`;
         const moon = `<path d="M41 44A17 17 0 0 1 25 14a16 16 0 1 0 16 30Z" fill="#FDE68A"/>`;
         const cloud = `<path d="M20 46h26a11 11 0 0 0 1.4-21.9A15 15 0 0 0 18.6 21 9.5 9.5 0 0 0 20 46Z" fill="#E2E8F0"/>`;
@@ -1954,22 +1977,21 @@
     function showGpsAlert(show, customMessage = "") {
         const box = document.getElementById("gpsAlertBox");
         const textEl = document.getElementById("gpsAlertText");
-        const t = translations[currentLang] || translations.tg;
-        textEl.innerText = customMessage || t.gpsPrompt;
+        textEl.innerText = customMessage || T().gpsPrompt;
         box.style.display = show ? "block" : "none";
     }
 
     function formatGpsSubtitle(lat, lon, acc = null) {
-        const accPart = (typeof acc === "number" && acc > 0) ? ` (±${Math.round(acc)}м)` : "";
+        const accPart = (typeof acc === "number" && acc > 0) ? ` (±${Math.round(acc)}${T().meterUnit})` : "";
         return `${lat.toFixed(4)}, ${lon.toFixed(4)}${accPart}`;
     }
 
     async function resolvePlaceLabel(lat, lon, acc = null) {
-        const t = translations[currentLang] || translations.tg;
+        const t = T();
         const coordText = formatGpsSubtitle(lat, lon, acc);
         const key = `${lat.toFixed(3)}_${lon.toFixed(3)}_${currentLang}`;
         if (lastReverseKey === key && currentLocation && currentLocation.resolvedSub) {
-            return { title: t.myLocation, sub: `${currentLocation.resolvedSub} • ${coordText}` };
+            return { title: t.myLocation, sub: currentLocation.resolvedSub };
         }
         lastReverseKey = key;
         const langCode = currentLang.split("-")[0] || "en";
@@ -1979,16 +2001,10 @@
                 const info = await resp.json();
                 const addr = info.address || {};
                 const regionPart = [addr.city || addr.town || addr.county, addr.state, addr.country].filter((v, i, a) => v && a.indexOf(v) === i).join(", ");
-                return {
-                    title: t.myLocation,
-                    sub: `${regionPart ? regionPart + " • " : ""}${coordText}`
-                };
+                return { title: t.myLocation, sub: `${regionPart ? regionPart + " • " : ""}${coordText}` };
             }
         } catch (e) {}
-        return {
-            title: t.myLocation,
-            sub: coordText
-        };
+        return { title: t.myLocation, sub: coordText };
     }
 
     async function detectLocationByIp() {
@@ -2019,22 +2035,20 @@
             }
         } catch (e) {}
 
-        const t = translations[currentLang] || translations.tg;
+        const t = T();
         document.getElementById("cityName").innerText = t.selectOrEnableLoc;
         document.getElementById("countryName").innerText = t.gpsPrompt;
         document.getElementById("weatherCondition").innerText = "";
     }
 
     function checkGpsAndUpdateLocation(forceMode = false) {
-        const t = translations[currentLang] || translations.tg;
+        const t = T();
         if (!navigator.geolocation) {
             showGpsAlert(true, t.gpsPrompt);
             if (!currentLocation) detectLocationByIp();
             return;
         }
-        if (gpsCheckInProgress) {
-            return;
-        }
+        if (gpsCheckInProgress) return;
         if (!preferGps && !forceMode) {
             if (!currentLocation) detectLocationByIp();
             return;
@@ -2044,15 +2058,13 @@
         navigator.geolocation.getCurrentPosition(
             async (pos) => {
                 gpsCheckInProgress = false;
+                const t2 = T();
                 const lat = pos.coords.latitude;
                 const lon = pos.coords.longitude;
                 const acc = Math.round(pos.coords.accuracy || 0);
 
-                if (acc > 250) {
-                    showGpsAlert(true, t.gpsLowAcc(acc));
-                } else {
-                    showGpsAlert(false);
-                }
+                if (acc > 250) showGpsAlert(true, t2.gpsLowAcc(acc));
+                else showGpsAlert(false);
 
                 const moved = !currentLocation ||
                     Math.abs(currentLocation.lat - lat) > 0.0005 ||
@@ -2060,7 +2072,7 @@
                     !currentLocation.isGps;
 
                 currentLocation = {
-                    name: t.myLocation,
+                    name: t2.myLocation,
                     country: formatGpsSubtitle(lat, lon, acc),
                     lat, lon, isGps: true, accuracy: acc
                 };
@@ -2073,9 +2085,8 @@
 
                 const rev = await resolvePlaceLabel(lat, lon, acc);
                 if (rev && currentLocation && currentLocation.isGps) {
-                    currentLocation.resolvedTitle = t.myLocation;
                     currentLocation.resolvedSub = rev.sub;
-                    currentLocation.name = t.myLocation;
+                    currentLocation.name = T().myLocation;
                     currentLocation.country = rev.sub;
                     persistLastLocation(currentLocation);
                     document.getElementById("cityName").innerText = currentLocation.name;
@@ -2085,7 +2096,7 @@
             },
             () => {
                 gpsCheckInProgress = false;
-                showGpsAlert(true, t.gpsPrompt);
+                showGpsAlert(true, T().gpsPrompt);
                 if (!currentLocation) detectLocationByIp();
             },
             { enableHighAccuracy: true, timeout: 6000, maximumAge: 0 }
@@ -2095,7 +2106,7 @@
     function requestGpsNow(enableAuto = true) {
         if (enableAuto) setPreferGps(true);
         gpsCheckInProgress = false;
-        showGpsAlert(true, (translations[currentLang] || translations.tg).gpsPrompt);
+        showGpsAlert(true, T().gpsPrompt);
         checkGpsAndUpdateLocation(true);
     }
 
@@ -2132,7 +2143,7 @@
     }
 
     function renderSavedPlaces() {
-        const t = translations[currentLang] || translations.tg;
+        const t = T();
         const container = document.getElementById("savedList");
         container.innerHTML = "";
         if (!savedPlaces.length) {
@@ -2140,14 +2151,15 @@
             return;
         }
         savedPlaces.forEach((place, index) => {
+            const shownName = ALL_MY_LOC.includes(place.name) ? t.myLocation : place.name;
             const chip = document.createElement("div");
             chip.className = "saved-chip" + (isSamePlace(place, currentLocation) ? " active" : "");
             chip.onclick = () => {
                 setPreferGps(false);
                 showGpsAlert(false);
-                selectLocation(place.name, place.country, place.lat, place.lon, true, false);
+                selectLocation(shownName, place.country, place.lat, place.lon, true, false);
             };
-            chip.innerHTML = `<span>★ ${place.name}</span><span class="remove-saved" onclick="removeSavedPlace(${index}, event)">×</span>`;
+            chip.innerHTML = `<span>★ ${shownName}</span><span class="remove-saved" onclick="removeSavedPlace(${index}, event)">×</span>`;
             container.appendChild(chip);
         });
     }
@@ -2156,7 +2168,11 @@
         currentLang = document.getElementById("langSelect").value;
         if (!translations[currentLang]) currentLang = "tg";
         try { localStorage.setItem(STORAGE_LANG, currentLang); } catch (e) {}
-        const t = translations[currentLang] || translations.tg;
+        const t = T();
+
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = t.dir;
+        document.title = t.appTitle;
 
         document.getElementById("cityInput").placeholder = t.placeholder;
         document.getElementById("lblFeels").innerText = t.feels;
@@ -2169,17 +2185,27 @@
         document.getElementById("lblSavedTitle").innerText = t.savedTitle;
         document.getElementById("gpsAlertText").innerText = t.gpsPrompt;
         document.getElementById("gpsRetryBtn").innerText = t.gpsBtnText;
+        document.getElementById("shareBtn").title = t.tShare;
+        document.getElementById("gpsBtn").title = t.tGps;
+        document.getElementById("updateInstallBtn").title = t.tUpdate;
+        document.getElementById("creatorInfoBtn").title = t.tInfo;
+        document.getElementById("favBtn").title = t.tFav;
+        document.getElementById("activationCodeInput").placeholder = t.codePlaceholder;
+        document.getElementById("activatingCountdown").innerText = `${ACTIVATION_DELAY_SECONDS}${t.secUnit}`;
+
+        const cond = document.getElementById("weatherCondition");
+        if (!lastWeatherData && ALL_LOADING.includes(cond.innerText)) cond.innerText = t.loading;
+        if (!lastUpdatedTime) document.getElementById("lastUpdated").innerText = `${t.updated}: --:--`;
 
         if (currentLocation && currentLocation.isGps) {
             currentLocation.name = t.myLocation;
             document.getElementById("cityName").innerText = currentLocation.name;
             resolvePlaceLabel(currentLocation.lat, currentLocation.lon, currentLocation.accuracy || null).then(rev => {
                 if (rev && currentLocation && currentLocation.isGps) {
-                    currentLocation.resolvedTitle = t.myLocation;
                     currentLocation.resolvedSub = rev.sub;
-                    currentLocation.name = t.myLocation;
+                    currentLocation.name = T().myLocation;
                     currentLocation.country = rev.sub;
-                    document.getElementById("cityName").innerText = t.myLocation;
+                    document.getElementById("cityName").innerText = currentLocation.name;
                     document.getElementById("countryName").innerText = rev.sub;
                 }
             });
@@ -2208,20 +2234,23 @@
             const qLower = rawQuery.toLowerCase();
             const resultsMap = new Map();
 
-            localPlaces.forEach(item => {
-                if (item.keys.some(k => k.includes(qLower)) || item.name.toLowerCase().includes(qLower) || item.sub.toLowerCase().includes(qLower)) {
-                    resultsMap.set(`${item.lat.toFixed(3)}_${item.lon.toFixed(3)}`, {
-                        name: item.name, subtitle: item.sub, lat: item.lat, lon: item.lon, tag: "🇹🇯"
-                    });
-                }
-            });
+            // Рӯйхати дохилии шаҳрҳо (номҳо тоҷикӣ) — танҳо барои забони тоҷикӣ
+            if (currentLang === "tg") {
+                localPlaces.forEach(item => {
+                    if (item.keys.some(k => k.includes(qLower)) || item.name.toLowerCase().includes(qLower) || item.sub.toLowerCase().includes(qLower)) {
+                        resultsMap.set(`${item.lat.toFixed(3)}_${item.lon.toFixed(3)}`, {
+                            name: item.name, subtitle: item.sub, lat: item.lat, lon: item.lon, tag: "🇹🇯"
+                        });
+                    }
+                });
+            }
 
-            const langCode = currentLang.split("-")[0] || "ru";
+            const langCode = currentLang === "tg" ? "ru" : currentLang;
             const requests = [
                 fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(rawQuery)}&count=8&language=${encodeURIComponent(langCode)}&format=json`)
                     .then(r => r.ok ? r.json() : null)
                     .catch(() => null),
-                fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(rawQuery)}&format=json&addressdetails=1&limit=8&accept-language=${encodeURIComponent(langCode)}`)
+                fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(rawQuery)}&format=json&addressdetails=1&limit=8&accept-language=${encodeURIComponent(currentLang)}`)
                     .then(r => r.ok ? r.json() : null)
                     .catch(() => null)
             ];
@@ -2266,8 +2295,7 @@
                         resultsMap.set(key, {
                             name: shortName,
                             subtitle: subParts.join(", ") || item.display_name || "",
-                            lat,
-                            lon,
+                            lat, lon,
                             tag: tagCode
                         });
                     }
@@ -2292,13 +2320,13 @@
                 box.style.display = "block";
             } else {
                 box.style.display = "none";
-                errorEl.innerText = (translations[currentLang] || translations.tg).notFound;
+                errorEl.innerText = T().notFound;
             }
         }, 280);
     }
 
     function selectLocation(name, country, lat, lon, shouldSave = true, isGps = false) {
-        const t = translations[currentLang] || translations.tg;
+        const t = T();
         const displayName = isGps ? t.myLocation : name;
         currentLocation = { name: displayName, country, lat, lon, isGps };
         if (shouldSave) persistLastLocation(currentLocation);
@@ -2311,7 +2339,7 @@
     }
 
     function renderWeather(data, isOffline = false) {
-        const t = translations[currentLang] || translations.tg;
+        const t = T();
         const cur = data.current;
 
         let startIdx = 0;
@@ -2322,6 +2350,7 @@
 
         const activeTempRaw = cur.temperature_2m;
         const activeCode = cur.weather_code;
+        const tipCode = normCode(activeCode);
         const activeIsDay = cur.is_day;
 
         const tempRounded = Math.round(activeTempRaw);
@@ -2330,7 +2359,7 @@
 
         document.getElementById("temperature").innerText = `${tempRounded}°C`;
         document.getElementById("feelsLike").innerText = windRounded !== null
-            ? `${Math.round(cur.apparent_temperature)}° • ${windRounded}${t.windUnit}`
+            ? `${Math.round(cur.apparent_temperature)}° • ${windRounded} ${t.windUnit}`
             : `${Math.round(cur.apparent_temperature)}°C`;
 
         const humVal = Number.isFinite(Number(cur.relative_humidity_2m)) ? `${Math.round(Number(cur.relative_humidity_2m))}%` : "--%";
@@ -2350,28 +2379,27 @@
             const [srH, srM] = data.daily.sunrise[0].slice(11, 16).split(":").map(Number);
             const [ssH, ssM] = data.daily.sunset[0].slice(11, 16).split(":").map(Number);
             const diffMin = Math.max(0, (ssH * 60 + ssM) - (srH * 60 + srM));
-            dayLenStr = `${Math.floor(diffMin / 60)}с${diffMin % 60}д`;
+            dayLenStr = t.dayLen(Math.floor(diffMin / 60), diffMin % 60);
         }
         document.getElementById("uvDayVal").innerText = `UV${uvVal} • ${dayLenStr}`;
 
         document.getElementById("weatherIcon").innerHTML = getWeatherSvg(activeCode, activeIsDay, "main-icon-svg");
-        const baseCond = t.codes[activeCode] || t.codes[2];
-        document.getElementById("weatherCondition").innerText = baseCond;
+        document.getElementById("weatherCondition").innerText = t.codes[activeCode] || t.codes[2];
 
         updateDynamicBackground(activeTempRaw, activeIsDay);
         updateWeatherEffects(activeCode, activeIsDay);
 
         const tipEl = document.getElementById("smartTip");
         let tipText = t.tipMild;
-        if ((activeCode >= 71 && activeCode <= 77) || activeCode === 85) tipText = t.tipSnow;
-        else if ((activeCode >= 51 && activeCode <= 67) || activeCode === 80) tipText = t.tipRain;
+        if ((tipCode >= 71 && tipCode <= 77) || tipCode === 85) tipText = t.tipSnow;
+        else if ((tipCode >= 51 && tipCode <= 67) || tipCode === 80 || tipCode >= 95) tipText = t.tipRain;
         else if (tempRounded <= 4) tipText = t.tipCold;
         else if (tempRounded >= 32) tipText = t.tipHot;
         tipEl.innerText = `💡 ${tipText}`;
         tipEl.style.display = "block";
 
         const roadTipEl = document.getElementById("roadTip");
-        const isPrecipNow = (activeCode >= 51 && activeCode <= 85);
+        const isPrecipNow = (activeCode >= 51 && activeCode <= 86);
         if (tempRounded <= 1 && isPrecipNow) {
             roadTipEl.innerText = t.roadIce;
             roadTipEl.style.display = "block";
@@ -2418,7 +2446,7 @@
             const span = Math.max(1, weekMax - weekMin);
 
             for (let i = 0; i < totalDays; i++) {
-                const dObj = new Date(data.daily.time[i] + "T00:00:00");
+                const dObj = new Date(data.daily.time[i] + "T12:00:00");
                 const dayLabel = i === 0 ? t.today : t.days[dObj.getDay()];
                 const probD = data.daily.precipitation_probability_max ? (data.daily.precipitation_probability_max[i] ?? 0) : 0;
                 const maxT = Math.round(data.daily.temperature_2m_max[i]);
@@ -2456,7 +2484,7 @@
         document.getElementById("brandGroupText").innerText = t.brandGroup;
 
         if (lastUpdatedTime) {
-            document.getElementById("lastUpdated").innerText = `${isOffline ? t.offlineTag + ": " : t.updated + ": "}${lastUpdatedTime}`;
+            document.getElementById("lastUpdated").innerText = `${isOffline ? t.offlineTag : t.updated}: ${lastUpdatedTime}`;
         }
     }
 
@@ -2477,7 +2505,7 @@
 
             if (data && data.current) {
                 lastWeatherData = data;
-                lastUpdatedTime = data.current.time ? data.current.time.slice(11, 16) : new Date().toLocaleTimeString();
+                lastUpdatedTime = data.current.time ? data.current.time.slice(11, 16) : new Date().toTimeString().slice(0, 5);
                 try {
                     localStorage.setItem(STORAGE_CACHED_WEATHER, JSON.stringify({
                         lat: currentLocation.lat, lon: currentLocation.lon, time: lastUpdatedTime, data
@@ -2493,7 +2521,7 @@
                     lastWeatherData = cached.data;
                     lastUpdatedTime = cached.time || "--:--";
                     renderWeather(cached.data, true);
-                    errorEl.innerText = (translations[currentLang] || translations.tg).weatherError;
+                    errorEl.innerText = T().weatherError;
                 }
             } catch (e) {}
         }
@@ -2572,7 +2600,7 @@
             }
         } catch (e) {}
 
-        const t = translations[currentLang] || translations.tg;
+        const t = T();
         if (currentLocation) {
             document.getElementById("cityName").innerText = currentLocation.isGps ? t.myLocation : currentLocation.name;
             document.getElementById("countryName").innerText = currentLocation.country || "";
