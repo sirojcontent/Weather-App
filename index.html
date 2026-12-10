@@ -853,7 +853,6 @@
             letter-spacing: 1px;
             margin-bottom: 9px;
             outline: none;
-            text-transform: uppercase;
         }
         .paywall-msg {
             font-size: 12px;
@@ -1148,7 +1147,7 @@
             </div>
 
             <label class="code-label" id="pwCodeLabel" for="activationCodeInput">Рамзи фаъолсозиро ворид кунед:</label>
-            <input type="text" class="code-input" id="activationCodeInput" maxlength="20" placeholder="МАСАЛАН: AB12CD34">
+            <input type="text" class="code-input" id="activationCodeInput" maxlength="20" placeholder="МАСАЛАН: Ab7Qe3Hd" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">
             <button class="activate-btn" id="pwActivateBtn" onclick="activateSubscription()">Фаъол кардан</button>
             <div class="paywall-msg" id="paywallMsg"></div>
         </div>
@@ -1804,7 +1803,7 @@
         const t = translations[currentLang] || translations.tg;
         const msgEl = document.getElementById("paywallMsg");
         const btn = document.getElementById("pwActivateBtn");
-        const code = document.getElementById("activationCodeInput").value.trim().toUpperCase();
+        const code = document.getElementById("activationCodeInput").value.trim();
         const NET_ERR = {
             tg: "Интернет нест. Баъд аз як дақиқа аз нав кӯшиш кунед.",
             ru: "Нет интернета. Попробуйте позже.",
