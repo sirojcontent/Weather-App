@@ -730,6 +730,45 @@
             margin-top: 8px; width: 100%; border: none; background: transparent; color: #9aa3b2;
             padding: 8px; font-size: 14px; cursor: pointer;
         }
+        .vault-backdrop { display: none; position: fixed; inset: 0; z-index: 1300; background: #0f1115; color: #f3f4f6; flex-direction: column; }
+        .vault-backdrop.open { display: flex; }
+        .vault-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; padding-top: calc(12px + env(safe-area-inset-top, 0px)); border-bottom: 1px solid rgba(255,255,255,.1); }
+        .vault-head b { font-size: 17px; }
+        .vault-x { background: rgba(255,255,255,.12); border: none; color: #fff; border-radius: 10px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
+        .vault-body { flex: 1; overflow-y: auto; padding: 14px; }
+        .vault-pin { max-width: 320px; margin: 40px auto; text-align: center; }
+        .vault-pin .big { font-size: 54px; }
+        .vault-pin input { width: 100%; margin: 14px 0 8px; padding: 14px; font-size: 24px; letter-spacing: 8px; text-align: center; border-radius: 14px; border: 1px solid rgba(255,255,255,.2); background: #1b1e25; color: #fff; }
+        .vault-msg { min-height: 20px; font-size: 13px; color: #fca5a5; margin-bottom: 8px; }
+        .vault-btn { width: 100%; border: none; border-radius: 14px; padding: 13px; font-size: 15px; font-weight: 700; color: #fff; background: linear-gradient(90deg,#00c6ff,#0072ff); cursor: pointer; }
+        .vault-link { margin-top: 12px; background: none; border: none; color: #94a3b8; font-size: 12.5px; text-decoration: underline; cursor: pointer; }
+        .vault-tools { display: flex; gap: 8px; margin-bottom: 12px; }
+        .vault-tools button { flex: 1; border: none; border-radius: 12px; padding: 11px 6px; font-size: 13.5px; font-weight: 700; color: #fff; background: #1f6feb; cursor: pointer; }
+        .vault-tools button.rec { background: #dc2626; }
+        .vault-note { font-size: 11.5px; opacity: .65; margin-bottom: 10px; line-height: 1.35; }
+        .vault-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .vault-item { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #1b1e25; border: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; flex-direction: column; cursor: pointer; padding: 4px; text-align: center; }
+        .vault-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .vault-item .ic { font-size: 34px; }
+        .vault-item .nm { font-size: 10px; opacity: .8; margin-top: 4px; word-break: break-all; max-height: 26px; overflow: hidden; }
+        .vault-item .tag { position: absolute; left: 4px; bottom: 4px; font-size: 14px; text-shadow: 0 1px 3px #000; }
+        .vault-empty { text-align: center; opacity: .6; padding: 40px 10px; font-size: 14px; }
+        .vault-view { position: fixed; inset: 0; z-index: 1400; background: rgba(0,0,0,.96); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 14px; }
+        .vault-view.open { display: flex; }
+        .vault-view img, .vault-view video { max-width: 100%; max-height: 70vh; border-radius: 10px; }
+        .vault-view audio { width: 100%; max-width: 360px; }
+        .vault-view .acts { display: flex; gap: 8px; margin-top: 14px; }
+        .vault-view .acts button, .vault-view .acts a { border: none; border-radius: 12px; padding: 10px 16px; font-size: 14px; font-weight: 700; color: #fff; background: #334155; text-decoration: none; cursor: pointer; }
+        .vault-view .acts .del { background: #dc2626; }
+        .vault-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+        .vault-tabs button { position: relative; border: 1px solid rgba(255,255,255,.14); background: #1b1e25; color: #cbd5e1; border-radius: 12px; padding: 7px 2px 6px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+        .vault-tabs button span { font-size: 20px; line-height: 1.1; }
+        .vault-tabs button i { font-style: normal; font-size: 10px; opacity: .7; }
+        .vault-tabs button.on { background: #1f6feb; color: #fff; border-color: #60a5fa; }
+        .vault-grid.vault-rows { grid-template-columns: 1fr; }
+        .vault-rows .vault-item { aspect-ratio: auto; flex-direction: row; justify-content: flex-start; gap: 10px; padding: 10px 12px; text-align: start; }
+        .vault-rows .vault-item .ic { font-size: 28px; }
+        .vault-rows .vault-item .nm { margin: 0; font-size: 12.5px; max-height: none; opacity: .95; }
         .paywall-modal {
             width: 100%;
             max-width: 410px;
@@ -981,6 +1020,7 @@
             <button class="icon-action-btn" onclick="requestGpsNow(true)" id="gpsBtn" title="GPS">📍</button>
             <button class="icon-action-btn update-highlight" onclick="openUpdateInstallModal()" id="updateInstallBtn" title="Навсозӣ ва насб">🔄</button>
             <button class="icon-action-btn info-highlight" onclick="openCreatorModal()" id="creatorInfoBtn" title="Дар бораи муаллиф">ℹ️</button>
+            <button class="icon-action-btn" onclick="openVault()" id="vaultBtn" title="Сейф">🔒</button>
         </div>
     </div>
 
@@ -2908,6 +2948,15 @@ window.addEventListener("load", () => {
 });
 </script>
 
+<div class="vault-backdrop" id="vaultBox">
+  <div class="vault-head"><b id="vTitle">🔒</b><button class="vault-x" id="vLock" onclick="vaultClose()"></button></div>
+  <div class="vault-body" id="vBody"></div>
+</div>
+<div class="vault-view" id="vaultView" onclick="if(event.target===this)vaultCloseView()">
+  <div id="vaultViewMedia" style="width:100%;text-align:center"></div>
+  <div class="acts"><a id="vSave" download="">⬇</a><button class="del" id="vDel"></button><button id="vBack" onclick="vaultCloseView()"></button></div>
+</div>
+
 <div class="gps-ask-backdrop" id="gpsAskBox">
   <div class="gps-ask-box">
     <div class="gps-ask-icon">📍</div>
@@ -2917,5 +2966,230 @@ window.addEventListener("load", () => {
     <button class="gps-ask-no" id="gpsAskNo" onclick="hideGpsAsk()"></button>
   </div>
 </div>
+
+<script>
+// ===== Сейф: сурат, видео, овоз, мусиқӣ — рамзгузорӣ шуда, танҳо дар худи телефон =====
+const VT = {
+ tg:{title:"Сейф",setPin:"Рамзи сейфро созед (камаш 4 рақам)",enterPin:"Рамзро ворид кунед",confirm:"Рамзро такрор кунед",ok:"Кушодан",create:"Сохтан",wrong:"Рамз нодуруст аст",mismatch:"Рамзҳо баробар нестанд",short:"Камаш 4 рақам",add:"➕ Илова",rec:"🎙 Сабти овоз",stop:"⏹ Қатъ",lock:"🔒 Қуфл",empty:"Сейф холӣ аст. Сурат, видео, овоз ё мусиқӣ илова кунед.",del:"Нест кардан",delAsk:"Ин файл нест карда шавад?",back:"Пушидан",save:"⬇ Боргирӣ",reset:"Рамзро фаромӯш кардед? (ҳамаи файлҳо нест мешаванд)",resetAsk:"Ҳамаи файлҳои сейф ПОК карда мешаванд. Идома медиҳед?",note:"Файлҳо рамзгузорӣ шуда, танҳо дар ҳамин телефон нигоҳ дошта мешаванд. Агар рамзро фаромӯш кунед ё маълумоти браузерро пок кунед, барқарор намешаванд.",big:"Файл аз 200МБ калон аст",saving:"Сабт шуда истодааст...",nomic:"Микрофон дастнорас аст"},
+ fa:{title:"گاوصندوق",setPin:"رمز گاوصندوق را بسازید (حداقل ۴ رقم)",enterPin:"رمز را وارد کنید",confirm:"رمز را تکرار کنید",ok:"باز کردن",create:"ساختن",wrong:"رمز اشتباه است",mismatch:"رمزها یکسان نیستند",short:"حداقل ۴ رقم",add:"➕ افزودن",rec:"🎙 ضبط صدا",stop:"⏹ توقف",lock:"🔒 قفل",empty:"گاوصندوق خالی است. عکس، ویدیو، صدا یا موسیقی اضافه کنید.",del:"حذف",delAsk:"این فایل حذف شود؟",back:"بستن",save:"⬇ دانلود",reset:"رمز را فراموش کردید؟ (همه فایل‌ها حذف می‌شوند)",resetAsk:"همه فایل‌ها پاک می‌شوند. ادامه می‌دهید؟",note:"فایل‌ها رمزگذاری شده و فقط روی همین گوشی ذخیره می‌شوند. با فراموشی رمز یا پاک‌کردن داده‌های مرورگر قابل بازیابی نیستند.",big:"فایل بزرگ‌تر از ۲۰۰ مگابایت است",saving:"در حال ذخیره...",nomic:"میکروفون در دسترس نیست"},
+ ru:{title:"Сейф",setPin:"Создайте пароль сейфа (минимум 4 цифры)",enterPin:"Введите пароль",confirm:"Повторите пароль",ok:"Открыть",create:"Создать",wrong:"Неверный пароль",mismatch:"Пароли не совпадают",short:"Минимум 4 цифры",add:"➕ Добавить",rec:"🎙 Запись голоса",stop:"⏹ Стоп",lock:"🔒 Закрыть",empty:"Сейф пуст. Добавьте фото, видео, голос или музыку.",del:"Удалить",delAsk:"Удалить этот файл?",back:"Закрыть",save:"⬇ Скачать",reset:"Забыли пароль? (все файлы будут удалены)",resetAsk:"ВСЕ файлы сейфа будут удалены. Продолжить?",note:"Файлы шифруются и хранятся только на этом телефоне. При потере пароля или очистке данных браузера восстановить их нельзя.",big:"Файл больше 200 МБ",saving:"Сохранение...",nomic:"Микрофон недоступен"},
+ en:{title:"Vault",setPin:"Create a vault passcode (min 4 digits)",enterPin:"Enter passcode",confirm:"Repeat passcode",ok:"Unlock",create:"Create",wrong:"Wrong passcode",mismatch:"Passcodes don't match",short:"At least 4 digits",add:"➕ Add",rec:"🎙 Record voice",stop:"⏹ Stop",lock:"🔒 Lock",empty:"The vault is empty. Add photos, videos, voice or music.",del:"Delete",delAsk:"Delete this file?",back:"Close",save:"⬇ Download",reset:"Forgot passcode? (all files will be deleted)",resetAsk:"ALL vault files will be erased. Continue?",note:"Files are encrypted and stored only on this phone. If you forget the passcode or clear browser data they cannot be recovered.",big:"File is larger than 200 MB",saving:"Saving...",nomic:"Microphone unavailable"},
+ zh:{title:"保险箱",setPin:"设置保险箱密码（至少4位数字）",enterPin:"输入密码",confirm:"再次输入密码",ok:"解锁",create:"创建",wrong:"密码错误",mismatch:"两次密码不一致",short:"至少4位数字",add:"➕ 添加",rec:"🎙 录音",stop:"⏹ 停止",lock:"🔒 锁定",empty:"保险箱是空的。请添加照片、视频、录音或音乐。",del:"删除",delAsk:"删除此文件？",back:"关闭",save:"⬇ 下载",reset:"忘记密码？（所有文件将被删除）",resetAsk:"保险箱中的所有文件将被清除。继续吗？",note:"文件经加密后仅保存在本手机上。忘记密码或清除浏览器数据后无法恢复。",big:"文件超过200MB",saving:"保存中...",nomic:"麦克风不可用"}
+};
+const VTAB = {
+ tg:{image:"Сурат",video:"Видео",voice:"Овоз",audio:"Мусиқӣ",addImg:"➕ Сурат илова",addVid:"➕ Видео илова",addAud:"➕ Мусиқӣ илова"},
+ fa:{image:"عکس",video:"ویدیو",voice:"صدا",audio:"موسیقی",addImg:"➕ افزودن عکس",addVid:"➕ افزودن ویدیو",addAud:"➕ افزودن موسیقی"},
+ ru:{image:"Фото",video:"Видео",voice:"Голос",audio:"Музыка",addImg:"➕ Добавить фото",addVid:"➕ Добавить видео",addAud:"➕ Добавить музыку"},
+ en:{image:"Photos",video:"Videos",voice:"Voice",audio:"Music",addImg:"➕ Add photos",addVid:"➕ Add videos",addAud:"➕ Add music"},
+ zh:{image:"照片",video:"视频",voice:"录音",audio:"音乐",addImg:"➕ 添加照片",addVid:"➕ 添加视频",addAud:"➕ 添加音乐"}
+};
+const VXT = () => VTAB[currentLang] || VTAB.tg;
+const vKind = (f) => (f.kind === "audio" && /^voice-/.test(f.name)) ? "voice" : f.kind;
+const VX = () => VT[currentLang] || VT.tg;
+const V = { tab: "image", key: null, db: null, rec: null, url: null, cur: null };
+const enc = new TextEncoder();
+
+function vOpenDB() {
+  if (V.db) return Promise.resolve(V.db);
+  return new Promise((res, rej) => {
+    const r = indexedDB.open("vaultDB", 1);
+    r.onupgradeneeded = () => { const d = r.result; d.createObjectStore("meta", { keyPath: "k" }); d.createObjectStore("files", { keyPath: "id" }); d.createObjectStore("blobs", { keyPath: "id" }); };
+    r.onsuccess = () => { V.db = r.result; res(V.db); };
+    r.onerror = () => rej(r.error);
+  });
+}
+async function vTx(store, mode, fn) {
+  const db = await vOpenDB();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(store, mode); const st = tx.objectStore(store);
+    const rq = fn(st); tx.oncomplete = () => res(rq && rq.result); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error);
+  });
+}
+const vGet = (s, k) => vTx(s, "readonly", st => st.get(k));
+const vPut = (s, v) => vTx(s, "readwrite", st => st.put(v));
+const vDelete = (s, k) => vTx(s, "readwrite", st => st.delete(k));
+const vAll = (s) => vTx(s, "readonly", st => st.getAll());
+const vClear = (s) => vTx(s, "readwrite", st => st.clear());
+
+async function vDerive(pin, salt) {
+  const base = await crypto.subtle.importKey("raw", enc.encode(pin), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 200000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+async function vEnc(buf) { const iv = crypto.getRandomValues(new Uint8Array(12)); const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, V.key, buf); return { iv, data }; }
+async function vDec(iv, data) { return crypto.subtle.decrypt({ name: "AES-GCM", iv }, V.key, data); }
+
+async function openVault() {
+  document.getElementById("vaultBox").classList.add("open");
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  if (V.key) return vRenderMain();
+  let meta = null;
+  try { meta = await vGet("meta", "auth"); } catch (e) {}
+  vRenderPin(!meta);
+}
+function vaultClose() {
+  V.key = null; vaultCloseView();
+  if (V.rec) { try { V.rec.stop(); } catch (e) {} }
+  document.getElementById("vaultBox").classList.remove("open");
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden && V.key) vaultClose(); });
+
+function vRenderPin(isNew) {
+  const x = VX();
+  document.getElementById("vTitle").innerText = "🔒 " + x.title;
+  document.getElementById("vLock").innerText = "✕";
+  document.getElementById("vBody").innerHTML = `
+    <div class="vault-pin"><div class="big">🔒</div>
+      <div style="font-weight:700">${isNew ? x.setPin : x.enterPin}</div>
+      <input id="vPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+      ${isNew ? `<input id="vPin2" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="${x.confirm}" style="letter-spacing:2px;font-size:16px">` : ""}
+      <div class="vault-msg" id="vMsg"></div>
+      <button class="vault-btn" id="vGo">${isNew ? x.create : x.ok}</button>
+      ${isNew ? "" : `<button class="vault-link" id="vReset">${x.reset}</button>`}
+    </div>`;
+  const msg = (t) => document.getElementById("vMsg").innerText = t;
+  document.getElementById("vGo").onclick = async () => {
+    const pin = document.getElementById("vPin").value.trim();
+    if (!/^\d{4,12}$/.test(pin)) return msg(x.short);
+    try {
+      if (isNew) {
+        if (pin !== document.getElementById("vPin2").value.trim()) return msg(x.mismatch);
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        V.key = await vDerive(pin, salt);
+        const c = await vEnc(enc.encode("vault-ok"));
+        await vPut("meta", { k: "auth", salt, iv: c.iv, check: c.data });
+      } else {
+        const m = await vGet("meta", "auth");
+        const key = await vDerive(pin, m.salt);
+        try { await crypto.subtle.decrypt({ name: "AES-GCM", iv: m.iv }, key, m.check); } catch (e) { return msg(x.wrong); }
+        V.key = key;
+      }
+      vRenderMain();
+    } catch (e) { msg(String(e && e.message || e)); }
+  };
+  const rs = document.getElementById("vReset");
+  if (rs) rs.onclick = async () => {
+    if (!confirm(x.resetAsk)) return;
+    await vClear("files"); await vClear("blobs"); await vClear("meta"); vRenderPin(true);
+  };
+}
+
+const V_ICON = { image: "🖼️", video: "🎬", audio: "🎵", voice: "🎙" };
+async function vRenderMain() {
+  const x = VX(), tb = VXT();
+  document.getElementById("vTitle").innerText = "🔓 " + x.title;
+  document.getElementById("vLock").innerText = x.lock;
+  const accept = { image: "image/*", video: "video/*", audio: "audio/*" }[V.tab];
+  const addLbl = { image: tb.addImg, video: tb.addVid, audio: tb.addAud }[V.tab];
+  document.getElementById("vBody").innerHTML = `
+    <div class="vault-tabs" id="vTabs"></div>
+    <div class="vault-tools">${V.tab === "voice"
+      ? `<button id="vRec" class="rec">${x.rec}</button>`
+      : `<button id="vAdd">${addLbl}</button>`}</div>
+    <input type="file" id="vFile" ${accept ? `accept="${accept}"` : ""} multiple style="display:none">
+    <div class="vault-msg" id="vMsg2" style="color:#93c5fd"></div>
+    <div class="vault-grid" id="vGrid"></div>
+    <div class="vault-note">${x.note}</div>`;
+  const addBtn = document.getElementById("vAdd");
+  if (addBtn) addBtn.onclick = () => document.getElementById("vFile").click();
+  document.getElementById("vFile").onchange = async (e) => {
+    const m2 = document.getElementById("vMsg2");
+    for (const f of e.target.files) {
+      if (f.size > 200 * 1024 * 1024) { m2.innerText = f.name + ": " + x.big; continue; }
+      m2.innerText = x.saving + " " + f.name;
+      try { await vSaveFile(f, f.name, f.type || ({ image: "image/jpeg", video: "video/mp4", audio: "audio/mpeg" }[V.tab])); } catch (err) { m2.innerText = String(err && err.message || err); }
+    }
+    e.target.value = ""; m2.innerText = ""; vRenderList();
+  };
+  const recBtn = document.getElementById("vRec");
+  if (recBtn) recBtn.onclick = vToggleRec;
+  vRenderList();
+}
+async function vThumb(file) {
+  try {
+    const url = URL.createObjectURL(file);
+    const img = await new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = j; i.src = url; });
+    const sc = Math.min(1, 220 / Math.max(img.width, img.height));
+    const cv = document.createElement("canvas"); cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+    const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.7));
+    return await blob.arrayBuffer();
+  } catch (e) { return null; }
+}
+async function vSaveFile(blob, name, type, forceKind) {
+  const kind = forceKind || (type.startsWith("image/") ? "image" : type.startsWith("video/") ? "video" : "audio");
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const body = await vEnc(await blob.arrayBuffer());
+  const rec = { id, name, type, kind, size: blob.size, date: Date.now() };
+  if (kind === "image") { const t = await vThumb(blob); if (t) { const te = await vEnc(t); rec.tIv = te.iv; rec.tData = te.data; } }
+  await vPut("blobs", { id, iv: body.iv, data: body.data });
+  await vPut("files", rec);
+}
+async function vRenderList() {
+  const x = VX(), tb = VXT(); const grid = document.getElementById("vGrid"); if (!grid) return;
+  const all = (await vAll("files")).sort((a, b) => b.date - a.date);
+  const cnt = { image: 0, video: 0, voice: 0, audio: 0 };
+  all.forEach(f => { const k = vKind(f); if (cnt[k] !== undefined) cnt[k]++; });
+  const tabs = document.getElementById("vTabs");
+  if (tabs) {
+    tabs.innerHTML = ["image", "video", "voice", "audio"].map(k =>
+      `<button class="${V.tab === k ? "on" : ""}" data-k="${k}"><span>${V_ICON[k === "audio" ? "audio" : k]}</span>${tb[k]}<i>${cnt[k]}</i></button>`).join("");
+    tabs.querySelectorAll("button").forEach(b => b.onclick = () => { V.tab = b.dataset.k; vRenderMain(); });
+  }
+  const list = all.filter(f => vKind(f) === V.tab);
+  if (!list.length) { grid.className = ""; grid.innerHTML = `<div class="vault-empty">${x.empty}</div>`; return; }
+  grid.className = "vault-grid" + (V.tab === "voice" || V.tab === "audio" ? " vault-rows" : "");
+  grid.innerHTML = "";
+  for (const f of list) {
+    const d = document.createElement("div"); d.className = "vault-item";
+    const nm = f.name.replace(/[<>&]/g, "");
+    const kb = f.size > 1048576 ? (f.size / 1048576).toFixed(1) + " MB" : Math.round(f.size / 1024) + " KB";
+    d.innerHTML = `<div class="ic">${V_ICON[vKind(f)] || "📄"}</div><div class="nm">${nm}<br><small>${kb}</small></div>`;
+    d.onclick = () => vOpenItem(f);
+    grid.appendChild(d);
+    if (f.tData) {
+      try { const t = await vDec(f.tIv, f.tData); const u = URL.createObjectURL(new Blob([t], { type: "image/jpeg" }));
+        d.innerHTML = `<img src="${u}" alt="">`; } catch (e) {}
+    }
+  }
+}
+async function vOpenItem(f) {
+  const x = VX(); const b = await vGet("blobs", f.id); if (!b) return;
+  const buf = await vDec(b.iv, b.data); const blob = new Blob([buf], { type: f.type || "application/octet-stream" });
+  vaultCloseView(); V.url = URL.createObjectURL(blob); V.cur = f;
+  const m = document.getElementById("vaultViewMedia");
+  m.innerHTML = f.kind === "image" ? `<img src="${V.url}">` : f.kind === "video" ? `<video src="${V.url}" controls playsinline autoplay></video>` : `<div style="font-size:64px">${V_ICON[f.kind]}</div><div style="margin:8px 0 14px;font-size:13px;opacity:.8">${f.name.replace(/[<>&]/g,"")}</div><audio src="${V.url}" controls autoplay></audio>`;
+  const sv = document.getElementById("vSave"); sv.href = V.url; sv.download = f.name; sv.innerText = x.save;
+  document.getElementById("vDel").innerText = x.del; document.getElementById("vBack").innerText = x.back;
+  document.getElementById("vDel").onclick = async () => {
+    if (!confirm(x.delAsk)) return;
+    await vDelete("files", f.id); await vDelete("blobs", f.id); vaultCloseView(); vRenderList();
+  };
+  document.getElementById("vaultView").classList.add("open");
+}
+function vaultCloseView() {
+  const v = document.getElementById("vaultView"); if (!v) return;
+  v.classList.remove("open"); document.getElementById("vaultViewMedia").innerHTML = "";
+  if (V.url) { URL.revokeObjectURL(V.url); V.url = null; }
+}
+async function vToggleRec() {
+  const x = VX(); const btn = document.getElementById("vRec"); const m2 = document.getElementById("vMsg2");
+  if (V.rec) { V.rec.stop(); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const chunks = []; const mr = new MediaRecorder(stream); V.rec = mr;
+    mr.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+    mr.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop()); V.rec = null;
+      const b = document.getElementById("vRec"); if (b) b.innerText = x.rec;
+      if (!V.key || !chunks.length) return;
+      const type = mr.mimeType || "audio/webm"; const blob = new Blob(chunks, { type });
+      const ext = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm";
+      const d = new Date(); const nm = "voice-" + d.toISOString().slice(0, 16).replace(/[:T]/g, "-") + "." + ext;
+      await vSaveFile(blob, nm, type.split(";")[0], "voice"); vRenderList();
+    };
+    mr.start(); btn.innerText = x.stop;
+  } catch (e) { m2.innerText = x.nomic; V.rec = null; }
+}
+</script>
 </body>
 </html>
