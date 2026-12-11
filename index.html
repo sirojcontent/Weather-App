@@ -2072,6 +2072,15 @@
     }
 
     // ===== Фоизҳо: абр / борон / туман / барф / жола / раъду барқ =====
+    // Агар модел «борон» гӯяд, вале миқдори боришот ~0 ва осмон асосан кушод бошад — ҳолати воқеиро аз рӯи абрнокӣ нишон медиҳем
+    function fixCode(rawCode, precip, cloud) {
+        const c = normCode(rawCode);
+        const isPrecip = (c >= 51 && c <= 67) || c === 80 || (c >= 71 && c <= 77) || c === 85;
+        if (!isPrecip || precip === undefined || precip === null || cloud === undefined || cloud === null) return rawCode;
+        const p = Number(precip), cl = Number(cloud);
+        if (!Number.isFinite(p) || !Number.isFinite(cl) || p >= 0.1) return rawCode;
+        return cl < 25 ? 1 : cl < 70 ? 2 : 3;
+    }
     function wxKind(rawCode) {
         const c = normCode(rawCode);
         if (c === 96 || c === 99) return "hail";
@@ -2608,7 +2617,7 @@
         }
 
         const activeTempRaw = cur.temperature_2m;
-        const activeCode = cur.weather_code;
+        const activeCode = fixCode(cur.weather_code, cur.precipitation, cur.cloud_cover);
         const tipCode = normCode(activeCode);
         const activeIsDay = cur.is_day;
 
@@ -2677,13 +2686,14 @@
                 const isNow = i === startIdx;
                 const label = isNow ? t.now : data.hourly.time[i].slice(11, 16);
                 const prob = data.hourly.precipitation_probability ? (data.hourly.precipitation_probability[i] ?? 0) : 0;
+                const hCode = fixCode(data.hourly.weather_code[i], data.hourly.precipitation ? data.hourly.precipitation[i] : undefined, data.hourly.cloud_cover ? data.hourly.cloud_cover[i] : undefined);
                 const card = document.createElement("div");
                 card.className = "hourly-item";
                 card.innerHTML = `
                     <span class="hourly-time">${label}</span>
-                    ${getWeatherSvg(data.hourly.weather_code[i], data.hourly.is_day ? data.hourly.is_day[i] : 1, "hourly-icon-svg")}
+                    ${getWeatherSvg(hCode, data.hourly.is_day ? data.hourly.is_day[i] : 1, "hourly-icon-svg")}
                     <span class="hourly-temp">${Math.round(data.hourly.temperature_2m[i])}°</span>
-                    <div class="wx-chips">${wxChips(data, [i], data.hourly.weather_code[i])}</div>
+                    <div class="wx-chips">${wxChips(data, [i], hCode)}</div>
                 `;
                 hourlyList.appendChild(card);
             }
@@ -2766,7 +2776,7 @@
             } catch (e) {}
         }
         try {
-            const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentLocation.lat}&longitude=${currentLocation.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,surface_pressure,wind_speed_10m,cloud_cover&hourly=temperature_2m,weather_code,is_day,precipitation_probability,cloud_cover,visibility,snowfall&forecast_days=7&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise,sunset&timezone=auto`;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${currentLocation.lat}&longitude=${currentLocation.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,surface_pressure,wind_speed_10m,cloud_cover,precipitation&hourly=temperature_2m,weather_code,is_day,precipitation_probability,precipitation,cloud_cover,visibility,snowfall&forecast_days=7&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise,sunset&timezone=auto`;
             const _c = new AbortController(); const _t = setTimeout(() => _c.abort(), 25000);
             const response = await fetch(url, { signal: _c.signal }); clearTimeout(_t);
             if (!response.ok) throw new Error("Network error");
