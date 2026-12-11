@@ -769,6 +769,13 @@
         .vault-rows .vault-item { aspect-ratio: auto; flex-direction: row; justify-content: flex-start; gap: 10px; padding: 10px 12px; text-align: start; }
         .vault-rows .vault-item .ic { font-size: 28px; }
         .vault-rows .vault-item .nm { margin: 0; font-size: 12.5px; max-height: none; opacity: .95; }
+        .paywall-backdrop { z-index: 1600 !important; }
+        .vault-pass { letter-spacing: 1px !important; font-size: 17px !important; }
+        .vault-warn { background: rgba(239,68,68,.15); color: #fca5a5; border-radius: 10px; padding: 8px 10px; font-size: 12.5px; line-height: 1.4; margin: 6px 0; text-align: start; }
+        .vault-ack { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; text-align: start; margin: 8px 0; line-height: 1.35; }
+        .vault-ack input { width: 18px; height: 18px; margin: 1px 0 0; padding: 0; flex-shrink: 0; letter-spacing: normal; }
+        .vault-btn:disabled { opacity: .5; }
+        .vault-info { font-size: 12px; color: #fde68a; background: rgba(250,204,21,.1); border-radius: 10px; padding: 8px 10px; margin: 12px 0 6px; line-height: 1.4; }
         .paywall-modal {
             width: 100%;
             max-width: 410px;
@@ -2964,7 +2971,7 @@ window.addEventListener("load", () => {
 </div>
 <div class="vault-view" id="vaultView" onclick="if(event.target===this)vaultCloseView()">
   <div id="vaultViewMedia" style="width:100%;text-align:center"></div>
-  <div class="acts"><a id="vSave" download="">⬇</a><button class="del" id="vDel"></button><button id="vBack" onclick="vaultCloseView()"></button></div>
+  <div class="acts"><button id="vSave">⬇</button><button class="del" id="vDel"></button><button id="vBack" onclick="vaultCloseView()"></button></div>
 </div>
 
 <div class="gps-ask-backdrop" id="gpsAskBox">
@@ -2980,11 +2987,11 @@ window.addEventListener("load", () => {
 <script>
 // ===== Сейф: сурат, видео, овоз, мусиқӣ — рамзгузорӣ шуда, танҳо дар худи телефон =====
 const VT = {
- tg:{title:"Сейф",setPin:"Рамзи сейфро созед (камаш 4 рақам)",enterPin:"Рамзро ворид кунед",confirm:"Рамзро такрор кунед",ok:"Кушодан",create:"Сохтан",wrong:"Рамз нодуруст аст",mismatch:"Рамзҳо баробар нестанд",short:"Камаш 4 рақам",add:"➕ Илова",rec:"🎙 Сабти овоз",stop:"⏹ Қатъ",lock:"🔒 Қуфл",empty:"Сейф холӣ аст. Сурат, видео, овоз ё мусиқӣ илова кунед.",del:"Нест кардан",delAsk:"Ин файл нест карда шавад?",back:"Пушидан",save:"⬇ Боргирӣ",reset:"Рамзро фаромӯш кардед? (ҳамаи файлҳо нест мешаванд)",resetAsk:"Ҳамаи файлҳои сейф ПОК карда мешаванд. Идома медиҳед?",note:"Файлҳо рамзгузорӣ шуда, танҳо дар ҳамин телефон нигоҳ дошта мешаванд. Агар рамзро фаромӯш кунед ё маълумоти браузерро пок кунед, барқарор намешаванд.",big:"Файл аз 200МБ калон аст",saving:"Сабт шуда истодааст...",nomic:"Микрофон дастнорас аст"},
- fa:{title:"گاوصندوق",setPin:"رمز گاوصندوق را بسازید (حداقل ۴ رقم)",enterPin:"رمز را وارد کنید",confirm:"رمز را تکرار کنید",ok:"باز کردن",create:"ساختن",wrong:"رمز اشتباه است",mismatch:"رمزها یکسان نیستند",short:"حداقل ۴ رقم",add:"➕ افزودن",rec:"🎙 ضبط صدا",stop:"⏹ توقف",lock:"🔒 قفل",empty:"گاوصندوق خالی است. عکس، ویدیو، صدا یا موسیقی اضافه کنید.",del:"حذف",delAsk:"این فایل حذف شود؟",back:"بستن",save:"⬇ دانلود",reset:"رمز را فراموش کردید؟ (همه فایل‌ها حذف می‌شوند)",resetAsk:"همه فایل‌ها پاک می‌شوند. ادامه می‌دهید؟",note:"فایل‌ها رمزگذاری شده و فقط روی همین گوشی ذخیره می‌شوند. با فراموشی رمز یا پاک‌کردن داده‌های مرورگر قابل بازیابی نیستند.",big:"فایل بزرگ‌تر از ۲۰۰ مگابایت است",saving:"در حال ذخیره...",nomic:"میکروفون در دسترس نیست"},
- ru:{title:"Сейф",setPin:"Создайте пароль сейфа (минимум 4 цифры)",enterPin:"Введите пароль",confirm:"Повторите пароль",ok:"Открыть",create:"Создать",wrong:"Неверный пароль",mismatch:"Пароли не совпадают",short:"Минимум 4 цифры",add:"➕ Добавить",rec:"🎙 Запись голоса",stop:"⏹ Стоп",lock:"🔒 Закрыть",empty:"Сейф пуст. Добавьте фото, видео, голос или музыку.",del:"Удалить",delAsk:"Удалить этот файл?",back:"Закрыть",save:"⬇ Скачать",reset:"Забыли пароль? (все файлы будут удалены)",resetAsk:"ВСЕ файлы сейфа будут удалены. Продолжить?",note:"Файлы шифруются и хранятся только на этом телефоне. При потере пароля или очистке данных браузера восстановить их нельзя.",big:"Файл больше 200 МБ",saving:"Сохранение...",nomic:"Микрофон недоступен"},
- en:{title:"Vault",setPin:"Create a vault passcode (min 4 digits)",enterPin:"Enter passcode",confirm:"Repeat passcode",ok:"Unlock",create:"Create",wrong:"Wrong passcode",mismatch:"Passcodes don't match",short:"At least 4 digits",add:"➕ Add",rec:"🎙 Record voice",stop:"⏹ Stop",lock:"🔒 Lock",empty:"The vault is empty. Add photos, videos, voice or music.",del:"Delete",delAsk:"Delete this file?",back:"Close",save:"⬇ Download",reset:"Forgot passcode? (all files will be deleted)",resetAsk:"ALL vault files will be erased. Continue?",note:"Files are encrypted and stored only on this phone. If you forget the passcode or clear browser data they cannot be recovered.",big:"File is larger than 200 MB",saving:"Saving...",nomic:"Microphone unavailable"},
- zh:{title:"保险箱",setPin:"设置保险箱密码（至少4位数字）",enterPin:"输入密码",confirm:"再次输入密码",ok:"解锁",create:"创建",wrong:"密码错误",mismatch:"两次密码不一致",short:"至少4位数字",add:"➕ 添加",rec:"🎙 录音",stop:"⏹ 停止",lock:"🔒 锁定",empty:"保险箱是空的。请添加照片、视频、录音或音乐。",del:"删除",delAsk:"删除此文件？",back:"关闭",save:"⬇ 下载",reset:"忘记密码？（所有文件将被删除）",resetAsk:"保险箱中的所有文件将被清除。继续吗？",note:"文件经加密后仅保存在本手机上。忘记密码或清除浏览器数据后无法恢复。",big:"文件超过200MB",saving:"保存中...",nomic:"麦克风不可用"}
+ tg:{title:"Сейф",setPass:"Рамзи сейфро созед (камаш 6 аломат)",enterPass:"Рамзро ворид кунед",confirm:"Рамзро такрор кунед",ok:"Кушодан",create:"Сохтан",wrong:"Рамз нодуруст аст",mismatch:"Рамзҳо баробар нестанд",short:"Камаш 6 аломат лозим аст",weak:"Рамз хеле осон аст. Рамзи мураккабтар интихоб кунед",wait:"Хеле кӯшиши нодуруст. Интизор шавед: {s} сония",checking:"Санҷиш...",ack:"Мефаҳмам: агар рамзро фаромӯш кунам, файлҳоро ҳеҷ кас барқарор карда наметавонад",warnNew:"⚠️ Барқарорсозии рамз вуҷуд надорад. Рамзро фаромӯш кунед — файлҳо абадӣ дар сейф мемонанд.",need:"Тасдиқи боло лозим аст",add:"➕ Илова",rec:"🎙 Сабти овоз",stop:"⏹ Қатъ",lock:"🔒 Қуфл",empty:"Ин бахш холӣ аст.",del:"Нест кардан",delAsk:"Ин файл нест карда шавад?",back:"Пӯшидан",exp:"⬇ Баровардан",expInfo:"Баровардан аз сейф бо обунаи фаъол аст. Дидан ва шунидан дар дохили сейф ройгон.",note:"Файлҳо (ном ва мундариҷа) бо AES-256 рамзгузорӣ шуда, танҳо дар ҳамин телефон нигоҳ дошта мешаванд ва ба сервер намераванд. Агар маълумоти браузерро пок кунед, файлҳо гум мешаванд.",big:"Файл аз 200МБ калон аст",saving:"Сабт шуда истодааст...",nomic:"Микрофон дастнорас аст"},
+ fa:{title:"گاوصندوق",setPass:"رمز گاوصندوق را بسازید (حداقل ۶ نویسه)",enterPass:"رمز را وارد کنید",confirm:"رمز را تکرار کنید",ok:"باز کردن",create:"ساختن",wrong:"رمز اشتباه است",mismatch:"رمزها یکسان نیستند",short:"حداقل ۶ نویسه لازم است",weak:"رمز بسیار ساده است. رمز قوی‌تری انتخاب کنید",wait:"تلاش‌های اشتباه زیاد. صبر کنید: {s} ثانیه",checking:"در حال بررسی...",ack:"می‌دانم: اگر رمز را فراموش کنم هیچ‌کس نمی‌تواند فایل‌ها را بازیابی کند",warnNew:"⚠️ بازیابی رمز وجود ندارد. اگر فراموش کنید فایل‌ها برای همیشه در گاوصندوق می‌مانند.",need:"تأیید بالا لازم است",add:"➕ افزودن",rec:"🎙 ضبط صدا",stop:"⏹ توقف",lock:"🔒 قفل",empty:"این بخش خالی است.",del:"حذف",delAsk:"این فایل حذف شود؟",back:"بستن",exp:"⬇ خارج کردن",expInfo:"خارج کردن فایل از گاوصندوق با اشتراک فعال است. دیدن و شنیدن داخل گاوصندوق رایگان است.",note:"فایل‌ها (نام و محتوا) با AES-256 رمزگذاری شده و فقط روی همین گوشی ذخیره می‌شوند و به سرور نمی‌روند. با پاک‌کردن داده‌های مرورگر فایل‌ها از بین می‌روند.",big:"فایل بزرگ‌تر از ۲۰۰ مگابایت است",saving:"در حال ذخیره...",nomic:"میکروفون در دسترس نیست"},
+ ru:{title:"Сейф",setPass:"Создайте пароль сейфа (минимум 6 символов)",enterPass:"Введите пароль",confirm:"Повторите пароль",ok:"Открыть",create:"Создать",wrong:"Неверный пароль",mismatch:"Пароли не совпадают",short:"Нужно минимум 6 символов",weak:"Слишком простой пароль. Выберите посложнее",wait:"Слишком много попыток. Подождите: {s} сек.",checking:"Проверка...",ack:"Понимаю: если забуду пароль, никто не сможет восстановить файлы",warnNew:"⚠️ Восстановления пароля нет. Забудете пароль — файлы навсегда останутся в сейфе.",need:"Нужно подтвердить пункт выше",add:"➕ Добавить",rec:"🎙 Запись голоса",stop:"⏹ Стоп",lock:"🔒 Закрыть",empty:"Этот раздел пуст.",del:"Удалить",delAsk:"Удалить этот файл?",back:"Закрыть",exp:"⬇ Вывести",expInfo:"Вывод файлов из сейфа доступен с активной подпиской. Просмотр и прослушивание внутри сейфа бесплатны.",note:"Файлы (имена и содержимое) шифруются AES-256 и хранятся только на этом телефоне, на сервер не отправляются. При очистке данных браузера файлы будут потеряны.",big:"Файл больше 200 МБ",saving:"Сохранение...",nomic:"Микрофон недоступен"},
+ en:{title:"Vault",setPass:"Create a vault password (min 6 characters)",enterPass:"Enter password",confirm:"Repeat password",ok:"Unlock",create:"Create",wrong:"Wrong password",mismatch:"Passwords don't match",short:"At least 6 characters",weak:"Password is too easy. Choose a stronger one",wait:"Too many wrong attempts. Wait {s} s",checking:"Checking...",ack:"I understand: if I forget the password, nobody can recover my files",warnNew:"⚠️ There is no password recovery. If you forget it, your files stay in the vault forever.",need:"Please confirm the checkbox above",add:"➕ Add",rec:"🎙 Record voice",stop:"⏹ Stop",lock:"🔒 Lock",empty:"This section is empty.",del:"Delete",delAsk:"Delete this file?",back:"Close",exp:"⬇ Export",expInfo:"Exporting files out of the vault requires an active subscription. Viewing and listening inside the vault is free.",note:"Files (names and content) are encrypted with AES-256 and stored only on this phone; nothing is sent to a server. If you clear browser data the files are lost.",big:"File is larger than 200 MB",saving:"Saving...",nomic:"Microphone unavailable"},
+ zh:{title:"保险箱",setPass:"设置保险箱密码（至少6个字符）",enterPass:"输入密码",confirm:"再次输入密码",ok:"解锁",create:"创建",wrong:"密码错误",mismatch:"两次密码不一致",short:"至少需要6个字符",weak:"密码太简单，请换一个更强的",wait:"错误次数过多，请等待 {s} 秒",checking:"验证中...",ack:"我明白：忘记密码后任何人都无法恢复文件",warnNew:"⚠️ 密码无法找回。忘记密码，文件将永远留在保险箱中。",need:"请先勾选上面的确认",add:"➕ 添加",rec:"🎙 录音",stop:"⏹ 停止",lock:"🔒 锁定",empty:"此分类为空。",del:"删除",delAsk:"删除此文件？",back:"关闭",exp:"⬇ 导出",expInfo:"从保险箱导出文件需要有效订阅。在保险箱内查看和收听免费。",note:"文件（名称和内容）使用AES-256加密，仅保存在本手机上，不会上传到服务器。清除浏览器数据会导致文件丢失。",big:"文件超过200MB",saving:"保存中...",nomic:"麦克风不可用"}
 };
 const VTAB = {
  tg:{image:"Сурат",video:"Видео",voice:"Овоз",audio:"Мусиқӣ",addImg:"➕ Сурат илова",addVid:"➕ Видео илова",addAud:"➕ Мусиқӣ илова"},
@@ -2993,11 +3000,12 @@ const VTAB = {
  en:{image:"Photos",video:"Videos",voice:"Voice",audio:"Music",addImg:"➕ Add photos",addVid:"➕ Add videos",addAud:"➕ Add music"},
  zh:{image:"照片",video:"视频",voice:"录音",audio:"音乐",addImg:"➕ 添加照片",addVid:"➕ 添加视频",addAud:"➕ 添加音乐"}
 };
+const VX = () => VT[currentLang] || VT.tg;
 const VXT = () => VTAB[currentLang] || VTAB.tg;
 const vKind = (f) => (f.kind === "audio" && /^voice-/.test(f.name)) ? "voice" : f.kind;
-const VX = () => VT[currentLang] || VT.tg;
-const V = { tab: "image", key: null, db: null, rec: null, url: null, cur: null };
-const enc = new TextEncoder();
+const V = { tab: "image", key: null, db: null, rec: null, url: null, cur: null, items: {}, urls: [], pending: null, busy: false };
+const enc = new TextEncoder(), dec = new TextDecoder();
+const V_ITER = 600000, V_ITER_LEGACY = 200000;
 
 function vOpenDB() {
   if (V.db) return Promise.resolve(V.db);
@@ -3019,14 +3027,19 @@ const vGet = (s, k) => vTx(s, "readonly", st => st.get(k));
 const vPut = (s, v) => vTx(s, "readwrite", st => st.put(v));
 const vDelete = (s, k) => vTx(s, "readwrite", st => st.delete(k));
 const vAll = (s) => vTx(s, "readonly", st => st.getAll());
-const vClear = (s) => vTx(s, "readwrite", st => st.clear());
 
-async function vDerive(pin, salt) {
-  const base = await crypto.subtle.importKey("raw", enc.encode(pin), "PBKDF2", false, ["deriveKey"]);
-  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 200000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+async function vDerive(pass, salt, iterations) {
+  const base = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
 }
 async function vEnc(buf) { const iv = crypto.getRandomValues(new Uint8Array(12)); const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, V.key, buf); return { iv, data }; }
 async function vDec(iv, data) { return crypto.subtle.decrypt({ name: "AES-GCM", iv }, V.key, data); }
+
+// Ҳимояи зидди тахмин: пас аз 3 хатои пай дар пай — таъхир, ҳар дафъа дучанд
+async function vGuardGet() { try { return (await vGet("meta", "guard")) || { k: "guard", fails: 0, until: 0 }; } catch (e) { return { k: "guard", fails: 0, until: 0 }; } }
+function vDelay(fails) { return fails < 3 ? 0 : Math.min(3600, 15 * Math.pow(2, fails - 3)); }
+const V_COMMON = ["123456","1234567","12345678","123456789","111111","000000","123123","654321","qwerty","password","abc123","121212","112233","666666","888888","987654","555555","222222","333333","444444","777777","999999","010101","pass123","qwerty123"];
+function vWeak(p) { return new Set(p.split("")).size < 3 || V_COMMON.includes(p.toLowerCase()); }
 
 async function openVault() {
   document.getElementById("vaultBox").classList.add("open");
@@ -3034,53 +3047,76 @@ async function openVault() {
   if (V.key) return vRenderMain();
   let meta = null;
   try { meta = await vGet("meta", "auth"); } catch (e) {}
-  vRenderPin(!meta);
+  vRenderPass(!meta);
 }
 function vaultClose() {
-  V.key = null; vaultCloseView();
+  V.key = null; V.items = {}; vaultCloseView();
+  V.urls.forEach(u => URL.revokeObjectURL(u)); V.urls = [];
   if (V.rec) { try { V.rec.stop(); } catch (e) {} }
+  const b = document.getElementById("vBody"); if (b) b.innerHTML = "";
   document.getElementById("vaultBox").classList.remove("open");
 }
 document.addEventListener("visibilitychange", () => { if (document.hidden && V.key) vaultClose(); });
 
-function vRenderPin(isNew) {
+function vRenderPass(isNew) {
   const x = VX();
   document.getElementById("vTitle").innerText = "🔒 " + x.title;
   document.getElementById("vLock").innerText = "✕";
   document.getElementById("vBody").innerHTML = `
     <div class="vault-pin"><div class="big">🔒</div>
-      <div style="font-weight:700">${isNew ? x.setPin : x.enterPin}</div>
-      <input id="vPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
-      ${isNew ? `<input id="vPin2" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="${x.confirm}" style="letter-spacing:2px;font-size:16px">` : ""}
+      <div style="font-weight:700">${isNew ? x.setPass : x.enterPass}</div>
+      <input id="vPin" class="vault-pass" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64">
+      ${isNew ? `<input id="vPin2" class="vault-pass" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" placeholder="${x.confirm}">
+        <div class="vault-warn">${x.warnNew}</div>
+        <label class="vault-ack"><input type="checkbox" id="vAck"> <span>${x.ack}</span></label>` : ""}
       <div class="vault-msg" id="vMsg"></div>
       <button class="vault-btn" id="vGo">${isNew ? x.create : x.ok}</button>
-      ${isNew ? "" : `<button class="vault-link" id="vReset">${x.reset}</button>`}
     </div>`;
-  const msg = (t) => document.getElementById("vMsg").innerText = t;
-  document.getElementById("vGo").onclick = async () => {
-    const pin = document.getElementById("vPin").value.trim();
-    if (!/^\d{4,12}$/.test(pin)) return msg(x.short);
+  const msg = (t) => { const e = document.getElementById("vMsg"); if (e) e.innerText = t; };
+  let timer = null;
+  const showWait = async () => {
+    const g = await vGuardGet(); const left = Math.ceil((g.until - Date.now()) / 1000);
+    const btn = document.getElementById("vGo"); if (!btn) return clearInterval(timer);
+    if (left > 0) { msg(x.wait.replace("{s}", left)); btn.disabled = true; }
+    else { btn.disabled = false; if (timer) { clearInterval(timer); timer = null; msg(""); } }
+  };
+  if (!isNew) { showWait(); timer = setInterval(showWait, 1000); }
+  const go = async () => {
+    if (V.busy) return;
+    const pass = document.getElementById("vPin").value;
+    if (isNew) {
+      if (pass.length < 6) return msg(x.short);
+      if (vWeak(pass)) return msg(x.weak);
+      if (pass !== document.getElementById("vPin2").value) return msg(x.mismatch);
+      if (!document.getElementById("vAck").checked) return msg(x.need);
+    } else if (!pass) return;
+    V.busy = true; msg(x.checking); document.getElementById("vGo").disabled = true;
     try {
       if (isNew) {
-        if (pin !== document.getElementById("vPin2").value.trim()) return msg(x.mismatch);
         const salt = crypto.getRandomValues(new Uint8Array(16));
-        V.key = await vDerive(pin, salt);
+        V.key = await vDerive(pass, salt, V_ITER);
         const c = await vEnc(enc.encode("vault-ok"));
-        await vPut("meta", { k: "auth", salt, iv: c.iv, check: c.data });
+        await vPut("meta", { k: "auth", v: 2, iter: V_ITER, salt, iv: c.iv, check: c.data });
+        await vPut("meta", { k: "guard", fails: 0, until: 0 });
       } else {
+        const g = await vGuardGet();
+        if (g.until > Date.now()) { V.busy = false; return showWait(); }
         const m = await vGet("meta", "auth");
-        const key = await vDerive(pin, m.salt);
-        try { await crypto.subtle.decrypt({ name: "AES-GCM", iv: m.iv }, key, m.check); } catch (e) { return msg(x.wrong); }
-        V.key = key;
+        const key = await vDerive(pass, m.salt, m.iter || V_ITER_LEGACY);
+        try { await crypto.subtle.decrypt({ name: "AES-GCM", iv: m.iv }, key, m.check); }
+        catch (e) {
+          g.fails = (g.fails || 0) + 1; g.until = Date.now() + vDelay(g.fails) * 1000; await vPut("meta", g);
+          V.busy = false; document.getElementById("vGo").disabled = false; document.getElementById("vPin").value = "";
+          msg(x.wrong); return showWait();
+        }
+        V.key = key; g.fails = 0; g.until = 0; await vPut("meta", g);
       }
-      vRenderMain();
-    } catch (e) { msg(String(e && e.message || e)); }
+      pass && (document.getElementById("vPin").value = "");
+      V.busy = false; vRenderMain();
+    } catch (e) { V.busy = false; const b = document.getElementById("vGo"); if (b) b.disabled = false; msg(String(e && e.message || e)); }
   };
-  const rs = document.getElementById("vReset");
-  if (rs) rs.onclick = async () => {
-    if (!confirm(x.resetAsk)) return;
-    await vClear("files"); await vClear("blobs"); await vClear("meta"); vRenderPin(true);
-  };
+  document.getElementById("vGo").onclick = go;
+  document.getElementById("vPin").onkeydown = (e) => { if (e.key === "Enter") go(); };
 }
 
 const V_ICON = { image: "🖼️", video: "🎬", audio: "🎵", voice: "🎙" };
@@ -3092,12 +3128,11 @@ async function vRenderMain() {
   const addLbl = { image: tb.addImg, video: tb.addVid, audio: tb.addAud }[V.tab];
   document.getElementById("vBody").innerHTML = `
     <div class="vault-tabs" id="vTabs"></div>
-    <div class="vault-tools">${V.tab === "voice"
-      ? `<button id="vRec" class="rec">${x.rec}</button>`
-      : `<button id="vAdd">${addLbl}</button>`}</div>
+    <div class="vault-tools">${V.tab === "voice" ? `<button id="vRec" class="rec">${x.rec}</button>` : `<button id="vAdd">${addLbl}</button>`}</div>
     <input type="file" id="vFile" ${accept ? `accept="${accept}"` : ""} multiple style="display:none">
     <div class="vault-msg" id="vMsg2" style="color:#93c5fd"></div>
     <div class="vault-grid" id="vGrid"></div>
+    <div class="vault-info">${x.expInfo}</div>
     <div class="vault-note">${x.note}</div>`;
   const addBtn = document.getElementById("vAdd");
   if (addBtn) addBtn.onclick = () => document.getElementById("vFile").click();
@@ -3125,50 +3160,69 @@ async function vThumb(file) {
     return await blob.arrayBuffer();
   } catch (e) { return null; }
 }
+// Ном, намуд ва андозаи файл ҳам рамзгузорӣ мешавад
 async function vSaveFile(blob, name, type, forceKind) {
   const kind = forceKind || (type.startsWith("image/") ? "image" : type.startsWith("video/") ? "video" : "audio");
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const body = await vEnc(await blob.arrayBuffer());
-  const rec = { id, name, type, kind, size: blob.size, date: Date.now() };
+  const mt = await vEnc(enc.encode(JSON.stringify({ name, type, kind, size: blob.size, date: Date.now() })));
+  const rec = { id, mIv: mt.iv, mData: mt.data };
   if (kind === "image") { const t = await vThumb(blob); if (t) { const te = await vEnc(t); rec.tIv = te.iv; rec.tData = te.data; } }
   await vPut("blobs", { id, iv: body.iv, data: body.data });
   await vPut("files", rec);
 }
+async function vLoadAll() {
+  const raw = await vAll("files"); const out = [];
+  for (const r of raw) {
+    try {
+      if (r.mData) { const m = JSON.parse(dec.decode(await vDec(r.mIv, r.mData))); out.push({ id: r.id, tIv: r.tIv, tData: r.tData, ...m }); }
+      else if (r.name !== undefined) { // файлҳои кӯҳна: метамаълумотро ҳозир рамзгузорӣ мекунем
+        const m = { name: r.name, type: r.type, kind: r.kind, size: r.size, date: r.date };
+        const mt = await vEnc(enc.encode(JSON.stringify(m)));
+        await vPut("files", { id: r.id, mIv: mt.iv, mData: mt.data, tIv: r.tIv, tData: r.tData });
+        out.push({ id: r.id, tIv: r.tIv, tData: r.tData, ...m });
+      }
+    } catch (e) {}
+  }
+  return out.sort((a, b) => b.date - a.date);
+}
 async function vRenderList() {
   const x = VX(), tb = VXT(); const grid = document.getElementById("vGrid"); if (!grid) return;
-  const all = (await vAll("files")).sort((a, b) => b.date - a.date);
+  const all = await vLoadAll();
+  V.items = {}; all.forEach(f => V.items[f.id] = f);
   const cnt = { image: 0, video: 0, voice: 0, audio: 0 };
   all.forEach(f => { const k = vKind(f); if (cnt[k] !== undefined) cnt[k]++; });
   const tabs = document.getElementById("vTabs");
   if (tabs) {
     tabs.innerHTML = ["image", "video", "voice", "audio"].map(k =>
-      `<button class="${V.tab === k ? "on" : ""}" data-k="${k}"><span>${V_ICON[k === "audio" ? "audio" : k]}</span>${tb[k]}<i>${cnt[k]}</i></button>`).join("");
+      `<button class="${V.tab === k ? "on" : ""}" data-k="${k}"><span>${V_ICON[k]}</span>${tb[k]}<i>${cnt[k]}</i></button>`).join("");
     tabs.querySelectorAll("button").forEach(b => b.onclick = () => { V.tab = b.dataset.k; vRenderMain(); });
   }
   const list = all.filter(f => vKind(f) === V.tab);
-  if (!list.length) { grid.className = ""; grid.innerHTML = `<div class="vault-empty">${x.empty}</div>`; return; }
+  if (!list.length) { grid.className = ""; grid.innerHTML = `<div class="vault-empty">${x.empty}</div>`; vTryPending(); return; }
   grid.className = "vault-grid" + (V.tab === "voice" || V.tab === "audio" ? " vault-rows" : "");
   grid.innerHTML = "";
   for (const f of list) {
     const d = document.createElement("div"); d.className = "vault-item";
-    const nm = f.name.replace(/[<>&]/g, "");
+    const nm = f.name.replace(/[<>&"]/g, "");
     const kb = f.size > 1048576 ? (f.size / 1048576).toFixed(1) + " MB" : Math.round(f.size / 1024) + " KB";
     d.innerHTML = `<div class="ic">${V_ICON[vKind(f)] || "📄"}</div><div class="nm">${nm}<br><small>${kb}</small></div>`;
     d.onclick = () => vOpenItem(f);
     grid.appendChild(d);
     if (f.tData) {
-      try { const t = await vDec(f.tIv, f.tData); const u = URL.createObjectURL(new Blob([t], { type: "image/jpeg" }));
+      try { const t = await vDec(f.tIv, f.tData); const u = URL.createObjectURL(new Blob([t], { type: "image/jpeg" })); V.urls.push(u);
         d.innerHTML = `<img src="${u}" alt="">`; } catch (e) {}
     }
   }
+  vTryPending();
 }
 async function vOpenItem(f) {
   const x = VX(); const b = await vGet("blobs", f.id); if (!b) return;
   const buf = await vDec(b.iv, b.data); const blob = new Blob([buf], { type: f.type || "application/octet-stream" });
   vaultCloseView(); V.url = URL.createObjectURL(blob); V.cur = f;
   const m = document.getElementById("vaultViewMedia");
-  m.innerHTML = f.kind === "image" ? `<img src="${V.url}">` : f.kind === "video" ? `<video src="${V.url}" controls playsinline autoplay></video>` : `<div style="font-size:64px">${V_ICON[f.kind]}</div><div style="margin:8px 0 14px;font-size:13px;opacity:.8">${f.name.replace(/[<>&]/g,"")}</div><audio src="${V.url}" controls autoplay></audio>`;
-  const sv = document.getElementById("vSave"); sv.href = V.url; sv.download = f.name; sv.innerText = x.save;
+  m.innerHTML = f.kind === "image" ? `<img src="${V.url}">` : f.kind === "video" ? `<video src="${V.url}" controls controlsList="nodownload" playsinline autoplay></video>` : `<div style="font-size:64px">${V_ICON[f.kind] || "🎵"}</div><div style="margin:8px 0 14px;font-size:13px;opacity:.8">${f.name.replace(/[<>&"]/g,"")}</div><audio src="${V.url}" controls controlsList="nodownload" autoplay></audio>`;
+  const sv = document.getElementById("vSave"); sv.innerText = x.exp; sv.onclick = () => vExport(f);
   document.getElementById("vDel").innerText = x.del; document.getElementById("vBack").innerText = x.back;
   document.getElementById("vDel").onclick = async () => {
     if (!confirm(x.delAsk)) return;
@@ -3181,6 +3235,32 @@ function vaultCloseView() {
   v.classList.remove("open"); document.getElementById("vaultViewMedia").innerHTML = "";
   if (V.url) { URL.revokeObjectURL(V.url); V.url = null; }
 }
+
+// ===== Баровардан аз сейф: танҳо бо обунаи фаъол (VIP). Ба ғайр аз ин равзанаи обуна кушода мешавад =====
+function vIsPaid() { try { return getSubscriptionState().status === "vip"; } catch (e) { return false; } }
+async function vExport(f) {
+  if (!vIsPaid()) { V.pending = f.id; openPaywall(false); return; }
+  const b = await vGet("blobs", f.id); if (!b) return;
+  const buf = await vDec(b.iv, b.data);
+  const url = URL.createObjectURL(new Blob([buf], { type: f.type || "application/octet-stream" }));
+  const a = document.createElement("a"); a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+function vTryPending() {
+  if (!V.pending || !V.key || !vIsPaid()) return;
+  const f = V.items[V.pending]; V.pending = null;
+  if (f) vExport(f);
+}
+// Пас аз пардохт/фаъолсозӣ (пӯшидани равзанаи обуна) — баровардан худкор давом мекунад
+(function () {
+  const orig = window.closePaywall;
+  if (typeof orig !== "function") return;
+  window.closePaywall = function () {
+    orig.apply(this, arguments);
+    setTimeout(() => { if (vIsPaid()) vTryPending(); else V.pending = null; }, 300);
+  };
+})();
+
 async function vToggleRec() {
   const x = VX(); const btn = document.getElementById("vRec"); const m2 = document.getElementById("vMsg2");
   if (V.rec) { V.rec.stop(); return; }
