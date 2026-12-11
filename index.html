@@ -1933,6 +1933,13 @@
             return;
         }
 
+        const lk = await guardRemaining(SUBSTORE);
+        if (lk.locked) {
+            msgEl.className = "paywall-msg err";
+            msgEl.innerText = lk.offline ? GT().net : GT().wait.replace("{t}", guardFmt(lk.ms));
+            return;
+        }
+
         btn.disabled = true;
         msgEl.className = "paywall-msg";
         msgEl.innerText = "...";
@@ -1962,8 +1969,12 @@
         if (!result.ok || !result.sub) {
             msgEl.className = "paywall-msg err";
             msgEl.innerText = result.error === "used" ? t.pwUsedCode : t.pwInvalidCode;
+            const g = await guardFail(SUBSTORE);
+            const nx = await guardRemaining(SUBSTORE);
+            if (nx.locked) msgEl.innerText += " — " + (nx.offline ? GT().net : GT().wait.replace("{t}", guardFmt(nx.ms)));
             return;
         }
+        await guardReset(SUBSTORE);
 
         const days = Number(result.days);
         saveServerState(result.sub);
@@ -3035,9 +3046,74 @@ async function vDerive(pass, salt, iterations) {
 async function vEnc(buf) { const iv = crypto.getRandomValues(new Uint8Array(12)); const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, V.key, buf); return { iv, data }; }
 async function vDec(iv, data) { return crypto.subtle.decrypt({ name: "AES-GCM", iv }, V.key, data); }
 
-// Ҳимояи зидди тахмин: пас аз 3 хатои пай дар пай — таъхир, ҳар дафъа дучанд
-async function vGuardGet() { try { return (await vGet("meta", "guard")) || { k: "guard", fails: 0, until: 0 }; } catch (e) { return { k: "guard", fails: 0, until: 0 }; } }
-function vDelay(fails) { return fails < 3 ? 0 : Math.min(3600, 15 * Math.pow(2, fails - 3)); }
+// ===== Ҳимояи зидди тахмин (барои сейф ва рамзи обуна) =====
+// Хатои 1: 10 сония, 2: 10 сония, 3: 1 рӯз, 4: 1 моҳ, 5: 1 сол, 6+: 100 сол. Пас аз рамзи дуруст ҳисоб аз нав оғоз мешавад.
+const GUARD_STEPS = [10, 10, 86400, 30 * 86400, 365 * 86400, 100 * 365 * 86400];
+const guardDur = (f) => GUARD_STEPS[Math.min(Math.max(f, 1), GUARD_STEPS.length) - 1];
+const GUARD_EMPTY = () => ({ k: "guard", fails: 0, dur: 0, until: 0, mode: "" });
+let _srv = null, _srvFail = 0;
+// Вақти сервер (барои қуфлҳои ≥1 рӯз) — то бо тағйири соати телефон гузаштан имконнопазир бошад
+async function guardServerNow() {
+  if (_srv && Date.now() - _srv.at < 30000) return _srv.t + (Date.now() - _srv.at);
+  if (Date.now() - _srvFail < 5000) return null;
+  try {
+    const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 6000);
+    const r = await fetch(SERVER_URL + "/status", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: getDeviceId() }), signal: ctrl.signal });
+    clearTimeout(tm);
+    const j = await r.json(); const t = Number(j && j.serverNow);
+    const val = Number.isFinite(t) && t > 0 ? t : Date.now();
+    _srv = { t: val, at: Date.now() }; return val;
+  } catch (e) { _srvFail = Date.now(); return null; }
+}
+async function guardFail(store) {
+  const g = Object.assign(GUARD_EMPTY(), await store.get());
+  g.fails = (g.fails || 0) + 1; g.dur = guardDur(g.fails);
+  if (g.dur < 86400) { g.mode = "local"; g.until = Date.now() + g.dur * 1000; }
+  else { const sn = await guardServerNow(); if (sn !== null) { g.mode = "server"; g.until = sn + g.dur * 1000; } else { g.mode = "pending"; g.until = 0; } }
+  await store.set(g); return g;
+}
+async function guardReset(store) { await store.set(GUARD_EMPTY()); }
+// Бармегардонад {locked, ms, offline}
+async function guardRemaining(store) {
+  const g = Object.assign(GUARD_EMPTY(), await store.get());
+  if (!g.mode && g.until > Date.now()) { g.mode = "local"; g.dur = Math.ceil((g.until - Date.now()) / 1000); }   // сабти кӯҳна
+  if (!g.mode || !g.dur) return { locked: false, ms: 0 };
+  let left;
+  if (g.mode === "local") {
+    left = g.until - Date.now();
+    if (left > g.dur * 1000 + 60000) { left = g.dur * 1000; g.until = Date.now() + left; await store.set(g); }   // соат ба қафо партофта шуд
+  } else {
+    const sn = await guardServerNow();
+    if (sn === null) return { locked: true, ms: Infinity, offline: true };
+    if (g.mode === "pending") { g.mode = "server"; g.until = sn + g.dur * 1000; await store.set(g); }
+    left = g.until - sn;
+  }
+  if (left <= 0) { g.dur = 0; g.until = 0; g.mode = ""; await store.set(g); return { locked: false, ms: 0 }; }
+  return { locked: true, ms: left };
+}
+const GUARD_U = { tg: ["сония", "дақиқа", "соат", "рӯз", "сол"], fa: ["ثانیه", "دقیقه", "ساعت", "روز", "سال"], ru: ["сек.", "мин.", "ч.", "дн.", "лет"], en: ["s", "min", "h", "days", "years"], zh: ["秒", "分钟", "小时", "天", "年"] };
+function guardFmt(ms) {
+  const u = GUARD_U[currentLang] || GUARD_U.tg; const sec = Math.ceil(ms / 1000);
+  if (sec < 60) return sec + " " + u[0];
+  if (sec < 3600) return Math.ceil(sec / 60) + " " + u[1];
+  if (sec < 86400) return Math.ceil(sec / 3600) + " " + u[2];
+  const d = Math.ceil(sec / 86400);
+  return d >= 730 ? Math.floor(d / 365) + " " + u[4] : d + " " + u[3];
+}
+const GUARD_TXT = {
+  tg: { wait: "Хеле кӯшиши нодуруст. Интизор шавед: {t}", net: "Барои санҷиши вақт ба интернет пайваст шавед (қуфл фаъол аст)", info: "Рамзи нодуруст: 10 сония → 10 сония → 1 рӯз → 1 моҳ → 1 сол → 100 сол. Бодиққат ворид кунед!", show: "Нишон додани рамз" },
+  fa: { wait: "تلاش اشتباه زیاد. صبر کنید: {t}", net: "برای بررسی زمان به اینترنت وصل شوید (قفل فعال است)", info: "رمز اشتباه: ۱۰ ثانیه ← ۱۰ ثانیه ← ۱ روز ← ۱ ماه ← ۱ سال ← ۱۰۰ سال. با دقت وارد کنید!", show: "نمایش رمز" },
+  ru: { wait: "Слишком много неверных попыток. Подождите: {t}", net: "Подключитесь к интернету для проверки времени (блокировка активна)", info: "Неверный пароль: 10 сек → 10 сек → 1 день → 1 месяц → 1 год → 100 лет. Вводите внимательно!", show: "Показать пароль" },
+  en: { wait: "Too many wrong attempts. Wait: {t}", net: "Connect to the internet to verify the time (lock is active)", info: "Wrong password: 10 s → 10 s → 1 day → 1 month → 1 year → 100 years. Type carefully!", show: "Show password" },
+  zh: { wait: "错误次数过多，请等待：{t}", net: "请联网以校验时间（锁定生效中）", info: "密码错误：10秒 → 10秒 → 1天 → 1个月 → 1年 → 100年。请仔细输入！", show: "显示密码" }
+};
+const GT = () => GUARD_TXT[currentLang] || GUARD_TXT.tg;
+const VSTORE = { get: vGuardGet, set: (g) => vPut("meta", g) };
+async function vGuardGet() { try { return (await vGet("meta", "guard")) || GUARD_EMPTY(); } catch (e) { return GUARD_EMPTY(); } }
+const SUBSTORE = {
+  get: async () => { try { return JSON.parse(localStorage.getItem("sub_code_guard")) || GUARD_EMPTY(); } catch (e) { return GUARD_EMPTY(); } },
+  set: async (g) => { try { localStorage.setItem("sub_code_guard", JSON.stringify(g)); } catch (e) {} }
+};
 const V_COMMON = ["123456","1234567","12345678","123456789","111111","000000","123123","654321","qwerty","password","abc123","121212","112233","666666","888888","987654","555555","222222","333333","444444","777777","999999","010101","pass123","qwerty123"];
 function vWeak(p) { return new Set(p.split("")).size < 3 || V_COMMON.includes(p.toLowerCase()); }
 
@@ -3067,18 +3143,21 @@ function vRenderPass(isNew) {
       <div style="font-weight:700">${isNew ? x.setPass : x.enterPass}</div>
       <input id="vPin" class="vault-pass" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64">
       ${isNew ? `<input id="vPin2" class="vault-pass" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" placeholder="${x.confirm}">
-        <div class="vault-warn">${x.warnNew}</div>
+        <div class="vault-warn">${x.warnNew}<br>${GT().info}</div>
         <label class="vault-ack"><input type="checkbox" id="vAck"> <span>${x.ack}</span></label>` : ""}
+      <label class="vault-ack"><input type="checkbox" id="vShow"> <span>${GT().show}</span></label>
+      ${isNew ? "" : `<div class="vault-warn" style="font-size:11.5px">${GT().info}</div>`}
       <div class="vault-msg" id="vMsg"></div>
       <button class="vault-btn" id="vGo">${isNew ? x.create : x.ok}</button>
     </div>`;
   const msg = (t) => { const e = document.getElementById("vMsg"); if (e) e.innerText = t; };
   let timer = null;
   const showWait = async () => {
-    const g = await vGuardGet(); const left = Math.ceil((g.until - Date.now()) / 1000);
     const btn = document.getElementById("vGo"); if (!btn) return clearInterval(timer);
-    if (left > 0) { msg(x.wait.replace("{s}", left)); btn.disabled = true; }
+    const r = await guardRemaining(VSTORE);
+    if (r.locked) { msg(r.offline ? GT().net : GT().wait.replace("{t}", guardFmt(r.ms))); btn.disabled = true; }
     else { btn.disabled = false; if (timer) { clearInterval(timer); timer = null; msg(""); } }
+    return r;
   };
   if (!isNew) { showWait(); timer = setInterval(showWait, 1000); }
   const go = async () => {
@@ -3097,24 +3176,26 @@ function vRenderPass(isNew) {
         V.key = await vDerive(pass, salt, V_ITER);
         const c = await vEnc(enc.encode("vault-ok"));
         await vPut("meta", { k: "auth", v: 2, iter: V_ITER, salt, iv: c.iv, check: c.data });
-        await vPut("meta", { k: "guard", fails: 0, until: 0 });
+        await vPut("meta", GUARD_EMPTY());
       } else {
-        const g = await vGuardGet();
-        if (g.until > Date.now()) { V.busy = false; return showWait(); }
+        const r0 = await guardRemaining(VSTORE);
+        if (r0.locked) { V.busy = false; if (!timer) timer = setInterval(showWait, 1000); return showWait(); }
         const m = await vGet("meta", "auth");
         const key = await vDerive(pass, m.salt, m.iter || V_ITER_LEGACY);
         try { await crypto.subtle.decrypt({ name: "AES-GCM", iv: m.iv }, key, m.check); }
         catch (e) {
-          g.fails = (g.fails || 0) + 1; g.until = Date.now() + vDelay(g.fails) * 1000; await vPut("meta", g);
+          await guardFail(VSTORE);
           V.busy = false; document.getElementById("vGo").disabled = false; document.getElementById("vPin").value = "";
-          msg(x.wrong); return showWait();
+          msg(x.wrong); if (!timer) timer = setInterval(showWait, 1000);
+          setTimeout(showWait, 900); return;
         }
-        V.key = key; g.fails = 0; g.until = 0; await vPut("meta", g);
+        V.key = key; await guardReset(VSTORE);
       }
       pass && (document.getElementById("vPin").value = "");
       V.busy = false; vRenderMain();
     } catch (e) { V.busy = false; const b = document.getElementById("vGo"); if (b) b.disabled = false; msg(String(e && e.message || e)); }
   };
+  document.getElementById("vShow").onchange = (e) => { ["vPin", "vPin2"].forEach(id => { const el = document.getElementById(id); if (el) el.type = e.target.checked ? "text" : "password"; }); };
   document.getElementById("vGo").onclick = go;
   document.getElementById("vPin").onkeydown = (e) => { if (e.key === "Enter") go(); };
 }
