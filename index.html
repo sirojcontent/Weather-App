@@ -2066,7 +2066,9 @@
         };
 
         let inner;
-        if (code === 0) {
+        if (code === 1051) {
+            inner = (isDay ? sunSmall : moonSmall) + `<g class="wx-drift">${cl("#F1F5F9")}</g><g stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"><line class="wx-drop" x1="27" y1="48" x2="25.5" y2="53"/><line class="wx-drop" style="animation-delay:.5s" x1="37" y1="48" x2="35.5" y2="53"/></g>`;
+        } else if (code === 0) {
             inner = isDay ? sunFull : moonFull;
         } else if (code === 1 || code === 2) {
             inner = (isDay ? sunSmall : moonSmall) + `<g class="wx-drift">${cl("#F1F5F9")}</g>`;
@@ -2090,15 +2092,16 @@
     }
 
     // ===== Фоизҳо: абр / борон / туман / барф / жола / раъду барқ =====
-    // Агар модел «борон» гӯяд, вале миқдори боришот ~0 ва осмон асосан кушод бошад — ҳолати воқеиро аз рӯи абрнокӣ нишон медиҳем
-    function fixCode(rawCode, precip, cloud) {
+    // Модел «борон» мегӯяд, вале миқдори боришот ~0 ва абрнокӣ кам аст — ин ҳолат номаълум аст (борони хеле сабук ё ҳеҷ чиз).
+    // Мо онро пинҳон намекунем ва иваз намекунем: иконкаи омехта (офтоб+абр+қатраҳои кам) нишон медиҳем.
+    function wxUncertain(rawCode, precip, cloud) {
         const c = normCode(rawCode);
-        const isPrecip = (c >= 51 && c <= 67) || c === 80 || (c >= 71 && c <= 77) || c === 85;
-        if (!isPrecip || precip === undefined || precip === null || cloud === undefined || cloud === null) return rawCode;
+        const isRain = (c >= 51 && c <= 67) || c === 80;
+        if (!isRain || precip === undefined || precip === null || cloud === undefined || cloud === null) return false;
         const p = Number(precip), cl = Number(cloud);
-        if (!Number.isFinite(p) || !Number.isFinite(cl) || p >= 0.1) return rawCode;
-        return cl < 25 ? 1 : cl < 70 ? 2 : 3;
+        return Number.isFinite(p) && Number.isFinite(cl) && p < 0.1 && cl < 70;
     }
+    const MIX_TXT = { tg: "Қисман абрнок, борони майда мумкин", fa: "نیمه‌ابری، احتمال باران ریز", ru: "Переменная облачность, возможна морось", en: "Partly cloudy, light drizzle possible", zh: "局部多云，可能有毛毛雨" };
     function wxKind(rawCode) {
         const c = normCode(rawCode);
         if (c === 96 || c === 99) return "hail";
@@ -2635,7 +2638,8 @@
         }
 
         const activeTempRaw = cur.temperature_2m;
-        const activeCode = fixCode(cur.weather_code, cur.precipitation, cur.cloud_cover);
+        const activeCode = cur.weather_code;
+        const mixedNow = wxUncertain(cur.weather_code, cur.precipitation, cur.cloud_cover);
         const tipCode = normCode(activeCode);
         const activeIsDay = cur.is_day;
 
@@ -2669,11 +2673,11 @@
         }
         document.getElementById("uvDayVal").innerText = `UV${uvVal} • ${dayLenStr}`;
 
-        document.getElementById("weatherIcon").innerHTML = getWeatherSvg(activeCode, activeIsDay, "main-icon-svg");
-        document.getElementById("weatherCondition").innerText = t.codes[activeCode] || t.codes[2];
+        document.getElementById("weatherIcon").innerHTML = getWeatherSvg(mixedNow ? 1051 : activeCode, activeIsDay, "main-icon-svg");
+        document.getElementById("weatherCondition").innerText = mixedNow ? (MIX_TXT[currentLang] || MIX_TXT.tg) : (t.codes[activeCode] || t.codes[2]);
 
         updateDynamicBackground(activeTempRaw, activeIsDay);
-        updateWeatherEffects(activeCode, activeIsDay);
+        updateWeatherEffects(mixedNow ? 2 : activeCode, activeIsDay);
 
         const tipEl = document.getElementById("smartTip");
         let tipText = t.tipMild;
@@ -2704,14 +2708,16 @@
                 const isNow = i === startIdx;
                 const label = isNow ? t.now : data.hourly.time[i].slice(11, 16);
                 const prob = data.hourly.precipitation_probability ? (data.hourly.precipitation_probability[i] ?? 0) : 0;
-                const hCode = fixCode(data.hourly.weather_code[i], data.hourly.precipitation ? data.hourly.precipitation[i] : undefined, data.hourly.cloud_cover ? data.hourly.cloud_cover[i] : undefined);
+                const hRaw = data.hourly.weather_code[i];
+                const hMix = wxUncertain(hRaw, data.hourly.precipitation ? data.hourly.precipitation[i] : undefined, data.hourly.cloud_cover ? data.hourly.cloud_cover[i] : undefined);
+                const hCode = hMix ? 1051 : hRaw;
                 const card = document.createElement("div");
                 card.className = "hourly-item";
                 card.innerHTML = `
                     <span class="hourly-time">${label}</span>
                     ${getWeatherSvg(hCode, data.hourly.is_day ? data.hourly.is_day[i] : 1, "hourly-icon-svg")}
                     <span class="hourly-temp">${Math.round(data.hourly.temperature_2m[i])}°</span>
-                    <div class="wx-chips">${wxChips(data, [i], hCode)}</div>
+                    <div class="wx-chips">${wxChips(data, [i], hRaw)}</div>
                 `;
                 hourlyList.appendChild(card);
             }
