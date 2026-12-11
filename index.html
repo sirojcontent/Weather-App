@@ -2041,8 +2041,14 @@
         }
 
         gpsCheckInProgress = true;
+        const myReq = ++gpsReqId;
+        clearTimeout(gpsWatchdog);
+        // «Нет, спасибо» дар равзанаи Google callback-ро барнамегардонад — пас худамон баъди 5 сония қатъ мекунем
+        gpsWatchdog = setTimeout(() => { if (myReq === gpsReqId && gpsCheckInProgress) gpsFailed(); }, 5000);
         navigator.geolocation.getCurrentPosition(
             async (pos) => {
+                if (myReq !== gpsReqId) return;
+                clearTimeout(gpsWatchdog);
                 gpsCheckInProgress = false;
                 gpsGotFix = true;
                 gpsLastFailed = false;
@@ -2081,20 +2087,35 @@
                     renderSavedPlaces();
                 }
             },
-            () => {
-                gpsCheckInProgress = false;
-                gpsLastFailed = true;
-                if (!currentLocation && fallbackLocation) {
-                    currentLocation = fallbackLocation;
-                    document.getElementById("cityName").innerText = currentLocation.name;
-                    document.getElementById("countryName").innerText = currentLocation.country || "";
-                    renderSavedPlaces();
-                    updateFavButton();
-                    fetchWeather();
-                } else if (!currentLocation) detectLocationByIp();
-            },
-            { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
+            () => { if (myReq === gpsReqId) gpsFailed(); },
+            { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
         );
+    }
+
+    let gpsReqId = 0, gpsWatchdog = null;
+    function gpsFailed() {
+        clearTimeout(gpsWatchdog);
+        gpsCheckInProgress = false;   // тугмаҳо ҳамеша озод мемонанд
+        gpsLastFailed = true;
+        // Баъди 2 сония рӯйхат/обуҳаво бояд пайдо шавад, ҳатто бе GPS
+        setTimeout(showFallbackNow, 2000);
+    }
+    function showFallbackNow() {
+        renderSavedPlaces();
+        if (currentLocation) { updateFavButton(); return; }
+        if (fallbackLocation) {
+            currentLocation = fallbackLocation;
+            document.getElementById("cityName").innerText = currentLocation.name;
+            document.getElementById("countryName").innerText = currentLocation.country || "";
+            updateFavButton();
+            fetchWeather();
+        } else if (typeof savedPlaces !== "undefined" && savedPlaces.length) {
+            currentLocation = savedPlaces[0];
+            document.getElementById("cityName").innerText = currentLocation.name;
+            document.getElementById("countryName").innerText = currentLocation.country || "";
+            updateFavButton();
+            fetchWeather();
+        } else detectLocationByIp();
     }
 
 
@@ -2143,12 +2164,19 @@
     function hideGpsAsk() { document.getElementById("gpsAskBox").classList.remove("open"); }
     function gpsAskYes() {
         // Дархост дар дохили худи зеркунӣ (барои равзанаи система), модал кушода мемонад
+        gpsGotFix = false; gpsLastFailed = true;
+        stopGpsWatch();
         requestGpsNow(true);
         startGpsWatch();
+        const x = GPS_ASK_TXT[currentLang] || GPS_ASK_TXT.tg;
+        document.getElementById("gpsAskText").innerText = x[1];
+        // Баъди 5 сония: агар GPS ёфт нашуд — роҳнамо нишон медиҳем, тугма ҳамеша боз кор мекунад
         setTimeout(() => {
             if (gpsGotFix && !gpsLastFailed) return;
+            gpsCheckInProgress = false;
             document.getElementById("gpsAskText").innerText = GPS_HELP_TXT[currentLang] || GPS_HELP_TXT.tg;
-        }, 2500);
+            showFallbackNow();
+        }, 5000);
     }
     document.addEventListener("visibilitychange", () => {
         if (!document.hidden && !gpsGotFix) { gpsCheckInProgress = false; checkGpsAndUpdateLocation(true); startGpsWatch(); }
@@ -2157,6 +2185,7 @@
     function requestGpsNow(enableAuto = true) {
         if (enableAuto) setPreferGps(true);
         gpsCheckInProgress = false;
+        gpsReqId++; clearTimeout(gpsWatchdog);
         checkGpsAndUpdateLocation(true);
         startGpsWatch();
     }
@@ -2165,7 +2194,8 @@
         // Кашидани экран ба поён = ҳамон қуввати тугмаи 📍 (дархости GPS бо равзанаи телефон)
         requestGpsNow(true);
         if (!gpsGotFix || gpsLastFailed) setTimeout(showGpsAsk, 1500);
-        if (currentLocation) await fetchWeather();
+        if (currentLocation) { try { await fetchWeather(); } catch (e) {} }
+        else setTimeout(showFallbackNow, 2000);
     }
 
     function isSamePlace(a, b) {
@@ -2590,12 +2620,13 @@
         const container = document.getElementById("appContainer");
         const indicator = document.getElementById("ptrIndicator");
         const svg = document.getElementById("ptrSvg");
-        const THRESHOLD = 68;
+        const THRESHOLD = 45;
         let startY = 0, pullDistance = 0, isPulling = false, isRefreshing = false;
 
         container.addEventListener("touchstart", (e) => {
             if (isRefreshing || document.getElementById("paywallBackdrop").classList.contains("open")) return;
             if (e.target && e.target.closest(".hourly-scroll")) return;
+            if (document.getElementById("gpsAskBox").classList.contains("open")) return;
             if (container.scrollTop <= 0 && e.touches.length === 1) {
                 startY = e.touches[0].clientY;
                 pullDistance = 0;
@@ -2671,6 +2702,7 @@
         }
         requestGpsNow(true); // ҳангоми кушодан: дархости GPS (агар хомӯш бошад — равзанаи телефон)
         startGpsWatch(); // интизори GPS: ҳамин ки фаъол шуд, макон худкор ёфта мешавад
+        setTimeout(showFallbackNow, 2000); // баъди 2 сония: рӯйхат/обуҳаво ҳатман пайдо мешавад
         setTimeout(showGpsAsk, 2000); // сонияи 2: агар GPS ёфт нашуд — равзанаи иҷозат
         // Агар то сонияи 6 макон ёфт нашуд — обуҳаворо аз рӯи IP нишон медиҳем (GPS баъдтар дақиқ мекунад)
         setTimeout(() => { if (!currentLocation) detectLocationByIp(); }, 6000);
