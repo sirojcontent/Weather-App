@@ -776,6 +776,23 @@
         .vault-ack input { width: 18px; height: 18px; margin: 1px 0 0; padding: 0; flex-shrink: 0; letter-spacing: normal; }
         .vault-btn:disabled { opacity: .5; }
         .vault-info { font-size: 12px; color: #fde68a; background: rgba(250,204,21,.1); border-radius: 10px; padding: 8px 10px; margin: 12px 0 6px; line-height: 1.4; }
+        .vault-edit { display: none; position: fixed; inset: 0; z-index: 1450; background: #0f1115; color: #f3f4f6; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); }
+        .vault-edit.open { display: flex; }
+        .vault-edit-body { flex: 1; overflow-y: auto; padding: 14px; }
+        .vault-edit-btns { display: flex; gap: 8px; padding: 10px 14px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid rgba(255,255,255,.1); }
+        .vault-edit-btns button { flex: 1; border: none; border-radius: 12px; padding: 12px 6px; font-size: 14px; font-weight: 700; color: #fff; background: #334155; cursor: pointer; }
+        .vault-edit-btns button:first-child { background: #1f6feb; }
+        .vault-edit-btns button.del { background: #dc2626; }
+        .vault-field { width: 100%; box-sizing: border-box; padding: 12px; margin-bottom: 8px; font-size: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: #1b1e25; color: #fff; font-family: inherit; }
+        .vault-fieldrow { display: flex; gap: 6px; align-items: flex-start; }
+        .vault-fieldrow .vault-field { flex: 1; }
+        .vault-fieldrow button { border: none; border-radius: 10px; background: #334155; color: #fff; padding: 11px 10px; font-size: 14px; cursor: pointer; }
+        .vault-gen { width: 100%; border: none; border-radius: 12px; padding: 11px; background: #0e7490; color: #fff; font-weight: 700; margin-bottom: 8px; cursor: pointer; }
+        .vault-tools button.on { background: #1f6feb; } .vault-tools button:not(.on) { background: #334155; }
+        .vault-bio { background: rgba(255,255,255,.06); border-radius: 12px; padding: 10px 12px; margin: 12px 0 4px; }
+        .vault-bio-t { font-weight: 700; font-size: 13.5px; margin-bottom: 8px; }
+        .vault-bio button { width: 100%; border: none; border-radius: 10px; padding: 10px; background: #1f6feb; color: #fff; font-weight: 700; font-size: 13.5px; cursor: pointer; margin-top: 4px; }
+        .vault-tabs { grid-template-columns: repeat(4, 1fr) !important; }
         .paywall-modal {
             width: 100%;
             max-width: 410px;
@@ -3107,7 +3124,30 @@ const VTAB = {
  zh:{image:"照片",video:"视频",voice:"录音",audio:"音乐",addImg:"➕ 添加照片",addVid:"➕ 添加视频",addAud:"➕ 添加音乐"}
 };
 const VX = () => VT[currentLang] || VT.tg;
-const VXT = () => VTAB[currentLang] || VTAB.tg;
+const VN = {
+ tg:{doc:"Ҳуҷҷат",note:"Ёддошт",pass:"Парол",addDoc:"➕ Ҳуҷҷат илова",addNote:"➕ Ёддошти нав",addPass:"➕ Парол / Корт",docHint:"Ин файлро дар дохили сейф дидан мумкин нест. Барои кушодан онро берун баред (бо обуна).",
+   save:"💾 Сабт",close:"Пӯшидан",tTitle:"Сарлавҳа",tText:"Матн...",login:"🔑 Логин",card:"💳 Корт",fTitle:"Ном (масалан Telegram, Бонк)",fUser:"Логин / телефон",fPass:"Парол",fSite:"Сайт / барнома",fNote:"Эзоҳ",fHolder:"Соҳиби корт",fNumber:"Рақами корт",fExp:"Мӯҳлат (ММ/СС)",fCvv:"CVV",
+   show:"👁",copy:"📋",copied:"Нусха шуд (30 сонияи дигар тоза мешавад)",gen:"🎲 Парол сохтан",
+   bioTitle:"👆 Кушодан бо ангушт/чеҳра",bioOn:"✅ Фаъол — ғайрифаъол кардан",bioOff:"👆 Фаъол кардан",bioAsk:"Барои фаъол кардан рамзи сейфро ворид кунед",bioGo:"Тасдиқ",bioBtn:"👆 Бо ангушт/чеҳра кушодан",bioOkMsg:"Фаъол шуд",bioFail:"Ба кор наомад ё бекор карда шуд",bioNo:"Дар ин дастгоҳ дастгирӣ намешавад",bioNote:"Рамз боқӣ мемонад. Ангушт/чеҳра танҳо роҳи иловагӣ аст."},
+ fa:{doc:"مدارک",note:"یادداشت",pass:"رمزها",addDoc:"➕ افزودن مدرک",addNote:"➕ یادداشت جدید",addPass:"➕ رمز / کارت",docHint:"این فایل را نمی‌توان داخل گاوصندوق دید. برای باز کردن آن را خارج کنید (با اشتراک).",
+   save:"💾 ذخیره",close:"بستن",tTitle:"عنوان",tText:"متن...",login:"🔑 ورود",card:"💳 کارت",fTitle:"نام (مثلاً تلگرام، بانک)",fUser:"نام کاربری / تلفن",fPass:"رمز",fSite:"سایت / برنامه",fNote:"توضیح",fHolder:"صاحب کارت",fNumber:"شماره کارت",fExp:"انقضا (ماه/سال)",fCvv:"CVV",
+   show:"👁",copy:"📋",copied:"کپی شد (۳۰ ثانیه دیگر پاک می‌شود)",gen:"🎲 ساخت رمز",
+   bioTitle:"👆 باز کردن با اثر انگشت/چهره",bioOn:"✅ فعال — غیرفعال کردن",bioOff:"👆 فعال کردن",bioAsk:"برای فعال‌سازی رمز گاوصندوق را وارد کنید",bioGo:"تأیید",bioBtn:"👆 باز کردن با اثر انگشت/چهره",bioOkMsg:"فعال شد",bioFail:"انجام نشد یا لغو شد",bioNo:"در این دستگاه پشتیبانی نمی‌شود",bioNote:"رمز باقی می‌ماند. اثر انگشت/چهره فقط راه کمکی است."},
+ ru:{doc:"Документы",note:"Заметки",pass:"Пароли",addDoc:"➕ Добавить документ",addNote:"➕ Новая заметка",addPass:"➕ Пароль / Карта",docHint:"Этот файл нельзя открыть внутри сейфа. Чтобы открыть, выведите его (с подпиской).",
+   save:"💾 Сохранить",close:"Закрыть",tTitle:"Заголовок",tText:"Текст...",login:"🔑 Логин",card:"💳 Карта",fTitle:"Название (напр. Telegram, Банк)",fUser:"Логин / телефон",fPass:"Пароль",fSite:"Сайт / приложение",fNote:"Заметка",fHolder:"Владелец карты",fNumber:"Номер карты",fExp:"Срок (ММ/ГГ)",fCvv:"CVV",
+   show:"👁",copy:"📋",copied:"Скопировано (буфер очистится через 30 с)",gen:"🎲 Создать пароль",
+   bioTitle:"👆 Вход по отпечатку/лицу",bioOn:"✅ Включено — отключить",bioOff:"👆 Включить",bioAsk:"Для включения введите пароль сейфа",bioGo:"Подтвердить",bioBtn:"👆 Открыть по отпечатку/лицу",bioOkMsg:"Включено",bioFail:"Не получилось или отменено",bioNo:"Не поддерживается на этом устройстве",bioNote:"Пароль остаётся. Отпечаток/лицо — лишь дополнительный способ."},
+ en:{doc:"Docs",note:"Notes",pass:"Passwords",addDoc:"➕ Add document",addNote:"➕ New note",addPass:"➕ Password / Card",docHint:"This file can't be opened inside the vault. Export it to open it (subscription).",
+   save:"💾 Save",close:"Close",tTitle:"Title",tText:"Text...",login:"🔑 Login",card:"💳 Card",fTitle:"Name (e.g. Telegram, Bank)",fUser:"Username / phone",fPass:"Password",fSite:"Website / app",fNote:"Note",fHolder:"Card holder",fNumber:"Card number",fExp:"Expiry (MM/YY)",fCvv:"CVV",
+   show:"👁",copy:"📋",copied:"Copied (clipboard clears in 30 s)",gen:"🎲 Generate password",
+   bioTitle:"👆 Unlock with fingerprint/face",bioOn:"✅ On — turn off",bioOff:"👆 Turn on",bioAsk:"Enter your vault password to enable",bioGo:"Confirm",bioBtn:"👆 Unlock with fingerprint/face",bioOkMsg:"Enabled",bioFail:"Failed or cancelled",bioNo:"Not supported on this device",bioNote:"The password stays. Fingerprint/face is only an extra way in."},
+ zh:{doc:"文档",note:"笔记",pass:"密码",addDoc:"➕ 添加文档",addNote:"➕ 新笔记",addPass:"➕ 密码 / 银行卡",docHint:"此文件无法在保险箱内打开。请导出后打开（需订阅）。",
+   save:"💾 保存",close:"关闭",tTitle:"标题",tText:"内容...",login:"🔑 账号",card:"💳 银行卡",fTitle:"名称（如 Telegram、银行）",fUser:"用户名 / 手机",fPass:"密码",fSite:"网站 / 应用",fNote:"备注",fHolder:"持卡人",fNumber:"卡号",fExp:"有效期（月/年）",fCvv:"CVV",
+   show:"👁",copy:"📋",copied:"已复制（30秒后清除剪贴板）",gen:"🎲 生成密码",
+   bioTitle:"👆 指纹/面部解锁",bioOn:"✅ 已开启 — 关闭",bioOff:"👆 开启",bioAsk:"请输入保险箱密码以开启",bioGo:"确认",bioBtn:"👆 指纹/面部解锁",bioOkMsg:"已开启",bioFail:"失败或已取消",bioNo:"此设备不支持",bioNote:"密码仍然保留。指纹/面部仅为附加方式。"}
+};
+
+const VXT = () => Object.assign({}, VTAB[currentLang] || VTAB.tg, VN[currentLang] || VN.tg);
 const vKind = (f) => (f.kind === "audio" && /^voice-/.test(f.name)) ? "voice" : f.kind;
 const V = { tab: "image", key: null, db: null, rec: null, url: null, cur: null, items: {}, urls: [], pending: null, busy: false };
 const enc = new TextEncoder(), dec = new TextDecoder();
@@ -3134,10 +3174,12 @@ const vPut = (s, v) => vTx(s, "readwrite", st => st.put(v));
 const vDelete = (s, k) => vTx(s, "readwrite", st => st.delete(k));
 const vAll = (s) => vTx(s, "readonly", st => st.getAll());
 
-async function vDerive(pass, salt, iterations) {
-  const base = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
-  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+async function vDeriveBits(pass, salt, iterations) {
+  const base = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveBits"]);
+  return crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations, hash: "SHA-256" }, base, 256);
 }
+const vKeyFromBits = (bits) => crypto.subtle.importKey("raw", bits, "AES-GCM", false, ["encrypt", "decrypt"]);
+async function vDerive(pass, salt, iterations) { return vKeyFromBits(await vDeriveBits(pass, salt, iterations)); }
 async function vEnc(buf) { const iv = crypto.getRandomValues(new Uint8Array(12)); const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, V.key, buf); return { iv, data }; }
 async function vDec(iv, data) { return crypto.subtle.decrypt({ name: "AES-GCM", iv }, V.key, data); }
 
@@ -3244,6 +3286,7 @@ function vRenderPass(isNew) {
       ${isNew ? "" : `<div class="vault-warn" style="font-size:11.5px">${GT().info}</div>`}
       <div class="vault-msg" id="vMsg"></div>
       <button class="vault-btn" id="vGo">${isNew ? x.create : x.ok}</button>
+      <div id="vBioWrap"></div>
     </div>`;
   const msg = (t) => { const e = document.getElementById("vMsg"); if (e) e.innerText = t; };
   let timer = null;
@@ -3292,32 +3335,41 @@ function vRenderPass(isNew) {
   };
   document.getElementById("vShow").onchange = (e) => { ["vPin", "vPin2"].forEach(id => { const el = document.getElementById(id); if (el) el.type = e.target.checked ? "text" : "password"; }); };
   document.getElementById("vGo").onclick = go;
+  if (!isNew) vBioInit();
   document.getElementById("vPin").onkeydown = (e) => { if (e.key === "Enter") go(); };
 }
 
-const V_ICON = { image: "🖼️", video: "🎬", audio: "🎵", voice: "🎙" };
+const V_ICON = { image: "🖼️", video: "🎬", audio: "🎵", voice: "🎙", doc: "📄", note: "📝", pass: "🔑" };
 async function vRenderMain() {
   const x = VX(), tb = VXT();
   document.getElementById("vTitle").innerText = "🔓 " + x.title;
   document.getElementById("vLock").innerText = x.lock;
-  const accept = { image: "image/*", video: "video/*", audio: "audio/*" }[V.tab];
-  const addLbl = { image: tb.addImg, video: tb.addVid, audio: tb.addAud }[V.tab];
+  const accept = { image: "image/*", video: "video/*", audio: "audio/*", doc: "" }[V.tab];
+  const addLbl = { image: tb.addImg, video: tb.addVid, audio: tb.addAud, doc: tb.addDoc }[V.tab];
+  const toolsHtml = V.tab === "voice" ? `<button id="vRec" class="rec">${x.rec}</button>`
+    : V.tab === "note" ? `<button id="vAddNote">${tb.addNote}</button>`
+    : V.tab === "pass" ? `<button id="vAddPass">${tb.addPass}</button>`
+    : `<button id="vAdd">${addLbl}</button>`;
   document.getElementById("vBody").innerHTML = `
     <div class="vault-tabs" id="vTabs"></div>
-    <div class="vault-tools">${V.tab === "voice" ? `<button id="vRec" class="rec">${x.rec}</button>` : `<button id="vAdd">${addLbl}</button>`}</div>
+    <div class="vault-tools">${toolsHtml}</div>
     <input type="file" id="vFile" ${accept ? `accept="${accept}"` : ""} multiple style="display:none">
     <div class="vault-msg" id="vMsg2" style="color:#93c5fd"></div>
     <div class="vault-grid" id="vGrid"></div>
+    <div id="vBioRow"></div>
     <div class="vault-info">${x.expInfo}</div>
     <div class="vault-note">${x.note}</div>`;
   const addBtn = document.getElementById("vAdd");
   if (addBtn) addBtn.onclick = () => document.getElementById("vFile").click();
+  const addN = document.getElementById("vAddNote"); if (addN) addN.onclick = () => vEditNote(null);
+  const addP = document.getElementById("vAddPass"); if (addP) addP.onclick = () => vEditPass(null);
+  vRenderBioRow();
   document.getElementById("vFile").onchange = async (e) => {
     const m2 = document.getElementById("vMsg2");
     for (const f of e.target.files) {
       if (f.size > 200 * 1024 * 1024) { m2.innerText = f.name + ": " + x.big; continue; }
       m2.innerText = x.saving + " " + f.name;
-      try { await vSaveFile(f, f.name, f.type || ({ image: "image/jpeg", video: "video/mp4", audio: "audio/mpeg" }[V.tab])); } catch (err) { m2.innerText = String(err && err.message || err); }
+      try { await vSaveFile(f, f.name, f.type || ({ image: "image/jpeg", video: "video/mp4", audio: "audio/mpeg", doc: "application/octet-stream" }[V.tab]), V.tab === "doc" ? "doc" : undefined); } catch (err) { m2.innerText = String(err && err.message || err); }
     }
     e.target.value = ""; m2.innerText = ""; vRenderList();
   };
@@ -3343,7 +3395,7 @@ async function vSaveFile(blob, name, type, forceKind) {
   const body = await vEnc(await blob.arrayBuffer());
   const mt = await vEnc(enc.encode(JSON.stringify({ name, type, kind, size: blob.size, date: Date.now() })));
   const rec = { id, mIv: mt.iv, mData: mt.data };
-  if (kind === "image") { const t = await vThumb(blob); if (t) { const te = await vEnc(t); rec.tIv = te.iv; rec.tData = te.data; } }
+  if (kind === "image" || (kind === "doc" && type.startsWith("image/"))) { const t = await vThumb(blob); if (t) { const te = await vEnc(t); rec.tIv = te.iv; rec.tData = te.data; } }
   await vPut("blobs", { id, iv: body.iv, data: body.data });
   await vPut("files", rec);
 }
@@ -3366,23 +3418,24 @@ async function vRenderList() {
   const x = VX(), tb = VXT(); const grid = document.getElementById("vGrid"); if (!grid) return;
   const all = await vLoadAll();
   V.items = {}; all.forEach(f => V.items[f.id] = f);
-  const cnt = { image: 0, video: 0, voice: 0, audio: 0 };
+  const cnt = { image: 0, video: 0, voice: 0, audio: 0, doc: 0, note: 0, pass: 0 };
   all.forEach(f => { const k = vKind(f); if (cnt[k] !== undefined) cnt[k]++; });
   const tabs = document.getElementById("vTabs");
   if (tabs) {
-    tabs.innerHTML = ["image", "video", "voice", "audio"].map(k =>
+    tabs.innerHTML = ["image", "video", "voice", "audio", "doc", "note", "pass"].map(k =>
       `<button class="${V.tab === k ? "on" : ""}" data-k="${k}"><span>${V_ICON[k]}</span>${tb[k]}<i>${cnt[k]}</i></button>`).join("");
     tabs.querySelectorAll("button").forEach(b => b.onclick = () => { V.tab = b.dataset.k; vRenderMain(); });
   }
   const list = all.filter(f => vKind(f) === V.tab);
   if (!list.length) { grid.className = ""; grid.innerHTML = `<div class="vault-empty">${x.empty}</div>`; vTryPending(); return; }
-  grid.className = "vault-grid" + (V.tab === "voice" || V.tab === "audio" ? " vault-rows" : "");
+  grid.className = "vault-grid" + (["voice", "audio", "doc", "note", "pass"].includes(V.tab) ? " vault-rows" : "");
   grid.innerHTML = "";
   for (const f of list) {
     const d = document.createElement("div"); d.className = "vault-item";
     const nm = f.name.replace(/[<>&"]/g, "");
     const kb = f.size > 1048576 ? (f.size / 1048576).toFixed(1) + " MB" : Math.round(f.size / 1024) + " KB";
-    d.innerHTML = `<div class="ic">${V_ICON[vKind(f)] || "📄"}</div><div class="nm">${nm}<br><small>${kb}</small></div>`;
+    const ico = f.kind === "pass" ? (f.sub === "card" ? "💳" : "🔑") : (V_ICON[vKind(f)] || "📄");
+    d.innerHTML = `<div class="ic">${ico}</div><div class="nm">${nm}${f.kind === "note" || f.kind === "pass" ? "" : `<br><small>${kb}</small>`}</div>`;
     d.onclick = () => vOpenItem(f);
     grid.appendChild(d);
     if (f.tData) {
@@ -3393,11 +3446,13 @@ async function vRenderList() {
   vTryPending();
 }
 async function vOpenItem(f) {
+  if (f.kind === "note") return vEditNote(f);
+  if (f.kind === "pass") return vEditPass(f);
   const x = VX(); const b = await vGet("blobs", f.id); if (!b) return;
   const buf = await vDec(b.iv, b.data); const blob = new Blob([buf], { type: f.type || "application/octet-stream" });
   vaultCloseView(); V.url = URL.createObjectURL(blob); V.cur = f;
   const m = document.getElementById("vaultViewMedia");
-  m.innerHTML = f.kind === "image" ? `<img src="${V.url}">` : f.kind === "video" ? `<video src="${V.url}" controls controlsList="nodownload" playsinline autoplay></video>` : `<div style="font-size:64px">${V_ICON[f.kind] || "🎵"}</div><div style="margin:8px 0 14px;font-size:13px;opacity:.8">${f.name.replace(/[<>&"]/g,"")}</div><audio src="${V.url}" controls controlsList="nodownload" autoplay></audio>`;
+  m.innerHTML = (f.kind === "image" || (f.kind === "doc" && (f.type || "").startsWith("image/"))) ? `<img src="${V.url}">` : f.kind === "video" ? `<video src="${V.url}" controls controlsList="nodownload" playsinline autoplay></video>` : f.kind === "doc" ? `<div style="font-size:64px">📄</div><div style="margin:8px 0;font-size:13px">${f.name.replace(/[<>&"]/g,"")}</div><div style="font-size:12px;opacity:.7;max-width:300px;margin:0 auto 6px">${VXT().docHint}</div>` : `<div style="font-size:64px">${V_ICON[f.kind] || "🎵"}</div><div style="margin:8px 0 14px;font-size:13px;opacity:.8">${f.name.replace(/[<>&"]/g,"")}</div><audio src="${V.url}" controls controlsList="nodownload" autoplay></audio>`;
   const sv = document.getElementById("vSave"); sv.innerText = x.exp; sv.onclick = () => vExport(f);
   document.getElementById("vDel").innerText = x.del; document.getElementById("vBack").innerText = x.back;
   document.getElementById("vDel").onclick = async () => {
@@ -3415,11 +3470,13 @@ function vaultCloseView() {
 // ===== Баровардан аз сейф: танҳо бо обунаи фаъол (VIP). Ба ғайр аз ин равзанаи обуна кушода мешавад =====
 function vIsPaid() { try { return getSubscriptionState().status === "vip"; } catch (e) { return false; } }
 async function vExport(f) {
+  if (f.kind === "pass") return;   // паролҳо ва картаҳо берун бароварда намешаванд
   if (!vIsPaid()) { V.pending = f.id; openPaywall(false); return; }
   const b = await vGet("blobs", f.id); if (!b) return;
-  const buf = await vDec(b.iv, b.data);
-  const url = URL.createObjectURL(new Blob([buf], { type: f.type || "application/octet-stream" }));
-  const a = document.createElement("a"); a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+  let buf = await vDec(b.iv, b.data), mime = f.type || "application/octet-stream", fname = f.name;
+  if (f.kind === "note") { const o = JSON.parse(dec.decode(buf)); buf = enc.encode((o.title ? o.title + "\n\n" : "") + (o.text || "")); mime = "text/plain"; fname = (f.name || "note") + ".txt"; }
+  const url = URL.createObjectURL(new Blob([buf], { type: mime }));
+  const a = document.createElement("a"); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 function vTryPending() {
@@ -3436,6 +3493,189 @@ function vTryPending() {
     setTimeout(() => { if (vIsPaid()) vTryPending(); else V.pending = null; }, 300);
   };
 })();
+
+
+// ===== Ёддоштҳо, паролҳо/картаҳо =====
+async function vSaveText(kind, name, obj, id, sub) {
+  const bytes = enc.encode(JSON.stringify(obj));
+  id = id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 7));
+  const body = await vEnc(bytes);
+  const mt = await vEnc(enc.encode(JSON.stringify({ name, type: "application/json", kind, size: bytes.length, date: Date.now(), sub: sub || "" })));
+  await vPut("blobs", { id, iv: body.iv, data: body.data });
+  await vPut("files", { id, mIv: mt.iv, mData: mt.data });
+  return id;
+}
+function vEditEl() {
+  let el = document.getElementById("vaultEdit");
+  if (!el) { el = document.createElement("div"); el.id = "vaultEdit"; el.className = "vault-edit"; document.body.appendChild(el); }
+  return el;
+}
+function vEditClose() { const el = document.getElementById("vaultEdit"); if (el) { el.classList.remove("open"); el.innerHTML = ""; } }
+const vEl = (tag, props, ...kids) => { const e = document.createElement(tag); Object.assign(e, props || {}); kids.forEach(k => e.append(k)); return e; };
+async function vClip(text) {
+  const n = VXT();
+  try { await navigator.clipboard.writeText(text); const m = document.getElementById("vEditMsg"); if (m) m.innerText = n.copied; setTimeout(() => { try { navigator.clipboard.writeText(""); } catch (e) {} }, 30000); } catch (e) {}
+}
+async function vEditNote(f) {
+  const n = VXT(), x = VX(); let o = { title: "", text: "" };
+  if (f) { const b = await vGet("blobs", f.id); o = JSON.parse(dec.decode(await vDec(b.iv, b.data))); }
+  const el = vEditEl(); el.innerHTML = "";
+  const title = vEl("input", { className: "vault-field", placeholder: n.tTitle, value: o.title || "", maxLength: 120 });
+  const text = vEl("textarea", { className: "vault-field", placeholder: n.tText, value: o.text || "" }); text.style.minHeight = "50vh";
+  const msg = vEl("div", { className: "vault-msg", id: "vEditMsg" });
+  const row = vEl("div", { className: "vault-edit-btns" });
+  const save = vEl("button", { innerText: n.save }); save.onclick = async () => {
+    if (!title.value.trim() && !text.value.trim()) return;
+    await vSaveText("note", title.value.trim() || text.value.trim().slice(0, 30), { title: title.value.trim(), text: text.value }, f && f.id);
+    vEditClose(); vRenderList();
+  };
+  row.append(save);
+  if (f) {
+    const ex = vEl("button", { innerText: x.exp }); ex.onclick = () => vExport(f); row.append(ex);
+    const del = vEl("button", { innerText: x.del, className: "del" }); del.onclick = async () => { if (!confirm(x.delAsk)) return; await vDelete("files", f.id); await vDelete("blobs", f.id); vEditClose(); vRenderList(); }; row.append(del);
+  }
+  const cl = vEl("button", { innerText: n.close }); cl.onclick = vEditClose; row.append(cl);
+  el.append(vEl("div", { className: "vault-edit-body" }, title, text, msg), row);
+  el.classList.add("open");
+}
+const PASS_FIELDS = {
+  login: [["fUser", "user", false], ["fPass", "password", true], ["fSite", "site", false], ["fNote", "note", false]],
+  card: [["fHolder", "holder", false], ["fNumber", "number", true], ["fExp", "exp", false], ["fCvv", "cvv", true], ["fNote", "note", false]]
+};
+function vRandPass(len = 16) {
+  const cs = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%&*?";
+  const a = crypto.getRandomValues(new Uint32Array(len)); return Array.from(a, v => cs[v % cs.length]).join("");
+}
+async function vEditPass(f) {
+  const n = VXT(), x = VX(); let o = { type: "login" };
+  if (f) { const b = await vGet("blobs", f.id); o = JSON.parse(dec.decode(await vDec(b.iv, b.data))); }
+  const el = vEditEl(); el.innerHTML = ""; const body = vEl("div", { className: "vault-edit-body" });
+  const state = { type: o.type || "login" }; const inputs = {};
+  const typeRow = vEl("div", { className: "vault-tools" });
+  const form = vEl("div", {});
+  const msg = vEl("div", { className: "vault-msg", id: "vEditMsg" });
+  const title = vEl("input", { className: "vault-field", placeholder: n.fTitle, value: o.title || "", maxLength: 80 });
+  const build = () => {
+    form.innerHTML = ""; Object.keys(inputs).forEach(k => delete inputs[k]);
+    PASS_FIELDS[state.type].forEach(([lk, key, secret]) => {
+      const inp = vEl("input", { className: "vault-field", placeholder: n[lk], value: o[key] && o.type === state.type ? o[key] : "", type: secret ? "password" : "text", autocomplete: "off", spellcheck: false });
+      if (key === "number" || key === "cvv") inp.inputMode = "numeric";
+      inputs[key] = inp;
+      const wrap = vEl("div", { className: "vault-fieldrow" }, inp);
+      if (secret) {
+        const eye = vEl("button", { innerText: n.show, type: "button" }); eye.onclick = () => { inp.type = inp.type === "password" ? "text" : "password"; };
+        wrap.append(eye);
+      }
+      const cp = vEl("button", { innerText: n.copy, type: "button" }); cp.onclick = () => vClip(inp.value); wrap.append(cp);
+      form.append(wrap);
+    });
+    if (state.type === "login") { const g = vEl("button", { innerText: n.gen, type: "button", className: "vault-gen" }); g.onclick = () => { inputs.password.value = vRandPass(); inputs.password.type = "text"; }; form.append(g); }
+  };
+  const bL = vEl("button", { innerText: n.login }), bC = vEl("button", { innerText: n.card });
+  const paintType = () => { bL.classList.toggle("on", state.type === "login"); bC.classList.toggle("on", state.type === "card"); };
+  if (!f) { bL.onclick = () => { state.type = "login"; paintType(); build(); }; bC.onclick = () => { state.type = "card"; paintType(); build(); }; typeRow.append(bL, bC); paintType(); body.append(typeRow); }
+  body.append(title, form, msg); build();
+  const row = vEl("div", { className: "vault-edit-btns" });
+  const save = vEl("button", { innerText: n.save }); save.onclick = async () => {
+    const out = { type: state.type, title: title.value.trim() };
+    Object.keys(inputs).forEach(k => out[k] = inputs[k].value);
+    const nm = out.title || (state.type === "card" ? "💳" : "🔑");
+    await vSaveText("pass", nm, out, f && f.id, state.type); vEditClose(); vRenderList();
+  };
+  row.append(save);
+  if (f) { const del = vEl("button", { innerText: x.del, className: "del" }); del.onclick = async () => { if (!confirm(x.delAsk)) return; await vDelete("files", f.id); await vDelete("blobs", f.id); vEditClose(); vRenderList(); }; row.append(del); }
+  const cl = vEl("button", { innerText: n.close }); cl.onclick = vEditClose; row.append(cl);
+  el.append(body, row); el.classList.add("open");
+}
+// ёддоштҳо ҳангоми қуфл шудан ҳам пӯшида шаванд
+const _vClose0 = vaultClose;
+vaultClose = function () { vEditClose(); _vClose0(); };
+
+// ===== Кушодан бо ангушт/чеҳра (WebAuthn) =====
+// Агар дастгоҳ PRF-ро дастгирӣ кунад, калид аз худи биометрика ҳосил мешавад. Дар акси ҳол — калиди ёрирасон дар дастгоҳ, ки танҳо баъди тасдиқи биометрика истифода мешавад.
+const BIO_SALT = enc.encode("obuhavo-vault-bio-prf-v1");
+async function bioSupported() {
+  try { return !!(window.PublicKeyCredential && navigator.credentials && PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch (e) { return false; }
+}
+async function vBioEnroll(pass) {
+  const m = await vGet("meta", "auth");
+  const bits = await vDeriveBits(pass, m.salt, m.iter || V_ITER_LEGACY);
+  try { await crypto.subtle.decrypt({ name: "AES-GCM", iv: m.iv }, await vKeyFromBits(bits), m.check); } catch (e) { throw new Error(VX().wrong); }
+  const cred = await navigator.credentials.create({ publicKey: {
+    challenge: crypto.getRandomValues(new Uint8Array(32)), rp: { name: "Obuhavo" },
+    user: { id: crypto.getRandomValues(new Uint8Array(16)), name: "vault", displayName: "Vault" },
+    pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+    authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required", residentKey: "preferred" },
+    timeout: 60000, extensions: { prf: {} } } });
+  if (!cred) throw new Error("cancel");
+  const credId = new Uint8Array(cred.rawId);
+  const a = await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), allowCredentials: [{ type: "public-key", id: credId }], userVerification: "required", timeout: 60000, extensions: { prf: { eval: { first: BIO_SALT } } } } });
+  const prf = a.getClientExtensionResults && a.getClientExtensionResults().prf;
+  const iv = crypto.getRandomValues(new Uint8Array(12)); let rec;
+  if (prf && prf.results && prf.results.first) {
+    const wk = await crypto.subtle.importKey("raw", prf.results.first, "AES-GCM", false, ["encrypt"]);
+    rec = { k: "bio", mode: "prf", credId, iv, wrapped: await crypto.subtle.encrypt({ name: "AES-GCM", iv }, wk, bits) };
+  } else {
+    const dk = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    rec = { k: "bio", mode: "gate", credId, iv, wrapped: await crypto.subtle.encrypt({ name: "AES-GCM", iv }, dk, bits), deviceKey: dk };
+  }
+  await vPut("meta", rec);
+}
+async function vBioUnlock() {
+  const b = await vGet("meta", "bio"); if (!b) throw new Error("nobio");
+  const lk = await guardRemaining(VSTORE);
+  if (lk.locked) throw new Error(lk.offline ? GT().net : GT().wait.replace("{t}", guardFmt(lk.ms)));
+  const opts = { challenge: crypto.getRandomValues(new Uint8Array(32)), allowCredentials: [{ type: "public-key", id: b.credId }], userVerification: "required", timeout: 60000 };
+  if (b.mode === "prf") opts.extensions = { prf: { eval: { first: BIO_SALT } } };
+  const a = await navigator.credentials.get({ publicKey: opts });
+  let wk;
+  if (b.mode === "prf") {
+    const prf = a.getClientExtensionResults().prf;
+    if (!prf || !prf.results || !prf.results.first) throw new Error("noprf");
+    wk = await crypto.subtle.importKey("raw", prf.results.first, "AES-GCM", false, ["decrypt"]);
+  } else wk = b.deviceKey;
+  const bits = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.iv }, wk, b.wrapped);
+  const key = await vKeyFromBits(bits);
+  const m = await vGet("meta", "auth");
+  await crypto.subtle.decrypt({ name: "AES-GCM", iv: m.iv }, key, m.check);
+  V.key = key;
+}
+async function vBioInit() {   // дар экрани рамз
+  const n = VXT(); const wrap = document.getElementById("vBioWrap"); if (!wrap) return;
+  let b = null; try { b = await vGet("meta", "bio"); } catch (e) {}
+  if (!b || !(await bioSupported())) return;
+  const btn = vEl("button", { innerText: n.bioBtn, className: "vault-btn", type: "button" }); btn.style.marginTop = "10px"; btn.style.background = "#334155";
+  const run = async () => {
+    const msg = document.getElementById("vMsg");
+    try { await vBioUnlock(); vRenderMain(); }
+    catch (e) { if (msg && e && e.name !== "NotAllowedError" && e.name !== "AbortError") msg.innerText = (e.message && e.message.length < 120 && e.message !== "noprf") ? e.message : n.bioFail; }
+  };
+  btn.onclick = run; wrap.append(btn); setTimeout(run, 350);
+}
+async function vRenderBioRow() {   // дар экрани асосӣ
+  const n = VXT(); const row = document.getElementById("vBioRow"); if (!row) return;
+  row.innerHTML = "";
+  if (!(await bioSupported())) return;
+  let b = null; try { b = await vGet("meta", "bio"); } catch (e) {}
+  const box = vEl("div", { className: "vault-bio" });
+  box.append(vEl("div", { innerText: n.bioTitle, className: "vault-bio-t" }));
+  const msg = vEl("div", { className: "vault-msg", style: "color:#93c5fd" });
+  if (b) {
+    const off = vEl("button", { innerText: n.bioOn }); off.onclick = async () => { await vDelete("meta", "bio"); vRenderBioRow(); }; box.append(off);
+  } else {
+    const on = vEl("button", { innerText: n.bioOff });
+    on.onclick = () => {
+      box.innerHTML = ""; box.append(vEl("div", { innerText: n.bioAsk, className: "vault-bio-t" }));
+      const pw = vEl("input", { type: "password", className: "vault-field", autocomplete: "off" });
+      const go = vEl("button", { innerText: n.bioGo });
+      go.onclick = async () => { try { go.disabled = true; await vBioEnroll(pw.value); vRenderBioRow(); } catch (e) { go.disabled = false; msg.innerText = (e && e.message && e.message.length < 80) ? e.message : n.bioFail; } };
+      box.append(pw, go, msg);
+    };
+    box.append(on);
+  }
+  box.append(vEl("div", { innerText: n.bioNote, className: "vault-note" }));
+  row.append(box);
+}
 
 async function vToggleRec() {
   const x = VX(); const btn = document.getElementById("vRec"); const m2 = document.getElementById("vMsg2");
