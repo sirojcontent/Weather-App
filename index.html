@@ -453,7 +453,7 @@
         .forecast-row { grid-template-columns: 82px 104px 1fr !important; }
         .wx-chips { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 26px; }
         .wx-chips-day { align-items: flex-start; min-height: 0; }
-        .wx-chip { font-size: 10px; font-weight: 800; line-height: 1.2; padding: 1px 5px; border-radius: 8px; background: rgba(255,255,255,.12); white-space: nowrap; }
+        .wx-chip { cursor: pointer; font-size: 10px; font-weight: 800; line-height: 1.2; padding: 1px 5px; border-radius: 8px; background: rgba(255,255,255,.12); white-space: nowrap; }
         .wxc-rain { color: #7dd3fc; } .wxc-snow { color: #e0f2fe; } .wxc-fog { color: #cbd5e1; }
         .wxc-cloud { color: #e2e8f0; } .wxc-hail { color: #c4b5fd; } .wxc-storm { color: #fde047; }
         .wx-spin { animation: wxSpin 14s linear infinite; }
@@ -2120,36 +2120,55 @@
         fog: _g('<path d="M1.5 3.5h9M2.5 6h8M1.5 8.5h7" fill="none" stroke-width="1.5"/>', "#cbd5e1"),
         cloud: _g('<path d="M3.5 9.5h5a2.3 2.3 0 0 0 .3-4.6A3 3 0 0 0 3 5.4a2.1 2.1 0 0 0 .5 4.1Z" stroke="none"/>', "#e2e8f0")
     };
+    // ===== Фоиз = ШИДДАТИ ҳодиса (на эҳтимол) =====
+    // Борон: 10% — майда-майда, 20% — каме тезтар, 60% — тез, 100% — шаррос (сел). Барф: 10% — майда, 100% — бӯрони барф.
+    // Туман: 20% — сабук, 100% — қалин (пеши худро намебинед).
+    function wxInterp(pts, x) {
+        if (x <= pts[0][0]) return pts[0][1];
+        for (let i = 1; i < pts.length; i++) {
+            if (x <= pts[i][0]) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); }
+        }
+        return pts[pts.length - 1][1];
+    }
+    const RAIN_PTS = [[0, 0], [0.1, 10], [0.5, 20], [2.5, 33], [7.6, 60], [50, 100]];   // мм/соат: 2.5 / 7.6 / 50 — ҳудудҳои WMO/AMS
+    const SNOW_PTS = [[0, 0], [0.1, 10], [0.3, 20], [1, 33], [2.5, 60], [5, 85], [10, 100]];      // см/соат (тақрибӣ)
+    const SNOWVIS_PTS = [[0, 0], [5000, 10], [8000, 20], [9000, 33], [9500, 60], [9800, 85], [9950, 100]]; // 10000 − дид(м): 1 км / 0.5 км — ҳудудҳои стандарт
+    const FOG_PTS = [[0, 0], [5000, 10], [8000, 20], [9000, 33], [9500, 50], [9800, 75], [9950, 100]]; // 10000 − дид(м): 1000 / 500 / 200 / 50 м — WMO ва IMD
+    const RAIN_FLOOR = { 51: 10, 53: 20, 55: 30, 56: 15, 57: 30, 61: 20, 63: 45, 65: 70, 66: 25, 67: 55, 80: 45, 81: 55, 82: 80, 95: 50, 96: 70, 99: 90 };
+    const SNOW_FLOOR = { 71: 10, 73: 30, 75: 70, 77: 15, 85: 30, 86: 70 };
     function fogPctFromVis(vis) {
         if (!Number.isFinite(Number(vis))) return null;
-        return Math.round(Math.max(0, Math.min(1, (8000 - Number(vis)) / 7500)) * 100);
+        return Math.round(wxInterp(FOG_PTS, Math.max(0, 10000 - Number(vis))));
     }
-    // idxs: рӯйхати индексҳои соатӣ (барои як соат — як индекс, барои рӯз — 24 индекс)
-    function wxChips(data, idxs, code, probOverride) {
+    // idxs: рӯйхати индексҳои соатӣ (барои як соат — як индекс, барои рӯз — соатҳои рӯз)
+    function wxChips(data, idxs, code) {
         const h = data.hourly || {};
         const kind = wxKind(code);
         const pick = (arr) => arr ? idxs.map(i => arr[i]).filter(v => v !== undefined && v !== null && Number.isFinite(Number(v))).map(Number) : [];
-        const probs = pick(h.precipitation_probability);
-        const prob = Number.isFinite(probOverride) ? probOverride : (probs.length ? Math.max(...probs) : 0);
+        const maxOf = (a) => a.length ? Math.max(...a) : 0;
         const clouds = pick(h.cloud_cover);
         const cloud = clouds.length ? Math.round(clouds.reduce((a, b) => a + b, 0) / clouds.length) : null;
-        const vis = pick(h.visibility);
-        let fog = vis.length ? fogPctFromVis(Math.min(...vis)) : null;
-        if (kind === "fog" && (fog === null || fog < 60)) fog = Math.max(fog || 0, 60);
-        const snowSum = pick(h.snowfall).reduce((a, b) => a + b, 0);
-        const precipKind = (kind === "snow" || kind === "rain" || kind === "hail" || kind === "storm") ? kind : (snowSum > 0.05 ? "snow" : "rain");
-
         const chips = [];
-        if (kind === "fog") chips.push({ k: "fog", v: fog });
-        else if (kind === "sky") { if (cloud !== null) chips.push({ k: "cloud", v: cloud }); }
-        else chips.push({ k: precipKind, v: prob });
-
-        if (kind === "sky" || kind === "fog") { if (prob >= 20) chips.push({ k: precipKind, v: prob }); }
-        if (kind !== "fog" && fog !== null && fog >= 30) chips.push({ k: "fog", v: fog });
-        if ((kind === "rain" || kind === "snow") && cloud !== null && chips.length < 2) chips.push({ k: "cloud", v: cloud });
-        return chips.slice(0, 1).filter(c => c.v !== null && c.v !== undefined)
-            .map(c => `<span class="wx-chip wxc-${c.k}">${WX_GLYPH[c.k]}${c.v}%</span>`).join("");
+        if (kind === "fog") {
+            const vis = pick(h.visibility);
+            let f = vis.length ? fogPctFromVis(Math.min(...vis)) : 0;
+            f = Math.max(f || 0, Number(code) === 48 ? 30 : 20);
+            chips.push({ k: "fog", v: f });
+        } else if (kind === "sky") {
+            if (cloud !== null) chips.push({ k: "cloud", v: cloud });
+        } else if (kind === "snow") {
+            const sn = maxOf(pick(h.snowfall)) || maxOf(pick(h.precipitation));
+            const vv = pick(h.visibility);
+            const visScore = vv.length ? wxInterp(SNOWVIS_PTS, Math.max(0, 10000 - Math.min(...vv))) : 0;
+            chips.push({ k: "snow", v: Math.round(Math.max(wxInterp(SNOW_PTS, sn), visScore, SNOW_FLOOR[Number(code)] || 10)) });
+        } else {   // rain / hail / storm
+            const mm = maxOf(pick(h.precipitation));
+            chips.push({ k: kind, v: Math.round(Math.max(wxInterp(RAIN_PTS, mm), RAIN_FLOOR[Number(code)] || 10)) });
+        }
+        return chips.filter(c => c.v !== null && c.v !== undefined)
+            .map(c => `<span class="wx-chip wxc-${c.k}">${WX_GLYPH[c.k]}${Math.min(100, c.v)}%</span>`).join("");
     }
+
 
     function updateDynamicBackground(temp, isDay) {
         document.body.className = "";
@@ -2738,10 +2757,33 @@
             }
             const span = Math.max(1, weekMax - weekMin);
 
+            // «Имрӯз» танҳо аз соатҳои боқимонда сохта мешавад (соатҳои гузашта, масалан боронии субҳ, ҳисоб намешаванд)
+            const hT = (data.hourly && data.hourly.time) || [];
+            const dayStart0 = hT.findIndex(x => x.startsWith(data.daily.time[0]));
+            let nowIdx = (data.current && data.current.time) ? hT.findIndex(x => x.startsWith(data.current.time.slice(0, 13))) : -1;
+            if (nowIdx < 0) nowIdx = Math.max(0, dayStart0);
+            const sevOf = (c) => { c = normCode(c); return c >= 96 ? 10 : c >= 95 ? 9 : (c >= 71 && c <= 77) || c === 85 ? 7 : c >= 61 && c <= 67 || c === 80 ? 6 : c >= 51 && c <= 57 ? 5 : c === 45 || c === 48 ? 4 : c; };
+            const todayIdx = [];
+            if (dayStart0 >= 0) for (let k = Math.max(nowIdx, dayStart0); k < Math.min(dayStart0 + 24, hT.length); k++) todayIdx.push(k);
+            let todayCode = null, todayProb = null;
+            if (todayIdx.length) {
+                const cnt = {};
+                todayIdx.forEach(k => { const c = data.hourly.weather_code[k]; cnt[c] = (cnt[c] || 0) + 1; });
+                const codes = Object.keys(cnt).map(Number);
+                const solid = codes.filter(c => cnt[c] >= 2 || todayIdx.length <= 2);
+                const pool = solid.length ? solid : codes;
+                todayCode = pool.sort((a, b) => sevOf(b) - sevOf(a))[0];
+                const pr = data.hourly.precipitation_probability ? todayIdx.map(k => Number(data.hourly.precipitation_probability[k])).filter(Number.isFinite) : [];
+                todayProb = pr.length ? Math.max(...pr) : null;
+            }
+
             for (let i = 0; i < totalDays; i++) {
                 const dObj = new Date(data.daily.time[i] + "T12:00:00");
                 const dayLabel = i === 0 ? t.today : t.days[dObj.getDay()];
-                const probD = data.daily.precipitation_probability_max ? (data.daily.precipitation_probability_max[i] ?? 0) : 0;
+                let probD = data.daily.precipitation_probability_max ? (data.daily.precipitation_probability_max[i] ?? 0) : 0;
+                let dCode = data.daily.weather_code[i];
+                let dIdx = Array.from({ length: 24 }, (_, k) => i * 24 + k).filter(k => data.hourly && k < (data.hourly.time || []).length);
+                if (i === 0 && todayCode !== null) { dCode = todayCode; dIdx = todayIdx; if (todayProb !== null) probD = todayProb; }
                 const maxT = Math.round(data.daily.temperature_2m_max[i]);
                 const minT = Math.round(data.daily.temperature_2m_min[i]);
 
@@ -2753,8 +2795,8 @@
                 row.innerHTML = `
                     <span class="forecast-day">${dayLabel}</span>
                     <div class="forecast-center-group">
-                        ${getWeatherSvg(data.daily.weather_code[i], 1, "forecast-icon-svg")}
-                        <div class="wx-chips wx-chips-day">${wxChips(data, Array.from({ length: 24 }, (_, k) => i * 24 + k).filter(k => data.hourly && k < (data.hourly.time || []).length), data.daily.weather_code[i], probD)}</div>
+                        ${getWeatherSvg(dCode, 1, "forecast-icon-svg")}
+                        <div class="wx-chips wx-chips-day">${wxChips(data, dIdx, dCode, probD)}</div>
                     </div>
                     <div class="range-bar-wrap">
                         <span class="range-edge-temp min-side">${minT}°</span>
@@ -2990,6 +3032,53 @@ window.addEventListener("load", () => {
   <div id="vaultViewMedia" style="width:100%;text-align:center"></div>
   <div class="acts"><button id="vSave">⬇</button><button class="del" id="vDel"></button><button id="vBack" onclick="vaultCloseView()"></button></div>
 </div>
+
+<div class="gps-ask-backdrop" id="wxLegend" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="gps-ask-box" style="max-height:88vh;overflow-y:auto;text-align:start">
+    <div class="gps-ask-title" id="wxLegTitle" style="text-align:center"></div>
+    <div id="wxLegBody" style="font-size:13px;line-height:1.5"></div>
+    <button class="gps-ask-yes" id="wxLegClose" onclick="document.getElementById('wxLegend').classList.remove('open')" style="margin-top:12px"></button>
+  </div>
+</div>
+<script>
+// Фоизҳои ҳодисаҳо (шиддат) — мувофиқи меъёрҳои ҷаҳонӣ
+const WXLEG = {
+ tg:{t:"Фоиз чӣ маъно дорад?",c:"Фаҳмо",
+  r:["💧 Борон (шиддат дар як соат; WMO/AMS)","1–33%: сабук (<2,5 мм)","34–60%: миёна (2,5–7,6 мм)","61–99%: сахт (7,6–50 мм)","100%: шаррос/сел (>50 мм)"],
+  s:["❄ Барф (аз рӯи дид; стандарти байналмилалӣ)","1–33%: сабук (дид >1 км)","34–60%: миёна (дид 0,5–1 км)","61–100%: сахт (дид <0,5 км)"],
+  f:["🌫 Туман (аз рӯи дид; WMO, IMD)","1–33%: тумани сабук/намӣ (дид >1 км)","34–50%: туман (дид 0,5–1 км)","51–75%: миёна (200–500 м)","76–99%: қалин (50–200 м)","100%: хеле қалин (<50 м)"],
+  o:["☁ Абр: фоизи осмони пӯшида","Манбаъ: WMO, AMS, IMD. Рақамҳо пешгӯии модел ҳастанд ва метавонанд аз воқеият фарқ кунанд."]},
+ fa:{t:"درصدها چه معنایی دارند؟",c:"باشه",
+  r:["💧 باران (شدت در ساعت؛ WMO/AMS)","۱–۳۳٪: سبک (<۲٫۵ میلی‌متر)","۳۴–۶۰٪: متوسط (۲٫۵–۷٫۶)","۶۱–۹۹٪: شدید (۷٫۶–۵۰)","۱۰۰٪: سیل‌آسا (>۵۰)"],
+  s:["❄ برف (بر اساس دید؛ استاندارد بین‌المللی)","۱–۳۳٪: سبک (دید >۱ کیلومتر)","۳۴–۶۰٪: متوسط (۰٫۵–۱ کیلومتر)","۶۱–۱۰۰٪: شدید (<۰٫۵ کیلومتر)"],
+  f:["🌫 مه (بر اساس دید؛ WMO, IMD)","۱–۳۳٪: مه رقیق (دید >۱ کیلومتر)","۳۴–۵۰٪: مه (۵۰۰–۱۰۰۰ متر)","۵۱–۷۵٪: متوسط (۲۰۰–۵۰۰ متر)","۷۶–۹۹٪: غلیظ (۵۰–۲۰۰ متر)","۱۰۰٪: بسیار غلیظ (<۵۰ متر)"],
+  o:["☁ ابر: درصد پوشش آسمان","منبع: WMO, AMS, IMD. اعداد پیش‌بینی مدل هستند و ممکن است با واقعیت تفاوت داشته باشند."]},
+ ru:{t:"Что означают проценты?",c:"Понятно",
+  r:["💧 Дождь (интенсивность в час; WMO/AMS)","1–33%: слабый (<2,5 мм)","34–60%: умеренный (2,5–7,6 мм)","61–99%: сильный (7,6–50 мм)","100%: ливень (>50 мм)"],
+  s:["❄ Снег (по видимости; междунар. стандарт)","1–33%: слабый (видимость >1 км)","34–60%: умеренный (0,5–1 км)","61–100%: сильный (<0,5 км)"],
+  f:["🌫 Туман (по видимости; WMO, IMD)","1–33%: дымка (видимость >1 км)","34–50%: слабый туман (0,5–1 км)","51–75%: умеренный (200–500 м)","76–99%: густой (50–200 м)","100%: очень густой (<50 м)"],
+  o:["☁ Облачность: доля закрытого неба","Источники: WMO, AMS, IMD. Цифры — прогноз модели и могут отличаться от реальности."]},
+ en:{t:"What do the percentages mean?",c:"Got it",
+  r:["💧 Rain (hourly intensity; WMO/AMS)","1–33%: light (<2.5 mm)","34–60%: moderate (2.5–7.6 mm)","61–99%: heavy (7.6–50 mm)","100%: violent downpour (>50 mm)"],
+  s:["❄ Snow (by visibility; international standard)","1–33%: light (visibility >1 km)","34–60%: moderate (0.5–1 km)","61–100%: heavy (<0.5 km)"],
+  f:["🌫 Fog (by visibility; WMO, IMD)","1–33%: mist/haze (visibility >1 km)","34–50%: shallow fog (0.5–1 km)","51–75%: moderate (200–500 m)","76–99%: dense (50–200 m)","100%: very dense (<50 m)"],
+  o:["☁ Cloud: share of sky covered","Sources: WMO, AMS, IMD. Values are model forecasts and may differ from reality."]},
+ zh:{t:"百分比是什么意思？",c:"知道了",
+  r:["💧 降雨（每小时强度；WMO/AMS）","1–33%：小雨（<2.5 毫米）","34–60%：中雨（2.5–7.6 毫米）","61–99%：大雨（7.6–50 毫米）","100%：暴雨（>50 毫米）"],
+  s:["❄ 降雪（按能见度；国际标准）","1–33%：小雪（能见度 >1 公里）","34–60%：中雪（0.5–1 公里）","61–100%：大雪（<0.5 公里）"],
+  f:["🌫 雾（按能见度；WMO、IMD）","1–33%：轻雾/霾（能见度 >1 公里）","34–50%：浅雾（500–1000 米）","51–75%：中雾（200–500 米）","76–99%：浓雾（50–200 米）","100%：特浓雾（<50 米）"],
+  o:["☁ 云量：天空被遮盖的比例","来源：WMO、AMS、IMD。数值为模型预报，可能与实际不同。"]}
+};
+function openWxLegend() {
+  const L = WXLEG[currentLang] || WXLEG.tg;
+  const blk = (a) => `<div style="font-weight:800;margin:10px 0 3px">${a[0]}</div>` + a.slice(1).map(x => `<div style="opacity:.9">• ${x}</div>`).join("");
+  document.getElementById("wxLegTitle").innerText = L.t;
+  document.getElementById("wxLegBody").innerHTML = blk(L.r) + blk(L.s) + blk(L.f) + `<div style="font-weight:800;margin:10px 0 3px">${L.o[0]}</div><div style="opacity:.7;font-size:11.5px;margin-top:6px">${L.o[1]}</div>`;
+  document.getElementById("wxLegClose").innerText = L.c;
+  document.getElementById("wxLegend").classList.add("open");
+}
+document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest(".wx-chip")) openWxLegend(); });
+</script>
 
 <div class="gps-ask-backdrop" id="gpsAskBox">
   <div class="gps-ask-box">
