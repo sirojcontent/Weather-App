@@ -498,6 +498,20 @@
         .hourly-icon-svg { width: 22px !important; height: 22px !important; }
         .hourly-item .wx-chip { font-size: 9px !important; padding: 0 3px !important; }
         .forecast-row { grid-template-columns: 78px 90px 1fr !important; }
+        /* ===== Рӯйхати 7-рӯза: рӯз (чап) • навор • шаб (рост) ===== */
+        .forecast-list .forecast-row.fr2 { grid-template-columns: 60px auto minmax(0, 1fr) auto !important; gap: 3px !important; font-size: 11px; }
+        .fr2 .forecast-day { font-size: 11px; }
+        .fr2 .forecast-icon-svg { width: 22px !important; height: 22px !important; }
+        .fr2 .forecast-center-group { gap: 2px !important; flex-shrink: 0; }
+        .fr2 .wx-chips-day .wx-chip { font-size: 9px; padding: 1px 3px; }
+        .fr2 .wx-g { width: 9px; height: 9px; margin-right: 1px; }
+        .fr2 .range-bar-wrap { gap: 3px; min-width: 0; }
+        .fr2 .range-edge-temp { font-size: 10.5px; min-width: 0; }
+        .fr2 .range-track { min-width: 14px; }
+        .fr2 .range-fill { box-shadow: none; }
+        .fr2 .fr-night { justify-content: flex-end; }
+        .night-temp { font-size: 11px; font-weight: 800; min-width: 22px; text-align: right; white-space: nowrap; }
+        .night-empty { opacity: .5; }
         .hourly-section {
             background: rgba(0, 0, 0, 0.22);
             border-radius: 14px;
@@ -2794,34 +2808,91 @@
                 todayProb = pr.length ? Math.max(...pr) : null;
             }
 
+            // ===== Рӯз (чап) ва шаб (рост): иконка + фоизи абр/борон + ҳарорат =====
+            const hs = (v) => v ? v.slice(0, 13) + ":00" : null;
+            const rangeIdx = (from, to) => {
+                const r = [];
+                for (let k = 0; k < hT.length; k++) {
+                    const x = hT[k];
+                    if ((from == null || x >= from) && (to == null || x < to)) r.push(k);
+                }
+                return r;
+            };
+            const domCode = (idxs, fb) => {
+                if (!idxs.length || !data.hourly || !data.hourly.weather_code) return fb;
+                const cnt = {};
+                idxs.forEach(k => { const c = data.hourly.weather_code[k]; cnt[c] = (cnt[c] || 0) + 1; });
+                const codes = Object.keys(cnt).map(Number);
+                const solid = codes.filter(c => cnt[c] >= 2 || idxs.length <= 2);
+                return (solid.length ? solid : codes).sort((a, b) => sevOf(b) - sevOf(a))[0];
+            };
+            const TEMP_STOPS = [[-10, [99, 102, 241]], [-2, [56, 189, 248]], [4, [52, 211, 153]], [9, [251, 191, 36]], [14, [251, 146, 60]], [24, [244, 63, 94]], [40, [190, 18, 60]]];
+            const tempColor = (tv) => {
+                if (tv <= TEMP_STOPS[0][0]) return `rgb(${TEMP_STOPS[0][1].join(",")})`;
+                for (let q = 1; q < TEMP_STOPS.length; q++) {
+                    if (tv <= TEMP_STOPS[q][0]) {
+                        const [t0, c0] = TEMP_STOPS[q - 1], [t1, c1] = TEMP_STOPS[q];
+                        const f = (tv - t0) / (t1 - t0);
+                        return `rgb(${c0.map((v, m) => Math.round(v + (c1[m] - v) * f)).join(",")})`;
+                    }
+                }
+                return `rgb(${TEMP_STOPS[TEMP_STOPS.length - 1][1].join(",")})`;
+            };
+
             for (let i = 0; i < totalDays; i++) {
                 const dObj = new Date(data.daily.time[i] + "T12:00:00");
                 const dayLabel = i === 0 ? t.today : t.days[dObj.getDay()];
-                let probD = data.daily.precipitation_probability_max ? (data.daily.precipitation_probability_max[i] ?? 0) : 0;
+                const dateStr = data.daily.time[i];
+                const sr = hs(data.daily.sunrise && data.daily.sunrise[i]) || (dateStr + "T06:00");
+                const ss = hs(data.daily.sunset && data.daily.sunset[i]) || (dateStr + "T18:00");
+                const srNext = hs(data.daily.sunrise && data.daily.sunrise[i + 1]) || null;
+
+                let dayIdx = rangeIdx(sr, ss);
+                let nightIdx = rangeIdx(ss, srNext);
+                if (i === 0) {   // соатҳои гузашта ҳисоб намешаванд
+                    dayIdx = dayIdx.filter(k => k >= nowIdx);
+                    nightIdx = nightIdx.filter(k => k >= nowIdx);
+                }
                 let dCode = data.daily.weather_code[i];
-                let dIdx = Array.from({ length: 24 }, (_, k) => i * 24 + k).filter(k => data.hourly && k < (data.hourly.time || []).length);
-                if (i === 0 && todayCode !== null) { dCode = todayCode; dIdx = todayIdx; if (todayProb !== null) probD = todayProb; }
+                let probD = data.daily.precipitation_probability_max ? (data.daily.precipitation_probability_max[i] ?? 0) : 0;
+                if (dayIdx.length) dCode = domCode(dayIdx, dCode);
+                else dayIdx = Array.from({ length: 24 }, (_, k) => i * 24 + k).filter(k => k < hT.length);   // имрӯз пас аз ғуруб
+
                 const maxT = Math.round(data.daily.temperature_2m_max[i]);
                 const minT = Math.round(data.daily.temperature_2m_min[i]);
 
+                // ранги навор аз ҳарорати воқеӣ (кабуд → сабз → зард → норинҷӣ → сурх)
+                const grad = [0, .25, .5, .75, 1].map(f => `${tempColor(minT + (maxT - minT) * f)} ${Math.round(f * 100)}%`).join(", ");
                 const leftPct = Math.max(0, Math.min(92, ((minT - weekMin) / span) * 100));
                 const widthPct = Math.max(10, Math.min(100 - leftPct, ((maxT - minT) / span) * 100));
 
+                let nightHtml = `<span class="wx-chip night-empty">—</span>`;
+                if (nightIdx.length) {
+                    const nCode = domCode(nightIdx, data.daily.weather_code[i]);
+                    const nT = nightIdx.map(k => Number(data.hourly.temperature_2m[k])).filter(Number.isFinite);
+                    const nTemp = nT.length ? Math.round(Math.min(...nT)) : null;
+                    nightHtml = `
+                        <div class="wx-chips wx-chips-day">${wxChips(data, nightIdx, nCode)}</div>
+                        ${getWeatherSvg(nCode, 0, "forecast-icon-svg")}
+                        <span class="night-temp">${nTemp !== null ? nTemp + "°" : ""}</span>`;
+                }
+
                 const row = document.createElement("div");
-                row.className = "forecast-row";
+                row.className = "forecast-row fr2";
                 row.innerHTML = `
                     <span class="forecast-day">${dayLabel}</span>
-                    <div class="forecast-center-group">
+                    <div class="forecast-center-group fr-day">
                         ${getWeatherSvg(dCode, 1, "forecast-icon-svg")}
-                        <div class="wx-chips wx-chips-day">${wxChips(data, dIdx, dCode, probD)}</div>
+                        <div class="wx-chips wx-chips-day">${wxChips(data, dayIdx, dCode, probD)}</div>
                     </div>
                     <div class="range-bar-wrap">
                         <span class="range-edge-temp min-side">${minT}°</span>
                         <div class="range-track">
-                            <div class="range-fill" style="left:${leftPct}%;width:${widthPct}%;"></div>
+                            <div class="range-fill" style="left:${leftPct}%;width:${widthPct}%;background:linear-gradient(90deg, ${grad});"></div>
                         </div>
                         <span class="range-edge-temp max-side">${maxT}°</span>
                     </div>
+                    <div class="forecast-center-group fr-night">${nightHtml}</div>
                 `;
                 list.appendChild(row);
             }
@@ -3035,6 +3106,19 @@
 window.addEventListener("load", () => {
     refreshServerState();
     setInterval(refreshServerState, 10 * 60 * 1000);
+    // Обу ҳаво ҳар 10 дақиқа худкор навсозӣ мешавад (ва ҳангоми бозгашт ба барнома, агар аз 10 дақиқа гузашта бошад)
+    let _lastAutoWx = Date.now();
+    setInterval(() => {
+        if (document.hidden) return;
+        _lastAutoWx = Date.now();
+        try { if (currentLocation) fetchWeather(); } catch (e) {}
+    }, 10 * 60 * 1000);
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && Date.now() - _lastAutoWx > 10 * 60 * 1000) {
+            _lastAutoWx = Date.now();
+            try { if (currentLocation) fetchWeather(); } catch (e) {}
+        }
+    });
     document.addEventListener("visibilitychange", () => {
         if (!document.hidden && Date.now() - lastSrvCheck > 60000) refreshServerState();
     });
