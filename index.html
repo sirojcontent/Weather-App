@@ -234,6 +234,18 @@
         .strip-sub .sub-open-btn { padding: 3px 6px; font-size: 10px; }
         .strip-rates { font-size: 10.5px; gap: 3px; }
         .strip-rates .rate-ico { font-size: 12px; }
+        .rate-items { flex: 1 1 auto; display: flex; justify-content: space-around; gap: 3px; min-width: 0; }
+        .rate-item small { font-size: 8px; opacity: .7; font-weight: 600; }
+        .rates-card { display: flex; flex-direction: column; overflow: hidden; }
+        .rates-search { width: 100%; padding: 8px 10px; border-radius: 10px; border: none; background: rgba(255,255,255,.95); color: #222; font-size: 13px; margin-bottom: 6px; }
+        .rates-hint { font-size: 11px; opacity: .8; margin-bottom: 4px; }
+        .rates-list { flex: 1 1 auto; overflow-y: auto; min-height: 0; }
+        .rates-row { align-items: center; gap: 6px; cursor: pointer; }
+        .rates-row .rr-l { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; }
+        .rates-row .rr-star { font-size: 16px; opacity: .45; flex: 0 0 auto; }
+        .rates-row.sel .rr-star { opacity: 1; }
+        .rates-row .rr-name { font-size: 10.5px; opacity: .65; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .rates-row .rr-t { display: flex; flex-direction: column; min-width: 0; }
         .strip-rates .rate-item { display: inline-flex; align-items: center; gap: 2px; }
         .rates-backdrop { position: fixed; inset: 0; background: rgba(4, 8, 18, 0.75); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 16px; }
         .rates-card { width: 100%; max-width: 360px; max-height: 85vh; overflow-y: auto; background: #1e293b; color: #fff; border: 1px solid rgba(255,255,255,.18); border-radius: 16px; padding: 14px; }
@@ -1094,9 +1106,7 @@
         </div>
         <div class="strip-box strip-rates" id="ratesBox" onclick="openRates()">
             <span class="rate-ico">💱</span>
-            <span class="rate-item">🇺🇸 <b id="rUSD">--</b></span>
-            <span class="rate-item">🇷🇺 <b id="rRUB">--</b></span>
-            <span class="rate-item">🇪🇺 <b id="rEUR">--</b></span>
+            <span class="rate-items" id="rateItems"></span>
         </div>
     </div>
 
@@ -3151,31 +3161,65 @@
 window.addEventListener("load", () => {
     refreshServerState();
     setInterval(refreshServerState, 10 * 60 * 1000);
-    // ===== Курби асъор (сомонӣ) =====
+    // ===== Курби асъор (сомонӣ): ҳамаи пулҳо, корбар худаш то 3 адад барои навори боло интихоб мекунад =====
     const RATES_KEY = "weather_rates_cache_v1";
-    const RATE_LIST = [
-        { c: "USD", f: "🇺🇸", n: 1 }, { c: "EUR", f: "🇪🇺", n: 1 }, { c: "RUB", f: "🇷🇺", n: 1 }, { c: "CNY", f: "🇨🇳", n: 1 },
-        { c: "GBP", f: "🇬🇧", n: 1 }, { c: "TRY", f: "🇹🇷", n: 1 }, { c: "AED", f: "🇦🇪", n: 1 }, { c: "KZT", f: "🇰🇿", n: 100 },
-        { c: "UZS", f: "🇺🇿", n: 1000 }, { c: "KGS", f: "🇰🇬", n: 10 }, { c: "AFN", f: "🇦🇫", n: 10 }, { c: "PKR", f: "🇵🇰", n: 100 }, { c: "INR", f: "🇮🇳", n: 10 }
-    ];
+    const RATES_SEL_KEY = "weather_rates_selected_v1";
+    const RATES_DEFAULT = ["USD", "RUB", "EUR"];
+    const RATES_MAX = 3;
+    const RATES_POPULAR = ["USD", "EUR", "RUB", "CNY", "GBP", "TRY", "AED", "KZT", "UZS", "KGS", "AFN", "PKR", "INR", "IRR", "JPY", "KRW", "CHF", "CAD", "AUD", "SAR"];
     const RATES_TXT = {
-        tg: { title: "Қурби асъор (сомонӣ)", note: "Қурби тақрибии бозор. Қурби расмии Бонки миллӣ каме фарқ карда метавонад.", close: "Пӯшидан", upd: "Навсозӣ" },
-        fa: { title: "نرخ ارز (سامانی)", note: "نرخ تقریبی بازار. نرخ رسمی بانک ملی ممکن است اندکی متفاوت باشد.", close: "بستن", upd: "به‌روزرسانی" },
-        ru: { title: "Курс валют (сомони)", note: "Ориентировочный рыночный курс. Официальный курс НБТ может немного отличаться.", close: "Закрыть", upd: "Обновлено" },
-        en: { title: "Exchange rates (TJS)", note: "Approximate market rates. The National Bank's official rate may differ slightly.", close: "Close", upd: "Updated" },
-        zh: { title: "汇率（索莫尼）", note: "市场参考汇率，塔吉克斯坦国家银行官方汇率可能略有不同。", close: "关闭", upd: "更新" }
+        tg: { title: "Қурби асъор (сомонӣ)", note: "Қурби тақрибии бозор. Қурби расмии Бонки миллӣ каме фарқ карда метавонад.", close: "Пӯшидан", upd: "Навсозӣ", search: "Ҷустуҷӯ: USD, доллар...", hint: "⭐-ро пахш кунед: то 3 пул дар навори боло нишон дода мешавад" },
+        fa: { title: "نرخ ارز (سامانی)", note: "نرخ تقریبی بازار. نرخ رسمی بانک ملی ممکن است اندکی متفاوت باشد.", close: "بستن", upd: "به‌روزرسانی", search: "جستجو: USD، دلار...", hint: "⭐ را بزنید: تا ۳ ارز در نوار بالا نمایش داده می‌شود" },
+        ru: { title: "Курс валют (сомони)", note: "Ориентировочный рыночный курс. Официальный курс НБТ может немного отличаться.", close: "Закрыть", upd: "Обновлено", search: "Поиск: USD, доллар...", hint: "Нажмите ⭐: до 3 валют показываются в верхней строке" },
+        en: { title: "Exchange rates (TJS)", note: "Approximate market rates. The National Bank's official rate may differ slightly.", close: "Close", upd: "Updated", search: "Search: USD, dollar...", hint: "Tap ⭐ to show up to 3 currencies in the top bar" },
+        zh: { title: "汇率（索莫尼）", note: "市场参考汇率，塔吉克斯坦国家银行官方汇率可能略有不同。", close: "关闭", upd: "更新", search: "搜索：USD、美元...", hint: "点击 ⭐，最多 3 种货币显示在顶部" }
     };
-    function fmtRate(v) { return v >= 100 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v.toFixed(3); }
+    function rLang() { return typeof currentLang === "string" ? currentLang : "tg"; }
+    function fmtRate(v) { return v >= 100 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v >= 0.01 ? v.toFixed(3) : v.toFixed(4); }
     function loadRates() { try { return JSON.parse(localStorage.getItem(RATES_KEY) || "null"); } catch (e) { return null; } }
-    function rateOf(rec, item) { const r = rec && rec.rates && Number(rec.rates[item.c]); return r > 0 ? item.n / r : null; }
+    function loadSel() {
+        try {
+            const v = JSON.parse(localStorage.getItem(RATES_SEL_KEY) || "null");
+            if (Array.isArray(v) && v.length) return v.slice(0, RATES_MAX);
+        } catch (e) {}
+        return RATES_DEFAULT.slice();
+    }
+    function saveSel(a) { try { localStorage.setItem(RATES_SEL_KEY, JSON.stringify(a)); } catch (e) {} }
+    // нархи 1 воҳид (ё 10/100/1000 воҳид, агар пул хеле арзон бошад) бо сомонӣ
+    function rateInfo(rec, code) {
+        const r = rec && rec.rates ? Number(rec.rates[code]) : 0;
+        if (!(r > 0)) return null;
+        let n = 1;
+        while (n / r < 0.1 && n < 1e7) n *= 10;
+        return { n, v: n / r };
+    }
+    function flagOf(code) {
+        if (code === "EUR") return "🇪🇺";
+        if (!/^[A-Z]{3}$/.test(code) || code[0] === "X") return "💱";
+        const f = (c) => String.fromCodePoint(127397 + c.charCodeAt(0));
+        return f(code[0]) + f(code[1]);
+    }
+    let _dn = {};
+    function curName(code) {
+        try {
+            const l = rLang();
+            if (!_dn[l]) {
+                let dn = new Intl.DisplayNames([l], { type: "currency" });
+                if (l === "tg" && !/^tg/.test(dn.resolvedOptions().locale || "")) dn = new Intl.DisplayNames(["ru"], { type: "currency" });   // агар телефон тоҷикиро надошта бошад — русӣ
+                _dn[l] = dn;
+            }
+            const n = _dn[l].of(code);
+            return n && n !== code ? n : "";
+        } catch (e) { return ""; }
+    }
     function renderRates() {
+        const box = document.getElementById("rateItems");
+        if (!box) return;
         const rec = loadRates();
-        [["USD", "rUSD"], ["RUB", "rRUB"], ["EUR", "rEUR"]].forEach(([c, id]) => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            const v = rateOf(rec, RATE_LIST.find(x => x.c === c));
-            el.innerText = v ? fmtRate(v) : "--";
-        });
+        box.innerHTML = loadSel().map(code => {
+            const ri = rateInfo(rec, code);
+            return `<span class="rate-item">${flagOf(code)} <b>${ri ? fmtRate(ri.v) : "--"}</b>${ri && ri.n > 1 ? `<small>/${ri.n}</small>` : ""}</span>`;
+        }).join("");
     }
     async function fetchRates() {
         try {
@@ -3186,22 +3230,66 @@ window.addEventListener("load", () => {
             if (j && j.result === "success" && j.rates) {
                 try { localStorage.setItem(RATES_KEY, JSON.stringify({ t: Date.now(), rates: j.rates })); } catch (e) {}
                 renderRates();
+                const lst = document.getElementById("ratesList");
+                if (lst) lst.dispatchEvent(new Event("rerender"));
             }
         } catch (e) {}
     }
     function openRates() {
-        const L = RATES_TXT[typeof currentLang === "string" ? currentLang : "tg"] || RATES_TXT.tg;
-        const rec = loadRates();
-        const rows = RATE_LIST.map(it => {
-            const v = rateOf(rec, it);
-            return `<div class="rates-row"><span>${it.f} ${it.n > 1 ? it.n + " " : "1 "}${it.c}</span><b>${v ? fmtRate(v) : "--"}</b></div>`;
-        }).join("");
-        const upd = rec && rec.t ? `${L.upd}: ${new Date(rec.t).toTimeString().slice(0, 5)}` : "";
+        if (document.getElementById("ratesModal")) return;
+        const L = RATES_TXT[rLang()] || RATES_TXT.tg;
         const box = document.createElement("div");
         box.className = "rates-backdrop";
-        box.innerHTML = `<div class="rates-card"><h3>💱 ${L.title}</h3>${rows}<div class="rates-note">${L.note} ${upd}</div><button class="rates-close">${L.close}</button></div>`;
-        box.addEventListener("click", (e) => { if (e.target === box || e.target.classList.contains("rates-close")) box.remove(); });
+        box.id = "ratesModal";
+        box.innerHTML = `<div class="rates-card">
+            <h3>💱 ${L.title}</h3>
+            <input class="rates-search" id="ratesSearch" type="text" placeholder="${L.search}">
+            <div class="rates-hint">${L.hint}</div>
+            <div class="rates-list" id="ratesList"></div>
+            <div class="rates-note" id="ratesNote"></div>
+            <button class="rates-close">${L.close}</button></div>`;
         document.body.appendChild(box);
+        const listEl = box.querySelector("#ratesList");
+        const searchEl = box.querySelector("#ratesSearch");
+        const noteEl = box.querySelector("#ratesNote");
+
+        function draw() {
+            const rec = loadRates();
+            const sel = loadSel();
+            const codes = Object.keys((rec && rec.rates) || {}).filter(c => c !== "TJS");
+            const q = searchEl.value.trim().toLowerCase();
+            const rank = (c) => { const si = sel.indexOf(c); if (si >= 0) return si; const pi = RATES_POPULAR.indexOf(c); return pi >= 0 ? 100 + pi : 1000; };
+            const rows = codes.map(c => ({ c, name: curName(c) }))
+                .filter(o => !q || o.c.toLowerCase().includes(q) || o.name.toLowerCase().includes(q))
+                .sort((a, b) => rank(a.c) - rank(b.c) || a.c.localeCompare(b.c));
+            if (!codes.length) { listEl.innerHTML = `<div class="rates-row"><span>--</span></div>`; }
+            else listEl.innerHTML = rows.map(o => {
+                const ri = rateInfo(rec, o.c);
+                const on = sel.includes(o.c);
+                return `<div class="rates-row${on ? " sel" : ""}" data-c="${o.c}">
+                    <span class="rr-l"><span class="rr-star">${on ? "⭐" : "☆"}</span><span>${flagOf(o.c)}</span>
+                    <span class="rr-t"><span>${ri && ri.n > 1 ? ri.n + " " : "1 "}${o.c}</span><span class="rr-name">${o.name}</span></span></span>
+                    <b>${ri ? fmtRate(ri.v) : "--"}</b></div>`;
+            }).join("");
+            noteEl.innerText = `${L.note} ${rec && rec.t ? L.upd + ": " + new Date(rec.t).toTimeString().slice(0, 5) : ""}`;
+        }
+        draw();
+        searchEl.addEventListener("input", draw);
+        listEl.addEventListener("rerender", draw);
+        listEl.addEventListener("click", (e) => {
+            const row = e.target.closest(".rates-row");
+            if (!row || !row.dataset.c) return;
+            const c = row.dataset.c;
+            let sel = loadSel();
+            if (sel.includes(c)) { if (sel.length > 1) sel = sel.filter(x => x !== c); }
+            else { sel.push(c); if (sel.length > RATES_MAX) sel.shift(); }
+            saveSel(sel);
+            renderRates();
+            const st = listEl.scrollTop;
+            draw();
+            listEl.scrollTop = st;
+        });
+        box.addEventListener("click", (e) => { if (e.target === box || e.target.classList.contains("rates-close")) box.remove(); });
     }
     window.openRates = openRates;
 
