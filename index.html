@@ -233,7 +233,7 @@
         .strip-sub .status-pill { font-size: 10.5px; }
         .strip-sub .sub-open-btn { padding: 3px 6px; font-size: 10px; }
         .strip-rates { font-size: 10.5px; gap: 3px; }
-        .strip-rates .rate-ico { font-size: 12px; }
+        .strip-rates .rate-ico { display: none; }
         .rate-items { flex: 1 1 auto; display: flex; justify-content: space-around; gap: 3px; min-width: 0; }
         .rate-item small { font-size: 8px; opacity: .7; font-weight: 600; }
         .rates-card { display: flex; flex-direction: column; overflow: hidden; }
@@ -3164,9 +3164,9 @@ window.addEventListener("load", () => {
     // ===== Курби асъор (сомонӣ): ҳамаи пулҳо, корбар худаш то 3 адад барои навори боло интихоб мекунад =====
     const RATES_KEY = "weather_rates_cache_v1";
     const RATES_SEL_KEY = "weather_rates_selected_v1";
-    const RATES_DEFAULT = ["USD", "RUB", "EUR"];
+    const RATES_DEFAULT = ["USD", "RUB", "TJS"];
     const RATES_MAX = 3;
-    const RATES_POPULAR = ["USD", "EUR", "RUB", "CNY", "GBP", "TRY", "AED", "KZT", "UZS", "KGS", "AFN", "PKR", "INR", "IRR", "JPY", "KRW", "CHF", "CAD", "AUD", "SAR"];
+    const RATES_POPULAR = ["USD", "TJS", "EUR", "RUB", "CNY", "GBP", "TRY", "AED", "KZT", "UZS", "KGS", "AFN", "PKR", "INR", "IRR", "JPY", "KRW", "CHF", "CAD", "AUD", "SAR"];
     const RATES_TXT = {
         tg: { title: "Қурби асъор (сомонӣ)", note: "Қурби тақрибии бозор. Қурби расмии Бонки миллӣ каме фарқ карда метавонад.", close: "Пӯшидан", upd: "Навсозӣ", search: "Ҷустуҷӯ: USD, доллар...", hint: "⭐-ро пахш кунед: то 3 пул дар навори боло нишон дода мешавад" },
         fa: { title: "نرخ ارز (سامانی)", note: "نرخ تقریبی بازار. نرخ رسمی بانک ملی ممکن است اندکی متفاوت باشد.", close: "بستن", upd: "به‌روزرسانی", search: "جستجو: USD، دلار...", hint: "⭐ را بزنید: تا ۳ ارز در نوار بالا نمایش داده می‌شود" },
@@ -3187,6 +3187,10 @@ window.addEventListener("load", () => {
     function saveSel(a) { try { localStorage.setItem(RATES_SEL_KEY, JSON.stringify(a)); } catch (e) {} }
     // нархи 1 воҳид (ё 10/100/1000 воҳид, агар пул хеле арзон бошад) бо сомонӣ
     function rateInfo(rec, code) {
+        if (code === "TJS") {   // сомонӣ: 1 сомонӣ чанд доллар аст
+            const u = rec && rec.rates ? Number(rec.rates.USD) : 0;
+            return u > 0 ? { n: 1, v: u, sfx: "$" } : null;
+        }
         const r = rec && rec.rates ? Number(rec.rates[code]) : 0;
         if (!(r > 0)) return null;
         let n = 1;
@@ -3218,7 +3222,7 @@ window.addEventListener("load", () => {
         const rec = loadRates();
         box.innerHTML = loadSel().map(code => {
             const ri = rateInfo(rec, code);
-            return `<span class="rate-item">${flagOf(code)} <b>${ri ? fmtRate(ri.v) : "--"}</b>${ri && ri.n > 1 ? `<small>/${ri.n}</small>` : ""}</span>`;
+            return `<span class="rate-item">${flagOf(code)} <b>${ri ? fmtRate(ri.v) + (ri.sfx || "") : "--"}</b>${ri && ri.n > 1 ? `<small>/${ri.n}</small>` : ""}</span>`;
         }).join("");
     }
     async function fetchRates() {
@@ -3256,7 +3260,7 @@ window.addEventListener("load", () => {
         function draw() {
             const rec = loadRates();
             const sel = loadSel();
-            const codes = Object.keys((rec && rec.rates) || {}).filter(c => c !== "TJS");
+            const codes = Object.keys((rec && rec.rates) || {});
             const q = searchEl.value.trim().toLowerCase();
             const rank = (c) => { const si = sel.indexOf(c); if (si >= 0) return si; const pi = RATES_POPULAR.indexOf(c); return pi >= 0 ? 100 + pi : 1000; };
             const rows = codes.map(c => ({ c, name: curName(c) }))
@@ -3269,7 +3273,7 @@ window.addEventListener("load", () => {
                 return `<div class="rates-row${on ? " sel" : ""}" data-c="${o.c}">
                     <span class="rr-l"><span class="rr-star">${on ? "⭐" : "☆"}</span><span>${flagOf(o.c)}</span>
                     <span class="rr-t"><span>${ri && ri.n > 1 ? ri.n + " " : "1 "}${o.c}</span><span class="rr-name">${o.name}</span></span></span>
-                    <b>${ri ? fmtRate(ri.v) : "--"}</b></div>`;
+                    <b>${ri ? fmtRate(ri.v) + (ri.sfx ? " " + ri.sfx : "") : "--"}</b></div>`;
             }).join("");
             noteEl.innerText = `${L.note} ${rec && rec.t ? L.upd + ": " + new Date(rec.t).toTimeString().slice(0, 5) : ""}`;
         }
