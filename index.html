@@ -246,6 +246,9 @@
         .rates-row.sel .rr-star { opacity: 1; }
         .rates-row .rr-name { font-size: 10.5px; opacity: .65; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .rates-row .rr-t { display: flex; flex-direction: column; min-width: 0; }
+        .rates-row .rr-v { display: flex; flex-direction: column; align-items: flex-end; flex: 0 0 auto; }
+        .rates-row .rr-v small { font-size: 10px; opacity: .65; }
+        .rate-mid { opacity: .95; }
         .strip-rates .rate-item { display: inline-flex; align-items: center; gap: 2px; }
         .rates-backdrop { position: fixed; inset: 0; background: rgba(4, 8, 18, 0.75); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 16px; }
         .rates-card { width: 100%; max-width: 360px; max-height: 85vh; overflow-y: auto; background: #1e293b; color: #fff; border: 1px solid rgba(255,255,255,.18); border-radius: 16px; padding: 14px; }
@@ -3163,39 +3166,32 @@ window.addEventListener("load", () => {
     setInterval(refreshServerState, 10 * 60 * 1000);
     // ===== Курби асъор (сомонӣ): ҳамаи пулҳо, корбар худаш то 3 адад барои навори боло интихоб мекунад =====
     const RATES_KEY = "weather_rates_cache_v1";
-    const RATES_SEL_KEY = "weather_rates_selected_v1";
-    const RATES_DEFAULT = ["USD", "RUB", "TJS"];
-    const RATES_MAX = 3;
-    const RATES_POPULAR = ["USD", "TJS", "EUR", "RUB", "CNY", "GBP", "TRY", "AED", "KZT", "UZS", "KGS", "AFN", "PKR", "INR", "IRR", "JPY", "KRW", "CHF", "CAD", "AUD", "SAR"];
+    const RATES_SEL_KEY = "weather_rates_selected_v2";
+    const RATES_DEFAULT = ["USD", "RUB"];
+    const RATES_MAX = 2;
+    const RATES_POPULAR = ["USD", "EUR", "RUB", "CNY", "GBP", "TRY", "AED", "KZT", "UZS", "KGS", "AFN", "PKR", "INR", "IRR", "JPY", "KRW", "CHF", "CAD", "AUD", "SAR"];
     const RATES_TXT = {
-        tg: { title: "Қурби асъор (сомонӣ)", note: "Қурби тақрибии бозор. Қурби расмии Бонки миллӣ каме фарқ карда метавонад.", close: "Пӯшидан", upd: "Навсозӣ", search: "Ҷустуҷӯ: USD, доллар...", hint: "⭐-ро пахш кунед: то 3 пул дар навори боло нишон дода мешавад" },
-        fa: { title: "نرخ ارز (سامانی)", note: "نرخ تقریبی بازار. نرخ رسمی بانک ملی ممکن است اندکی متفاوت باشد.", close: "بستن", upd: "به‌روزرسانی", search: "جستجو: USD، دلار...", hint: "⭐ را بزنید: تا ۳ ارز در نوار بالا نمایش داده می‌شود" },
-        ru: { title: "Курс валют (сомони)", note: "Ориентировочный рыночный курс. Официальный курс НБТ может немного отличаться.", close: "Закрыть", upd: "Обновлено", search: "Поиск: USD, доллар...", hint: "Нажмите ⭐: до 3 валют показываются в верхней строке" },
-        en: { title: "Exchange rates (TJS)", note: "Approximate market rates. The National Bank's official rate may differ slightly.", close: "Close", upd: "Updated", search: "Search: USD, dollar...", hint: "Tap ⭐ to show up to 3 currencies in the top bar" },
-        zh: { title: "汇率（索莫尼）", note: "市场参考汇率，塔吉克斯坦国家银行官方汇率可能略有不同。", close: "关闭", upd: "更新", search: "搜索：USD、美元...", hint: "点击 ⭐，最多 3 种货币显示在顶部" }
+        tg: { title: "Қурби асъор: 1 сомонӣ = ?", som: "сомонӣ", note: "Қурби тақрибии бозор. Қурби расмии Бонки миллӣ каме фарқ карда метавонад.", close: "Пӯшидан", upd: "Навсозӣ", search: "Ҷустуҷӯ: USD, доллар...", hint: "1 сомонӣ чанд доллар, рубл ва ғ. мешавад. ⭐-ро пахш кунед: 2 пул дар навори боло нишон дода мешавад" },
+        fa: { title: "نرخ ارز: ۱ سامانی = ؟", som: "سامانی", note: "نرخ تقریبی بازار. نرخ رسمی بانک ملی ممکن است اندکی متفاوت باشد.", close: "بستن", upd: "به‌روزرسانی", search: "جستجو: USD، دلار...", hint: "۱ سامانی چند دلار، روبل و غیره است. ⭐ را بزنید: ۲ ارز در نوار بالا نمایش داده می‌شود" },
+        ru: { title: "Курс: 1 сомони = ?", som: "сомони", note: "Ориентировочный рыночный курс. Официальный курс НБТ может немного отличаться.", close: "Закрыть", upd: "Обновлено", search: "Поиск: USD, доллар...", hint: "Сколько долларов, рублей и т.д. в 1 сомони. Нажмите ⭐: 2 валюты показываются в верхней строке" },
+        en: { title: "Rates: 1 TJS = ?", som: "TJS", note: "Approximate market rates. The National Bank's official rate may differ slightly.", close: "Close", upd: "Updated", search: "Search: USD, dollar...", hint: "How many dollars, rubles etc. in 1 somoni. Tap ⭐ to show 2 currencies in the top bar" },
+        zh: { title: "汇率：1索莫尼 = ?", som: "索莫尼", note: "市场参考汇率，塔吉克斯坦国家银行官方汇率可能略有不同。", close: "关闭", upd: "更新", search: "搜索：USD、美元...", hint: "1索莫尼等于多少美元、卢布等。点击 ⭐，最多 2 种货币显示在顶部" }
     };
     function rLang() { return typeof currentLang === "string" ? currentLang : "tg"; }
-    function fmtRate(v) { return v >= 100 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v >= 0.01 ? v.toFixed(3) : v.toFixed(4); }
+    function fmtRate(v) { return v >= 1000 ? String(Math.round(v)) : v >= 100 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v >= 0.01 ? v.toFixed(3) : v >= 0.0001 ? v.toFixed(4) : v.toPrecision(2); }
     function loadRates() { try { return JSON.parse(localStorage.getItem(RATES_KEY) || "null"); } catch (e) { return null; } }
     function loadSel() {
         try {
             const v = JSON.parse(localStorage.getItem(RATES_SEL_KEY) || "null");
-            if (Array.isArray(v) && v.length) return v.slice(0, RATES_MAX);
+            if (Array.isArray(v) && v.length) return v.filter(c => c !== "TJS").slice(0, RATES_MAX);
         } catch (e) {}
         return RATES_DEFAULT.slice();
     }
     function saveSel(a) { try { localStorage.setItem(RATES_SEL_KEY, JSON.stringify(a)); } catch (e) {} }
-    // нархи 1 воҳид (ё 10/100/1000 воҳид, агар пул хеле арзон бошад) бо сомонӣ
+    // v = 1 сомонӣ чанд воҳиди ин пул аст; inv = 1 воҳиди ин пул чанд сомонӣ аст
     function rateInfo(rec, code) {
-        if (code === "TJS") {   // сомонӣ: 1 сомонӣ чанд доллар аст
-            const u = rec && rec.rates ? Number(rec.rates.USD) : 0;
-            return u > 0 ? { n: 1, v: u, sfx: "$" } : null;
-        }
         const r = rec && rec.rates ? Number(rec.rates[code]) : 0;
-        if (!(r > 0)) return null;
-        let n = 1;
-        while (n / r < 0.1 && n < 1e7) n *= 10;
-        return { n, v: n / r };
+        return r > 0 ? { v: r, inv: 1 / r } : null;
     }
     function flagOf(code) {
         if (code === "EUR") return "🇪🇺";
@@ -3220,10 +3216,13 @@ window.addEventListener("load", () => {
         const box = document.getElementById("rateItems");
         if (!box) return;
         const rec = loadRates();
-        box.innerHTML = loadSel().map(code => {
+        const item = (code) => {
             const ri = rateInfo(rec, code);
-            return `<span class="rate-item">${flagOf(code)} <b>${ri ? fmtRate(ri.v) + (ri.sfx || "") : "--"}</b>${ri && ri.n > 1 ? `<small>/${ri.n}</small>` : ""}</span>`;
-        }).join("");
+            return `<span class="rate-item">${flagOf(code)} <b>${ri ? fmtRate(ri.v) : "--"}</b></span>`;
+        };
+        const mid = `<span class="rate-item rate-mid">🇹🇯 <b>1</b></span>`;
+        const sel = loadSel().filter(c => c !== "TJS");
+        box.innerHTML = sel.length > 1 ? item(sel[0]) + mid + item(sel[1]) : (sel.length ? item(sel[0]) + mid : mid);
     }
     async function fetchRates() {
         try {
@@ -3260,7 +3259,7 @@ window.addEventListener("load", () => {
         function draw() {
             const rec = loadRates();
             const sel = loadSel();
-            const codes = Object.keys((rec && rec.rates) || {});
+            const codes = Object.keys((rec && rec.rates) || {}).filter(c => c !== "TJS");
             const q = searchEl.value.trim().toLowerCase();
             const rank = (c) => { const si = sel.indexOf(c); if (si >= 0) return si; const pi = RATES_POPULAR.indexOf(c); return pi >= 0 ? 100 + pi : 1000; };
             const rows = codes.map(c => ({ c, name: curName(c) }))
@@ -3272,8 +3271,8 @@ window.addEventListener("load", () => {
                 const on = sel.includes(o.c);
                 return `<div class="rates-row${on ? " sel" : ""}" data-c="${o.c}">
                     <span class="rr-l"><span class="rr-star">${on ? "⭐" : "☆"}</span><span>${flagOf(o.c)}</span>
-                    <span class="rr-t"><span>${ri && ri.n > 1 ? ri.n + " " : "1 "}${o.c}</span><span class="rr-name">${o.name}</span></span></span>
-                    <b>${ri ? fmtRate(ri.v) + (ri.sfx ? " " + ri.sfx : "") : "--"}</b></div>`;
+                    <span class="rr-t"><span>${o.c}</span><span class="rr-name">${o.name}</span></span></span>
+                    <span class="rr-v"><b>${ri ? fmtRate(ri.v) : "--"}</b><small>1 ${o.c} = ${ri ? fmtRate(ri.inv) : "--"} ${L.som}</small></span></div>`;
             }).join("");
             noteEl.innerText = `${L.note} ${rec && rec.t ? L.upd + ": " + new Date(rec.t).toTimeString().slice(0, 5) : ""}`;
         }
