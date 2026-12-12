@@ -210,15 +210,38 @@
         .status-strip {
             display: flex;
             justify-content: space-between;
+            align-items: stretch;
+            font-size: 11.5px;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .strip-box {
+            display: flex;
             align-items: center;
             background: rgba(0, 0, 0, 0.25);
             border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 11px;
-            padding: 5px 10px;
-            font-size: 11.5px;
-            gap: 8px;
-            flex-shrink: 0;
+            padding: 5px 8px;
+            gap: 5px;
+            min-width: 0;
         }
+        .strip-sub { flex: 0 0 auto; }
+        .strip-sub .status-pill { white-space: nowrap; font-size: 11px; }
+        .strip-sub .sub-open-btn { padding: 3px 7px; font-size: 10.5px; }
+        .strip-rates { flex: 1 1 0; justify-content: space-between; cursor: pointer; font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+        .strip-box { padding: 5px 6px; gap: 4px; }
+        .strip-sub .status-pill { font-size: 10.5px; }
+        .strip-sub .sub-open-btn { padding: 3px 6px; font-size: 10px; }
+        .strip-rates { font-size: 10.5px; gap: 3px; }
+        .strip-rates .rate-ico { font-size: 12px; }
+        .strip-rates .rate-item { display: inline-flex; align-items: center; gap: 2px; }
+        .rates-backdrop { position: fixed; inset: 0; background: rgba(4, 8, 18, 0.75); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 16px; }
+        .rates-card { width: 100%; max-width: 360px; max-height: 85vh; overflow-y: auto; background: #1e293b; color: #fff; border: 1px solid rgba(255,255,255,.18); border-radius: 16px; padding: 14px; }
+        .rates-card h3 { margin: 0 0 8px; font-size: 15px; }
+        .rates-row { display: flex; justify-content: space-between; padding: 6px 2px; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 13.5px; }
+        .rates-row b { font-weight: 800; }
+        .rates-note { font-size: 10.5px; opacity: .7; margin-top: 8px; }
+        .rates-close { margin-top: 10px; width: 100%; padding: 8px; border: none; border-radius: 10px; background: #0ea5e9; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
         .status-pill {
             font-weight: 600;
             color: #fde68a;
@@ -510,7 +533,8 @@
         .fr2 .range-track { min-width: 14px; }
         .fr2 .range-fill { box-shadow: none; }
         .fr2 .fr-night { justify-content: flex-end; }
-        .night-temp { font-size: 11px; font-weight: 800; min-width: 22px; text-align: right; white-space: nowrap; }
+        .night-temp, .day-temp { font-size: 11.5px; font-weight: 800; min-width: 20px; white-space: nowrap; }
+        .day-temp { text-align: right; } .night-temp { text-align: left; }
         .night-empty { opacity: .5; }
         .hourly-section {
             background: rgba(0, 0, 0, 0.22);
@@ -1063,8 +1087,17 @@
     </div>
 
     <div class="status-strip">
-        <span class="status-pill" id="trialStatusText">7 рӯзи ройгон фаъол аст</span>
-        <button class="sub-open-btn" id="subOpenBtn" onclick="openPaywall(false)">10с / моҳ • 50с / сол</button>
+        <div class="strip-box strip-sub">
+            <span id="subIcon">🎁</span>
+            <span class="status-pill" id="trialStatusText">7 рӯзи ройгон</span>
+            <button class="sub-open-btn" id="subOpenBtn" onclick="openPaywall(false)">10с/моҳ</button>
+        </div>
+        <div class="strip-box strip-rates" id="ratesBox" onclick="openRates()">
+            <span class="rate-ico">💱</span>
+            <span class="rate-item">🇺🇸 <b id="rUSD">--</b></span>
+            <span class="rate-item">🇷🇺 <b id="rRUB">--</b></span>
+            <span class="rate-item">🇪🇺 <b id="rEUR">--</b></span>
+        </div>
     </div>
 
     <div class="search-box">
@@ -1850,30 +1883,43 @@
         } catch (e) {}
     }
 
+    function setSubIcon(e) { const el = document.getElementById("subIcon"); if (el) el.innerText = e; }
+    const SUB_SHORT = {
+        tg: { trial: d => `${d} рӯзи ройгон`, vip: d => `Обуна: ${d} рӯз` },
+        fa: { trial: d => `${d} روز رایگان`, vip: d => `اشتراک: ${d} روز` },
+        ru: { trial: d => `${d} дн. бесплатно`, vip: d => `Подписка: ${d} дн.` },
+        en: { trial: d => `${d} days free`, vip: d => `Active: ${d} days` },
+        zh: { trial: d => `免费${d}天`, vip: d => `订阅：${d}天` }
+    };
+    function subShort(kind, d, t) {
+        const L = SUB_SHORT[typeof currentLang === "string" ? currentLang : "tg"] || SUB_SHORT.tg;
+        return L[kind](d);
+    }
+
     function updateSubscriptionUI() {
         const t = T();
         const state = getSubscriptionState();
         const badge = document.getElementById("trialStatusText");
         const closeBtn = document.getElementById("pwCloseBtn");
 
-        document.getElementById("subOpenBtn").innerText = t.subBtnText;
+        document.getElementById("subOpenBtn").innerText = String(t.subBtnText).split("•")[0].trim().replace(/\s*\/\s*/g, "/");
 
         if (state.status === "vip") {
             badge.className = "status-pill vip";
-            badge.innerText = t.vipLeft(state.daysLeft);
+            badge.innerText = subShort("vip", state.daysLeft, t); setSubIcon("✅");
             closeBtn.style.display = "inline-block";
         } else if (state.status === "trial") {
             badge.className = "status-pill";
-            badge.innerText = t.trialLeft(state.daysLeft);
+            badge.innerText = subShort("trial", state.daysLeft, t); setSubIcon("🎁");
             closeBtn.style.display = "inline-block";
         } else if (state.status === "tampered") {
             badge.className = "status-pill tamper";
-            badge.innerText = t.clockTampered;
+            badge.innerText = t.clockTampered; setSubIcon("⚠️");
             closeBtn.style.display = "none";
             openPaywall(true);
         } else {
             badge.className = "status-pill";
-            badge.innerText = t.trialExpired;
+            badge.innerText = t.trialExpired; setSubIcon("⚠️");
             closeBtn.style.display = "none";
             openPaywall(true);
         }
@@ -2862,19 +2908,19 @@
                 const minT = Math.round(data.daily.temperature_2m_min[i]);
 
                 // ранги навор аз ҳарорати воқеӣ (кабуд → сабз → зард → норинҷӣ → сурх)
-                const grad = [0, .25, .5, .75, 1].map(f => `${tempColor(minT + (maxT - minT) * f)} ${Math.round(f * 100)}%`).join(", ");
-                const leftPct = Math.max(0, Math.min(92, ((minT - weekMin) / span) * 100));
+                const grad = [0, .25, .5, .75, 1].map(f => `${tempColor(maxT - (maxT - minT) * f)} ${Math.round(f * 100)}%`).join(", ");
+                const leftPct = Math.max(0, Math.min(92, ((weekMax - maxT) / span) * 100));
                 const widthPct = Math.max(10, Math.min(100 - leftPct, ((maxT - minT) / span) * 100));
 
                 let nightHtml = `<span class="wx-chip night-empty">—</span>`;
                 if (nightIdx.length) {
                     const nCode = domCode(nightIdx, data.daily.weather_code[i]);
-                    const nT = nightIdx.map(k => Number(data.hourly.temperature_2m[k])).filter(Number.isFinite);
-                    const nTemp = nT.length ? Math.round(Math.min(...nT)) : null;
                     nightHtml = `
+                        <span class="night-temp">${minT}°</span>
                         <div class="wx-chips wx-chips-day">${wxChips(data, nightIdx, nCode)}</div>
-                        ${getWeatherSvg(nCode, 0, "forecast-icon-svg")}
-                        <span class="night-temp">${nTemp !== null ? nTemp + "°" : ""}</span>`;
+                        ${getWeatherSvg(nCode, 0, "forecast-icon-svg")}`;
+                } else {
+                    nightHtml = `<span class="night-temp">${minT}°</span>`;
                 }
 
                 const row = document.createElement("div");
@@ -2884,13 +2930,12 @@
                     <div class="forecast-center-group fr-day">
                         ${getWeatherSvg(dCode, 1, "forecast-icon-svg")}
                         <div class="wx-chips wx-chips-day">${wxChips(data, dayIdx, dCode, probD)}</div>
+                        <span class="day-temp">${maxT}°</span>
                     </div>
                     <div class="range-bar-wrap">
-                        <span class="range-edge-temp min-side">${minT}°</span>
                         <div class="range-track">
                             <div class="range-fill" style="left:${leftPct}%;width:${widthPct}%;background:linear-gradient(90deg, ${grad});"></div>
                         </div>
-                        <span class="range-edge-temp max-side">${maxT}°</span>
                     </div>
                     <div class="forecast-center-group fr-night">${nightHtml}</div>
                 `;
@@ -3106,19 +3151,76 @@
 window.addEventListener("load", () => {
     refreshServerState();
     setInterval(refreshServerState, 10 * 60 * 1000);
-    // Обу ҳаво ҳар 10 дақиқа худкор навсозӣ мешавад (ва ҳангоми бозгашт ба барнома, агар аз 10 дақиқа гузашта бошад)
-    let _lastAutoWx = Date.now();
-    setInterval(() => {
-        if (document.hidden) return;
-        _lastAutoWx = Date.now();
+    // ===== Курби асъор (сомонӣ) =====
+    const RATES_KEY = "weather_rates_cache_v1";
+    const RATE_LIST = [
+        { c: "USD", f: "🇺🇸", n: 1 }, { c: "EUR", f: "🇪🇺", n: 1 }, { c: "RUB", f: "🇷🇺", n: 1 }, { c: "CNY", f: "🇨🇳", n: 1 },
+        { c: "GBP", f: "🇬🇧", n: 1 }, { c: "TRY", f: "🇹🇷", n: 1 }, { c: "AED", f: "🇦🇪", n: 1 }, { c: "KZT", f: "🇰🇿", n: 100 },
+        { c: "UZS", f: "🇺🇿", n: 1000 }, { c: "KGS", f: "🇰🇬", n: 10 }, { c: "AFN", f: "🇦🇫", n: 10 }, { c: "PKR", f: "🇵🇰", n: 100 }, { c: "INR", f: "🇮🇳", n: 10 }
+    ];
+    const RATES_TXT = {
+        tg: { title: "Қурби асъор (сомонӣ)", note: "Қурби тақрибии бозор. Қурби расмии Бонки миллӣ каме фарқ карда метавонад.", close: "Пӯшидан", upd: "Навсозӣ" },
+        fa: { title: "نرخ ارز (سامانی)", note: "نرخ تقریبی بازار. نرخ رسمی بانک ملی ممکن است اندکی متفاوت باشد.", close: "بستن", upd: "به‌روزرسانی" },
+        ru: { title: "Курс валют (сомони)", note: "Ориентировочный рыночный курс. Официальный курс НБТ может немного отличаться.", close: "Закрыть", upd: "Обновлено" },
+        en: { title: "Exchange rates (TJS)", note: "Approximate market rates. The National Bank's official rate may differ slightly.", close: "Close", upd: "Updated" },
+        zh: { title: "汇率（索莫尼）", note: "市场参考汇率，塔吉克斯坦国家银行官方汇率可能略有不同。", close: "关闭", upd: "更新" }
+    };
+    function fmtRate(v) { return v >= 100 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v.toFixed(3); }
+    function loadRates() { try { return JSON.parse(localStorage.getItem(RATES_KEY) || "null"); } catch (e) { return null; } }
+    function rateOf(rec, item) { const r = rec && rec.rates && Number(rec.rates[item.c]); return r > 0 ? item.n / r : null; }
+    function renderRates() {
+        const rec = loadRates();
+        [["USD", "rUSD"], ["RUB", "rRUB"], ["EUR", "rEUR"]].forEach(([c, id]) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const v = rateOf(rec, RATE_LIST.find(x => x.c === c));
+            el.innerText = v ? fmtRate(v) : "--";
+        });
+    }
+    async function fetchRates() {
+        try {
+            const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 15000);
+            const r = await fetch("https://open.er-api.com/v6/latest/TJS", { signal: ctl.signal }); clearTimeout(to);
+            if (!r.ok) return;
+            const j = await r.json();
+            if (j && j.result === "success" && j.rates) {
+                try { localStorage.setItem(RATES_KEY, JSON.stringify({ t: Date.now(), rates: j.rates })); } catch (e) {}
+                renderRates();
+            }
+        } catch (e) {}
+    }
+    function openRates() {
+        const L = RATES_TXT[typeof currentLang === "string" ? currentLang : "tg"] || RATES_TXT.tg;
+        const rec = loadRates();
+        const rows = RATE_LIST.map(it => {
+            const v = rateOf(rec, it);
+            return `<div class="rates-row"><span>${it.f} ${it.n > 1 ? it.n + " " : "1 "}${it.c}</span><b>${v ? fmtRate(v) : "--"}</b></div>`;
+        }).join("");
+        const upd = rec && rec.t ? `${L.upd}: ${new Date(rec.t).toTimeString().slice(0, 5)}` : "";
+        const box = document.createElement("div");
+        box.className = "rates-backdrop";
+        box.innerHTML = `<div class="rates-card"><h3>💱 ${L.title}</h3>${rows}<div class="rates-note">${L.note} ${upd}</div><button class="rates-close">${L.close}</button></div>`;
+        box.addEventListener("click", (e) => { if (e.target === box || e.target.classList.contains("rates-close")) box.remove(); });
+        document.body.appendChild(box);
+    }
+    window.openRates = openRates;
+
+    // ===== Ҳангоми даромад ба барнома ҳама чиз навсозӣ мешавад: 24-соата, 7-рӯза, курби асъор, обуна =====
+    let _lastEnter = 0;
+    function refreshAll(force) {
+        if (!force && Date.now() - _lastEnter < 30000) return;
+        _lastEnter = Date.now();
+        fetchRates();
+        try { refreshServerState(); } catch (e) {}
         try { if (currentLocation) fetchWeather(); } catch (e) {}
-    }, 10 * 60 * 1000);
-    document.addEventListener("visibilitychange", () => {
-        if (!document.hidden && Date.now() - _lastAutoWx > 10 * 60 * 1000) {
-            _lastAutoWx = Date.now();
-            try { if (currentLocation) fetchWeather(); } catch (e) {}
-        }
-    });
+    }
+    renderRates();
+    fetchRates();
+    _lastEnter = Date.now();
+    setInterval(() => { if (!document.hidden) refreshAll(true); }, 10 * 60 * 1000);   // ҳар 10 дақиқа
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshAll(false); });
+    window.addEventListener("pageshow", (e) => { if (e.persisted) refreshAll(true); });
+    window.addEventListener("focus", () => refreshAll(false));
     document.addEventListener("visibilitychange", () => {
         if (!document.hidden && Date.now() - lastSrvCheck > 60000) refreshServerState();
     });
